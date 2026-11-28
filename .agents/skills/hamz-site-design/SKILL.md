@@ -69,7 +69,7 @@ Some slides come from Hamza's talks, and those decks use Anthropic's brand kit. 
 2. Before publishing, copy the live `index.html` files to `~/Documents/hamz.ai-pages-archive/<YYYY-MM-DD>-<reason>/`, mirroring the repo paths. Also compare old against new for lost substance (claims, examples, reasons, sources, caveats) and put back anything important.
 3. To publish, move `draft.html` over `index.html`, delete the noindex line, and set `dateModified` in the JSON-LD and the visible "Updated" line.
 4. Register a new post in three places:
-   - **The lab dashboard:** a `.note` entry at the top of the field-notes ledger in `lab/index.html`, newest first, with date, title link, a one-sentence summary in his voice, a `Published` or `Drafting` chip, and a `.mini` link. A Drafting entry without a page has no link.
+   - **The lab dashboard:** a `.note` entry in the field-notes ledger in `lab/index.html`, which sits directly under the hero. Posts in a series go in their series group (`#series`) in part order. Other posts go under "Earlier notes", newest first. Each entry has a date, a title link and a one-sentence summary in his voice. A published entry gets no chip and no side link that repeats the title link. Only a Drafting entry carries a `Drafting` chip, and it has no link.
    - **`llms.txt`:** one line.
    - **`sitemap.xml`:** one `<url>`.
 5. Check every changed page at 1440px and 390px, in both themes:
@@ -78,9 +78,21 @@ Some slides come from Hamza's talks, and those decks use Anthropic's brand kit. 
    - every link and in-page anchor resolves
 6. Commit only the files the work touched. The repo often holds Hamza's own uncommitted edits, so stage paths explicitly, never `git add -A`. Commit messages carry no AI attribution or co-author trailers.
 
+**The site is one connected thing.** Hamza expects a change in one place to show up everywhere the page is described, so a change isn't finished until all of these agree with the page:
+
+- **Title:** the page's `h1`, `<title>`, `og:title` and JSON-LD headline.
+- **Lab dashboard:** its ledger entry, and any card that names the page.
+- **Learn page:** its links and glossary.
+- **Other pages:** the builder page's links, and the next- and previous-post links in a series.
+- **Machine-readable files:** `llms.txt` and `sitemap.xml`.
+- **Descriptions and dates:** the meta and og descriptions, and `dateModified`.
+
+Before committing, grep the repo for the page's slug and its old title.
+
 **Anchors other pages link to** (keep their ids):
 - Field guide: `designing-agentic-ai/#not-every-step`, `#why-multi`, `#the-shapes`, `#parallel`, `#caching`
-- Lab pages: `lab/learn/#what-is-a-skill`, `lab/harness/#context`, `lab/#notes`, `lab/#note-feasibility-engine`
+- Lab pages: `lab/learn/#what-is-a-skill`, `lab/learn/#how-agents-work`, `lab/harness/#model`, `#harness`, `#context`, `#tools`, `#mcp`, `lab/#notes`, `lab/#series`, `lab/#note-feasibility-engine`
+- Series: `lab/harness/` (part 1), `lab/first-principles/` (part 2) and `lab/redesign/` (part 3). Each one links to the next, and parts 2 and 3 open with "In the previous post…".
 
 ## Words
 

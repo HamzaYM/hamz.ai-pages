@@ -12,30 +12,29 @@ hamz.ai builds multi-model Claude architectures, eval harnesses, production reli
 ## The lab
 
 - [The Lab](https://www.hamz.ai/lab/): Hamza's lab, where he shares his research and work on how AI systems actually behave. The work he does for clients is private, but the standards it passes, his methodology, and the research he does on his own are not.
-- [The effort lattice](https://www.hamz.ai/lab/lattice/): Does turning up reasoning effort replace skills? A pre-registered lattice across three dialed Claude models at five effort levels each, plus Haiku at its fixed baseline, run cold and loaded. Effort bought capability; it did not buy back what the skills add.
+- [The effort lattice](https://www.hamz.ai/lab/lattice/): Skills or reasoning effort: which matters more? A pre-registered lattice across three dialed Claude models at five effort levels each, plus Haiku at its fixed baseline, run cold and loaded. Effort bought capability; it did not buy back what the skills add.
 - [The effort lattice, guided tour](https://www.hamz.ai/lab/lattice/visual/): The same study as a scrollytelling 3D walkthrough: the suite gets built, the matrix runs, the judges score it, the verdict settles.
 - [The effort lattice, explorer](https://www.hamz.ai/lab/lattice/explorer/): An interactive per-cell explorer over the same matrix data. Noindex by design (a tool, not an article).
 - [The skills library](https://www.hamz.ai/lab/skills/): The 17 released Claude Code skills, searchable, each with its own SKILL.md and its evidence note where one exists.
-- [How this works](https://www.hamz.ai/lab/learn/): What a Claude Code skill actually is, how a skill gets tested, and a glossary of the other terms used across the lab, written for a reader without the technical background.
+- [How this works](https://www.hamz.ai/lab/learn/): How an AI agent works (model, harness, context, and tools), what a skill is, how it gets tested, the effort lattice, and a glossary, for a non-technical reader.
 - [The Assurance Chain](https://www.hamz.ai/lab/chain/): The standard every deliverable passes before it reaches a client, with the public receipt behind each stage. Adversarial review, tiered escalation, evidence harness, security controls.
 - [The skills study](https://www.hamz.ai/lab/evidence/): Do Claude Code skills change agent behavior? An order-blinded A/B across 50 pre-registered must-hits in 16 tasks. Baseline 26 of 50; with the library, 46 of 50.
-- [Field notes](https://www.hamz.ai/lab/#notes): Dated write-ups from the hamz.ai practice, newest first, now a section of the lab page. Each note is marked published or drafting.
+- [Field notes](https://www.hamz.ai/lab/#notes): The 3-part lunch-and-learn series, then earlier notes newest first. Only unpublished notes are marked Drafting.
 - [The shadow lane](https://www.hamz.ai/lab/shadow-lane/): Field note: before switching a production intake flow to a cheaper model, Hamza ran it in a shadow lane against real staging traffic, scored the agreement, and let 48 intakes decide.
-- [Model, harness, context, tools](https://www.hamz.ai/lab/harness/): Field note: the first of three posts from Hamza's lunch-and-learn talks on agents. What the model, the harness, the context, and the tools each do when an AI agent works, and what to check when you hand an agent a task.
-- [Work from first principles](https://www.hamz.ai/lab/first-principles/): Field note, part 2 of 3 from Hamza's lunch-and-learn talks on agents. Using a made-up real estate agent, why a worker's wishlist speeds up the steps but leaves the hold-ups in place, and how to start a redesign from the outcome instead.
-- [Redesigning Maya's work](https://www.hamz.ai/lab/redesign/): Field note, part 3 of 3. The redesigned process, where the person sits for each action, rollout, recovery and evals, and the questions about her job that decide whether the redesign works.
-- [Artifacts](https://www.hamz.ai/lab/#proof): The two repos behind the lab: the open-source skills library with its eval harness, and a working prototype. Both clonable.
+- [What's actually running when an AI agent works](https://www.hamz.ai/lab/harness/): Field note: the first of three posts from Hamza's lunch-and-learn talks on agents. What the model, the harness, the context, and the tools each do when an AI agent works, and what to check when you hand an agent a task.
+- [Rebuilding the work from what it has to achieve](https://www.hamz.ai/lab/first-principles/): Field note, part 2 of 3 from Hamza's lunch-and-learn talks on agents. Using a made-up real estate agent, why a worker's wishlist speeds up the steps but leaves the hold-ups in place, and how to start a redesign from the outcome instead.
+- [Redesigning a real estate agent's work](https://www.hamz.ai/lab/redesign/): Field note, part 3 of 3. The redesigned process, where the person sits for each action, rollout, recovery and evals, and the questions about her job that decide whether the redesign works.
+- [Artifacts](https://www.hamz.ai/lab/#proof): The Reliable AI Skills repo and eval harness, the effort lattice's pre-registration and data, and Clara on GitHub.
 
 ## Guides
 
-- [Designing agentic systems](https://www.hamz.ai/designing-agentic-ai/): Field guide on choosing the shape of an agentic system: one agent or many, and where a step should stay plain code instead of a model. Originally built as an interactive primer on context allocation, model routing, and orchestration for MIT Sloan course 15.S50.
+- [Agent topologies and the shape of the work](https://www.hamz.ai/designing-agentic-ai/): Field guide on choosing the shape of an agentic system: one agent or many, and where a step should stay plain code instead of a model. Adapted from an MIT course Hamza is co-developing, worked end to end on one call-center billing dispute across 5 shapes.
 - [The same guide, in 3D](https://www.hamz.ai/designing-agentic-ai/visual/): The field guide as a spatial, walkable Three.js build. One inbound call, shaped five different ways.
 
 ## Work
 
-- [Overnight AI pipeline for a business-coaching company](https://www.hamz.ai/work/coaching-platform/): An anonymized case study. A coach cockpit, a client portal, and an overnight pipeline that turns every session into a review-and-approve step by morning, projected to give each coach 11.5 hours a week back.
-- [BD automation for a capital-markets advisory firm](https://www.hamz.ai/work/advisory-overnight/): An anonymized case study. Business development automation and AI enablement inside a customized Dynamics 365 environment: market events become tracked records that cannot silently expire, and AI-drafted outreach queues behind human review. Delivered across a seven-phase roadmap.
-- [Trip-feasibility engine for a business-aviation operator](https://www.hamz.ai/work/aviation-operations/): An anonymized case study. A 16-check trip-feasibility engine over 10+ enterprise data sources, with human override as a first-class citizen.
+- [The CRM stopped being a database and started acting](https://www.hamz.ai/work/advisory-overnight/): An anonymized case study. Business development automation and AI enablement inside a customized Dynamics 365 environment: market events become tracked records that cannot silently expire, and AI-drafted outreach queues behind human review. Delivered across a seven-phase roadmap.
+- [A trip-feasibility engine for a business-aviation operator](https://www.hamz.ai/work/aviation-operations/): An anonymized case study. A 17-check trip-feasibility engine over 10+ enterprise data sources, with human override as a first-class citizen.
 - [Case playtesting](https://www.hamz.ai/case-playtesting/): A method for pressure-testing decision materials against a simulated panel of AI personas before they meet a real audience.
 - [Clara](https://www.hamz.ai/clara/): A prototype that reads hard mail, classifies it, and explains it back in plain language with audio and deadline reminders.
 

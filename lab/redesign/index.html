@@ -11,11 +11,11 @@
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Redesigning Maya's work &middot; hamz.ai / lab</title>
+<title>Redesigning a real estate agent's work &middot; hamz.ai / lab</title>
 <meta name="description" content="A field note from my lunch-and-learn talks on AI agents: redesigning a real estate agent's work around an AI assistant, deciding where she sits for each action, rolling it out one step at a time, and the human questions that decide whether it works.">
 <link rel="canonical" href="https://www.hamz.ai/lab/redesign/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Redesigning Maya's work, and what it means for her">
+<meta property="og:title" content="Redesigning a real estate agent's work, and what it means for her">
 <meta property="og:description" content="Redesigning a real estate agent's work around an AI assistant, deciding where she sits for each action, rolling it out one step at a time, and the human questions that decide whether it works.">
 <meta property="og:url" content="https://www.hamz.ai/lab/redesign/">
 <meta property="og:site_name" content="hamz.ai">
@@ -23,10 +23,10 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Redesigning Maya's work, and what it means for her",
-  "name": "Redesigning Maya's work",
+  "headline": "Redesigning a real estate agent's work, and what it means for her",
+  "name": "Redesigning a real estate agent's work",
   "url": "https://www.hamz.ai/lab/redesign/",
-  "dateModified": "2026-11",
+  "dateModified": "2026-11-28",
   "about": "Redesigning a worker's process around an AI assistant: removing the by-hand work between steps, deciding where the person sits for each action, rollout, recovery, evals, and the human questions",
   "author": {
     "@type": "Person",
@@ -220,7 +220,7 @@
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">The lab / field note</div>
-    <h1>Redesigning Maya's work, and what it means for her</h1>
+    <h1>Redesigning a real estate agent's work, and what it means for her</h1>
     <p class="meta">Field note &middot; November 2026</p>
   </div>
 </header>
@@ -228,11 +228,14 @@
 <main>
   <div class="wrap">
 
-    <p>Alex is looking for a home and gives Maya, a real estate agent, this brief: &ldquo;I'm looking in Harbour District, under 5 million, with at least four bedrooms and a pool. I'd love somewhere quiet to read outside.&rdquo; Software can check the area, the $5M budget, the bedrooms, and the pool. The quiet place to read outside needs Maya's experience, and a visit.</p>
-    <p>Alex, Maya, and the homes are made up, and I use a real estate agent's work as the example in my lunch-and-learn talks on AI agents. In the October field note, <a href="../first-principles/">Rebuilding the work from what it has to achieve</a>, I mapped how Maya handles a brief like this today and started from what the work has to achieve: Alex receives suitable, trustworthy options and can choose a home to visit, and Maya can spend her time helping clients. In this field note, I redesign her work around that objective.</p>
+    <p>In the <a href="../first-principles/">previous post</a>, I looked at a real estate agent's work from first principles, using Maya and her buyer Alex (both made up, along with the homes, for my lunch-and-learn talks on AI agents). I mapped how Maya arranges a visit today and showed that her wishlist speeds up the steps she does on her own but leaves the hold-ups in place. From there, I set the objective in 2 sentences: &ldquo;Alex receives suitable, trustworthy options and can choose a home to visit. Maya can spend her time helping clients.&rdquo; In this post, I redesign Maya's work from that objective and look at what it means for her.</p>
 
-    <h2 id="what-disappears">What disappears from Maya's work</h2>
-    <p>In the redesign, Alex's brief is captured once. Software and an AI assistant search the permitted sites, gather the details, and fill the shortlist and the email from the fields they found. Maya judges the shortlist and sends it. Alex chooses a home to visit. The assistant proposes a time from Maya's calendar and the replies from Alex and the listing rep (the person who shows the home for the seller), and all 3 confirm it. If none of the options fit, Maya clarifies the brief with Alex and it goes around again.</p>
+    <h2 id="today">How Maya arranges a visit today</h2>
+    <p>Arranging a visit for Alex takes 7 steps, starting from a 2-sentence brief: Harbour District, under $5M, at least 4 bedrooms, a pool, and somewhere quiet to read outside. Software can check the first 4 but the fifth needs Maya's experience, and a visit. Alex and Maya start with the brief, then Maya searches multiple sites (the longest step), compares and gathers details, and writes and sends the options. Next, Alex chooses a home to visit. After that, Maya, Alex, and the listing rep (the person who shows the home for the seller) agree on a visit time, and Maya and Alex attend the visit. Maya is in 6 of the 7 steps and does 3 of them on her own.</p>
+    <p>Between those steps, Maya moves the information by hand. To search, she types the brief into Marketplace North and types it again into Marketplace South. To compare the homes, she copies prices, details, and pictures. To send the options, she rebuilds the email by hand. To agree on a visit time, she trades times by text and remembers her other showings and the drive. If none of the options fit, Maya goes back to Alex to clarify the brief and the whole process starts again.</p>
+
+    <h2 id="what-disappears">The redesigned process</h2>
+    <p>In the redesign, Alex's brief is captured once. Software and an AI assistant search the permitted sites, gather the details, and fill the shortlist and the email from the fields they found. Maya judges the shortlist and sends it. Alex chooses a home to visit. The assistant proposes a time from Maya's calendar and the replies from Alex and the listing rep, and all 3 confirm it. If none of the options fit, Maya clarifies the brief with Alex and it goes around again.</p>
 
     <!-- F1 · slide 41 · redraw, builds on scroll -->
     <figure class="build" data-step="450">
@@ -420,9 +423,9 @@
       <figcaption><span></span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
     </figure>
 
-    <p>The redesign takes out the by-hand work between the steps but leaves the work itself in place. Maya used to type the brief into Marketplace North and then again into Marketplace South, copy prices, details, and pictures, rebuild the email by hand, trade times by text, and keep her other showings and the drive in her head. In my own interviews, the least-liked work is often moving information from one place to another, and the favorite is helping people. The redesign hands that work to software.</p>
+    <p>The redesign takes out the by-hand work between the steps but leaves the work itself in place. In my own interviews, the least-liked work is often moving information from one place to another, and the favorite is helping people. The redesign hands moving that information to software.</p>
 
-    <h2 id="search">What the assistant does when it searches</h2>
+    <h2 id="search">How the assistant searches and drafts the options email</h2>
     <p>&ldquo;The assistant searches&rdquo; involves a few steps. Maya asks it to find homes that meet Alex's brief and draft the options email. Inside the assistant, the model (the part that writes the text and asks for steps) chooses the search and writes the request. The assistant reaches the marketplace through MCP (the Model Context Protocol, a standard way for an AI app like the assistant to connect to outside tools). Its MCP client, the assistant's side of the connection, sends the request to the Marketplace North MCP server, which offers 2 tools: <code>searchListings</code> and <code>getListing</code>. The server calls the marketplace's own listing API, the API checks access and returns the fields, and the result goes into the model's next input. Marketplace South works the same way. I explained <a href="../harness/#mcp">MCP</a> in more detail in the September field note.</p>
 
     <!-- F3 · slide 44 · redraw, static -->
@@ -530,7 +533,7 @@
       <figcaption><span>Maya checks it against the listings, edits it, and sends it herself.</span></figcaption>
     </figure>
 
-    <h2 id="scheduling">The schedule lived in Maya's head</h2>
+    <h2 id="scheduling">Scheduling the visit</h2>
     <p>Today, Maya trades times by text. She asks Alex, &ldquo;Could you do Thursday afternoon?&rdquo; and Alex says any time from 2 to 4. She asks the listing rep about seeing Cedar House on Thursday after 2, and the rep says 2:15 to 3:30 works. Neither of them knows that Maya has a 1:30 to 2:00 showing across town and 30 minutes to drive back, so 2:30 is the earliest she can make it. That constraint was never written down anywhere.</p>
     <p>Once Maya's calendar has the showing and the drive, and the replies from Alex and the rep are read in, software can compute the overlap.</p>
 
@@ -584,7 +587,7 @@
     <p>Maya and Alex visit Cedar House. Alex likes the courtyard and asks about afternoon noise, and Maya follows up. The quiet place to read outside is the part of the brief that needed the visit and Maya.</p>
     <p>If the agreed time stops working (say Maya's 2:30 becomes busy), the assistant asks everyone for another time and checks again before it confirms. If there's no common time, Maya takes over. The assistant never books through a conflict.</p>
 
-    <h2 id="needs">What the assistant needs</h2>
+    <h2 id="needs">What the assistant needs, and what it can't do</h2>
     <p>Building this mostly means writing down what the assistant is given, what it can run, and what it can't. The model sits inside a harness (the software around the model that runs the steps it asks for and checks the rules). The harness gives the model its context, which is everything the model reads on a call, and runs the tools the model asks for. These are the 4 parts I explained in the September field note on <a href="../harness/#parts">the model, harness, context, and tools</a>, filled in for Maya.</p>
 
     <!-- F6 · slide 50 · redraw, static -->
@@ -776,7 +779,7 @@
 
     <p>Each of Maya's actions gets one of the 4. The price, bedroom, and pool filter can be automated because it's the same kind of exact rule I'd keep in code. My field guide has more on <a href="../../designing-agentic-ai/#what-stays-human">which work an AI agent should do at all</a>.</p>
 
-    <h2 id="rollout">Rolling it out one step at a time</h2>
+    <h2 id="rollout">Rolling it out and planning recovery</h2>
     <p>I wouldn't switch all of this on at once. Step 1 is drafts only. Maya keeps working as she does today, compares the assistant's drafts with her own, and records what she corrects, so the assistant runs in &ldquo;shadow mode&rdquo; and nothing it produces reaches Alex. When the tests pass, step 2 adds limited visit booking: for a home Alex chose, with approved contacts and confirmed times. Sending the options to Alex stays Maya's action.</p>
     <p>I'd plan recovery before launch too, and it depends on what kind of step failed.</p>
 

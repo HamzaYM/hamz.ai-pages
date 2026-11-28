@@ -10,7 +10,7 @@ Served via GitHub Pages from the `main` branch at `https://hamzaym.github.io/ham
 
 - Lab: https://hamzaym.github.io/hamz.ai-pages/lab/
 - Builder: https://hamzaym.github.io/hamz.ai-pages/builder/
-- Designing agentic systems: https://hamzaym.github.io/hamz.ai-pages/designing-agentic-ai/
+- Agent topologies: https://hamzaym.github.io/hamz.ai-pages/designing-agentic-ai/
 - Work case studies: https://hamzaym.github.io/hamz.ai-pages/work/
 - Case playtesting: https://hamzaym.github.io/hamz.ai-pages/case-playtesting/
 - Clara showcase: https://hamzaym.github.io/hamz.ai-pages/clara/
@@ -28,8 +28,12 @@ lab/
   evidence/index.html       the skills study
   learn/index.html          glossary / how-this-works page
   chain/index.html          the Assurance Chain methodology page
-  notes/index.html          dated field notes
-  proof/index.html          artifacts page
+  shadow-lane/index.html    field note: running the cheap model in the shadows
+  harness/index.html        field note, series part 1: what's actually running when an AI agent works
+  first-principles/index.html  field note, series part 2: rebuilding the work from what it has to achieve
+  redesign/index.html       field note, series part 3: redesigning a real estate agent's work
+  notes/index.html          redirect to the field notes at /lab/#notes
+  proof/index.html          redirect to the artifacts at /lab/#proof
   og/                       social-preview images
 builder/
   index.html                monthly "what I'm building" page

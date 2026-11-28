@@ -42,7 +42,10 @@
     { "@type": "WebPage", "name": "The skills library", "url": "https://www.hamz.ai/lab/skills/" },
     { "@type": "WebPage", "name": "The Assurance Chain", "url": "https://www.hamz.ai/lab/chain/" },
     { "@type": "WebPage", "name": "The skills study", "url": "https://www.hamz.ai/lab/evidence/" },
-    { "@type": "WebPage", "name": "Field notes", "url": "https://www.hamz.ai/lab/#notes" }
+    { "@type": "WebPage", "name": "Field notes", "url": "https://www.hamz.ai/lab/#notes" },
+    { "@type": "Article", "name": "What's actually running when an AI agent works", "url": "https://www.hamz.ai/lab/harness/" },
+    { "@type": "Article", "name": "Rebuilding the work from what it has to achieve", "url": "https://www.hamz.ai/lab/first-principles/" },
+    { "@type": "Article", "name": "Redesigning a real estate agent's work, and what it means for her", "url": "https://www.hamz.ai/lab/redesign/" }
   ]
 }
 </script>
@@ -151,9 +154,9 @@
   .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
   .meta a{ color:var(--faint); }
   .meta a:hover{ color:var(--teal); }
-  .hero p:not(.meta){ max-width:712px; margin-top:18px; color:var(--dim); }
+  .hero p:not(.meta){ margin-top:18px; color:var(--dim); }
   .hero .meta + p{ margin-top:28px; }
-  .start-here{ max-width:712px; margin-top:18px; display:flex; flex-direction:column; color:var(--dim); }
+  .start-here{ margin-top:18px; display:flex; flex-direction:column; color:var(--dim); }
 
   main{ padding:36px 0 96px; }
   main p{ margin-bottom:18px; color:var(--dim); }
@@ -161,9 +164,6 @@
   main p:last-child{ margin-bottom:0; }
 
   /* sections: the h2 margin does the spacing */
-  .sec-eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin:56px 0 14px; }
-  .sec-eyebrow + h2{ margin-top:0; }
-  main > section:first-child .sec-eyebrow{ margin-top:20px; }
 
   /* flagship card (primary) + narrower secondary card, both single-column hairline boxes */
   .flag{ display:grid; grid-template-columns:1fr; gap:1px; background:var(--line);
@@ -174,7 +174,6 @@
   .fcard h3{ font-size:20px; margin-bottom:12px; }
   .fcard h3 a{ color:var(--ink); transition:color .15s; }
   .fcard h3 a:hover{ color:var(--teal); }
-  .fcard p, .fcard ul{ max-width:712px; }
   .fcard p{ margin-bottom:14px; }
   .fcard p:last-of-type{ margin-bottom:0; }
 
@@ -195,7 +194,7 @@
   /* lattice card chart */
   .lat-fig{ max-width:620px; }
   .lat-fig svg:not(.fig){ display:block; width:100%; height:auto; }
-  .lat-note{ font-family:var(--mono); font-size:12px; color:var(--faint); line-height:1.6; margin-top:8px; max-width:62ch; }
+  .lat-note{ font-family:var(--mono); font-size:12px; color:var(--faint); line-height:1.6; margin-top:8px; }
 
   /* anatomy diagram, reused from designing-agentic-ai/ */
   .anatomy-wrap{ max-width:560px; }
@@ -234,6 +233,10 @@
 
   /* field notes: the ledger, folded in from the former /lab/notes/ page */
   .notes{ margin-top:28px; border:1px solid var(--line); }
+  .also-lead + .notes{ margin-top:0; }
+  #series{ scroll-margin-top:72px; }
+  #series .also-lead{ margin-top:24px; }
+  .note .part{ display:block; color:var(--ink); margin-bottom:2px; }
   .note{ display:grid; grid-template-columns:96px 1fr auto; gap:20px; align-items:start;
          padding:22px; border-bottom:1px solid var(--line); background:var(--raised); transition:background .18s; }
   .note:last-child{ border-bottom:none; }
@@ -242,7 +245,7 @@
   .note .nt{ display:block; font-family:var(--display); font-size:17px; font-weight:600; color:var(--ink);
              line-height:1.3; margin-bottom:6px; transition:color .15s; }
   .note a.nt:hover{ color:var(--teal); }
-  .note .nbody p{ font-size:14px; line-height:1.6; color:var(--dim); max-width:60ch; margin:0; }
+  .note .nbody p{ font-size:14px; line-height:1.6; color:var(--dim); margin:0; }
   .note .nbody{ min-width:0; }
   .mx-wrap{ overflow-x:auto; margin:0 0 12px; }
   .nside{ display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
@@ -262,7 +265,7 @@
   .nx-cue::after{ content:"Read the note \2192"; }
   .nx[open] .nx-cue::after{ content:"Hide note \2191"; }
   .nx-body{ margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
-  .note .nx-body p{ font-size:14px; line-height:1.6; color:var(--dim); max-width:62ch; margin:0 0 12px; }
+  .note .nx-body p{ font-size:14px; line-height:1.6; color:var(--dim); margin:0 0 12px; }
   .note .nx-body p:last-child{ margin-bottom:0; }
   table.mx{ border-collapse:collapse; margin:0 0 12px; font-size:13px; }
   table.mx th, table.mx td{ border:1px solid var(--line); padding:6px 10px; text-align:left; color:var(--dim); font-weight:400; }
@@ -281,7 +284,7 @@
   .card b a:hover{ color:var(--teal); }
   .card a.go{ font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:0.04em; margin-top:6px; text-decoration:none; }
   .card a.go:hover{ text-decoration:underline; }
-  .card p{ max-width:712px; color:var(--dim); flex:1; margin:0; }
+  .card p{ color:var(--dim); flex:1; margin:0; }
   .card i{ font-style:normal; font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:0.04em; margin-top:6px; }
   .card-cross{ display:block; border-top:1px solid var(--line); padding:12px 24px;
                font-family:var(--mono); font-size:12px; color:var(--dim); background:var(--raised); transition:color .15s,background .15s; }
@@ -311,6 +314,7 @@
   @media (max-width:640px){
     .note{ grid-template-columns:1fr; gap:10px; }
     .note .date{ padding-top:0; }
+    .note .part{ display:inline; margin:0 12px 0 0; }
     .nside{ flex-direction:row; align-items:center; gap:14px; }
   }
   @media (max-width:560px){
@@ -359,7 +363,7 @@
     <p>This is where I publish research on how AI systems behave, the methods I use to test them, and the standards my client work has to pass.</p>
     <p>The client work stays private. The experiments, evaluation methods, and evidence behind it do not.</p>
     <div class="start-here" aria-label="Where to start">
-      <span>New to AI systems? I'd start with <a href="../designing-agentic-ai/">Agent Topologies</a>.</span>
+      <span>New to AI systems? I'd start with <a href="#series">the lunch-and-learn series</a>.</span>
       <span>Technical builder? I'd start with <a href="skills/">the Skills Library</a>.</span>
       <span>Interested in evidence? I'd start with <a href="lattice/">the Effort Lattice</a>.</span>
       <span>Evaluating my client work? I'd start with <a href="chain/">the Assurance Chain</a>.</span>
@@ -369,9 +373,148 @@
 
 <main>
 
+  <section id="notes">
+    <div class="wrap rv">
+      <h2>Field notes</h2>
+      <div class="series" id="series">
+        <div class="also-lead">Lunch-and-learn series</div>
+        <div class="notes">
+
+        <div class="note" id="note-harness">
+          <span class="date"><span class="part">Part 1</span>Sep 2026</span>
+          <div class="nbody">
+            <a class="nt" href="harness/">What's actually running when an AI agent works</a>
+            <p>I break down what the model, the harness, the context, and the tools each do when an agent works, and what to check when you hand one a task.</p>
+          </div>
+          <div class="nside">
+          </div>
+        </div>
+
+        <div class="note" id="note-first-principles">
+          <span class="date"><span class="part">Part 2</span>Oct 2026</span>
+          <div class="nbody">
+            <a class="nt" href="first-principles/">Rebuilding the work from what it has to achieve</a>
+            <p>I map how a real estate agent arranges a home visit today, show why her own wishlist speeds up the steps but leaves the hold-ups where they are, and start instead from the objective for her client and for her.</p>
+          </div>
+          <div class="nside">
+          </div>
+        </div>
+
+        <div class="note" id="note-redesign">
+          <span class="date"><span class="part">Part 3</span>Nov 2026</span>
+          <div class="nbody">
+            <a class="nt" href="redesign/">Redesigning a real estate agent's work, and what it means for her</a>
+            <p>I redesign a real estate agent's work around an AI assistant: I take out the by-hand work between steps, decide where she sits for each action, roll it out one step at a time, and look at the questions about her job that decide whether it works.</p>
+          </div>
+          <div class="nside">
+          </div>
+        </div>
+
+        </div>
+      </div>
+      <div class="also-lead">Earlier notes</div>
+      <div class="notes">
+
+        <div class="note">
+          <span class="date">Aug 2026</span>
+          <div class="nbody">
+            <span class="nt">Moving a production eval harness onto Outcomes</span>
+            <p>Rubric-graded agent loops just became a platform primitive. What the platform covers, what it does not, and what I kept custom when I moved my harness onto it.</p>
+          </div>
+          <div class="nside">
+            <span class="chip drafting hot" tabindex="0" data-tt="Drafting" data-tip="A first version exists and has not shipped.">Drafting</span>
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="date">Jul 2026</span>
+          <div class="nbody">
+            <a class="nt" href="lattice/">Skills or reasoning effort: which matters more?</a>
+            <p>Across every dialed model, higher effort reliably raised what the models do on their own (the floor), so <span class="hot" tabindex="0" data-tt="H1" data-tip="H1: raising effort alone lifts a model's score without skills by at least 3 percentage points between its pre-registered endpoints.">H1</span> is supported. However, it did not reliably reduce what the skills add on top, so <span class="hot" tabindex="0" data-tt="H2" data-tip="H2: what the skills add (the loaded score minus the cold score) shrinks by at least 3 points from the low endpoint to the top one.">H2</span> is not supported under <span class="hot" tabindex="0" data-tt="The rule" data-tip="Verdicts are computed only on the cells at each model's lowest and top effort, each run three times, under a 3 percentage point minimum effect frozen before any run. No model's shrinkage cleared the bar.">my pre-registered rule</span>. In practical terms, skills remain significant regardless of the model or effort level. I added Fable max later and the verdicts remained the same.</p>
+          </div>
+          <div class="nside">
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="date">Jul 2026</span>
+          <div class="nbody">
+            <a class="nt" href="evidence/">Do Claude Code skills change agent behavior?</a>
+            <p>26 candidate skills I built with Claude's help, and the harness that graded 8 of them <span class="hot" tabindex="0" data-tt="Definition" data-tip="Judges saw the two reports for a task in an alternating order and were not told which arm was which.">order-blinded</span>. <span class="hot" tabindex="0" data-tt="Definition" data-tip="A pre-registered pass/fail expectation a task output either meets or does not.">Must-hits</span> went from <span class="hot" tabindex="0" data-tt="Provenance" data-tip="Summed from the recovered per-task judge data: 14 tasks of 3 expectations plus 2 of 4. Verified independently during the inventory pass.">26/50 to 46/50</span>. The write-up ships with the library.</p>
+          </div>
+          <div class="nside">
+          </div>
+        </div>
+
+        <div class="note" id="note-case-playtesting">
+          <span class="date">Jul 2026</span>
+          <div class="nbody">
+            <details class="nx">
+              <summary>
+                <span class="nt">Case playtesting: a simulated classroom reads the case cold</span>
+                <span class="nx-cue"></span>
+              </summary>
+              <div class="nx-body">
+                <p>Before a case draft for a graduate course session went in front of real people, I ran it past a fake room first.</p>
+                <p>The setup: seventeen persona agents, each one seat. A risk officer, a CFO, a platform engineer, a policy staffer, and so on, each defined by a professional background, a temperament, and nothing else. Each seat knows exactly what I gave it, and nothing it happened to pick up along the way. The seats are spread across three model tiers. Seventeen copies of the same model give you seventeen flavors of the same read; mixing tiers gives you the skimming executive and the person who checks the exhibits twice, which is what a real room contains.</p>
+                <p>The protocol is the part I'd defend hardest. Every seat reads the draft blind and returns a structured vote. No cross-talk, no anchoring on the loudest agent. Then a withheld fact is revealed and the panel votes again. The gap between round one and round two shows whether the case actually changed minds or everyone just held their seat.</p>
+                <p>I ran the loop the way you'd playtest a board game: full run, read the transcript, revise the draft, run it again. The panel caught things I would have found out the hard way in class, like which exhibit the fast readers skipped and where the discussion stalled with nowhere to go.</p>
+                <p>The rule I took away: A room where people read something and then decide is a shape that you can rebuild with agents. You can cast the seats (give each one a person to be: a risk officer, a CFO, a policy staffer, and decide what each knows), wire the protocol, simulate the meeting before it exists, and revise before bringing anything forward. Upon gathering more data on how reality unfolded, you can incorporate that and revise.</p>
+              </div>
+            </details>
+          </div>
+          <div class="nside">
+            <a class="mini" href="../case-playtesting/">the case study &rarr;</a>
+          </div>
+        </div>
+
+        <div class="note" id="note-shadow-model">
+          <span class="date">Jul 2026</span>
+          <div class="nbody">
+            <a class="nt" href="shadow-lane/">Running the cheap model in the shadows before letting it drive</a>
+            <p>The cheap, fast tier costs a fraction as much so I kept asking myself: would it be possible to switch and maintain this level of performance? Instead of just switching, I built a "shadow lane" and let 48 staging intakes settle the debate.</p>
+          </div>
+          <div class="nside">
+          </div>
+        </div>
+
+        <div class="note" id="note-feasibility-engine">
+          <span class="date">Jul 2026</span>
+          <div class="nbody">
+            <details class="nx">
+              <summary>
+                <span class="nt">A feasibility engine that answers the dispatcher's questions, not mine</span>
+                <span class="nx-cue"></span>
+              </summary>
+              <div class="nx-body">
+                <p>At a business-aviation operator, every trip request has to clear the same gauntlet before anyone commits an aircraft: can the passengers actually enter that country, is the airport open and staffed when they land, is the tail out for maintenance, does the crew have legal duty time left, will they arrive in daylight where that matters. Dispatchers carry this checklist in their heads. We built it into software.</p>
+                <p>The engine runs those checks in parallel against each trip, down to the details: domestic legs where customs and visas don't apply, aerodrome clearance hours, maintenance downtime that overlaps the trip dates, scheduling conflicts, and crew duty time computed across all legs, adjusted for the regulatory category the flight operates under. Each check comes back with a status and its reasoning, not just a red or green light.</p>
+                <p>Two design calls mattered more than any individual check. First, thresholds came from the operations floor, not from us; two legs of the same flight only count as a conflict when the gap is under 45 minutes, because above that the schedule absorbs it. Second, overrides are first-class. A dispatcher can wave a check through, and the engine reruns everything afterward so the override is a recorded decision on fresh data, not a silenced alarm.</p>
+                <p>A feasibility engine earns trust by encoding the questions experts already ask, showing its work, and keeping the final call with the human.</p>
+              </div>
+            </details>
+          </div>
+          <div class="nside">
+            <a class="mini" href="https://www.hamz.ai/work/aviation-operations/">the case study &rarr;</a>
+          </div>
+        </div>
+
+        <div class="note">
+          <span class="date">2026</span>
+          <div class="nbody">
+            <a class="nt" href="../designing-agentic-ai/">Agent topologies and the shape of the work</a>
+            <p>The field guide on choosing the shape of an agentic system: 5 shapes, and where a step should stay plain code instead of a model. Adapted from an MIT course I'm co-developing, worked end to end on one call-center billing dispute.</p>
+          </div>
+          <div class="nside">
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <section id="flagship">
     <div class="wrap rv">
-      <div class="sec-eyebrow">Research</div>
       <h2>Research and methods</h2>
       <p class="learn-pointer">If a term below is new, start with my <a href="learn/">Learn page</a>.</p>
       <div class="flag">
@@ -588,7 +731,7 @@
       </div>
 
       <div class="also-lead">Also shipped</div>
-      <div class="flag" style="max-width:640px">
+      <div class="flag">
         <div class="fcard">
           <div class="fcard-head">
             <div class="tag">skills/ &rarr;</div>
@@ -636,15 +779,15 @@
         </a>
         -->
         <a class="stage" href="https://www.hamz.ai/work/advisory-overnight/">
-          <b>BD automation for a capital-markets advisory firm</b>
+          <b>The CRM stopped being a database and started acting</b>
           <p>Inside a customized Dynamics 365 environment: market events become tracked records with owners that cannot silently expire, and AI-drafted outreach queues behind human review.</p>
         </a>
         <a class="stage" href="shadow-lane/">
-          <b>A shadow lane for swapping models on a healthcare platform</b>
+          <b>Running the cheap model in the shadows before letting it drive</b>
           <p>The cheaper tier ran silently beside the default on real staging traffic, agreement was scored on every intake, and 48 of them settled which roles it could take.</p>
         </a>
         <a class="stage" href="https://www.hamz.ai/work/aviation-operations/">
-          <b>Trip-feasibility engine for a business-aviation operator</b>
+          <b>A trip-feasibility engine for a business-aviation operator</b>
           <p>A 17-check trip-feasibility engine over 10+ enterprise data sources, replacing hours of manual checking per trip, and a dispatcher can override any check.</p>
         </a>
       </div>
@@ -676,159 +819,8 @@
     </div>
   </section>
 
-  <section id="notes">
-    <div class="wrap rv">
-      <div class="sec-eyebrow">Field notes</div>
-      <h2>Field notes</h2>
-      <div class="notes">
-
-        <div class="note" id="note-redesign">
-          <span class="date">Nov 2026</span>
-          <div class="nbody">
-            <a class="nt" href="redesign/">Redesigning Maya's work, and what it means for her</a>
-            <p>I redesign a real estate agent's work around an AI assistant: I take out the by-hand work between steps, decide where she sits for each action, roll it out one step at a time, and look at the questions about her job that decide whether it works.</p>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-            <a class="mini" href="redesign/">the note &rarr;</a>
-          </div>
-        </div>
-
-        <div class="note" id="note-first-principles">
-          <span class="date">Oct 2026</span>
-          <div class="nbody">
-            <a class="nt" href="first-principles/">Rebuilding the work from what it has to achieve</a>
-            <p>I map how a real estate agent arranges a home visit today, show why her own wishlist speeds up the steps but leaves the hold-ups where they are, and start instead from the objective for her client and for her.</p>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-            <a class="mini" href="first-principles/">the note &rarr;</a>
-          </div>
-        </div>
-
-        <div class="note" id="note-harness">
-          <span class="date">Sep 2026</span>
-          <div class="nbody">
-            <a class="nt" href="harness/">What's actually running when an AI agent works</a>
-            <p>In the first of three posts from my lunch-and-learn talks on agents, I break down what the model, the harness, the context, and the tools each do when an agent works, and what to check when you hand one a task.</p>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-            <a class="mini" href="harness/">the note &rarr;</a>
-          </div>
-        </div>
-
-        <div class="note">
-          <span class="date">Aug 2026</span>
-          <div class="nbody">
-            <span class="nt">Moving a production eval harness onto Outcomes</span>
-            <p>Rubric-graded agent loops just became a platform primitive. What the platform covers, what it does not, and what I kept custom when I moved my harness onto it.</p>
-          </div>
-          <div class="nside">
-            <span class="chip drafting hot" tabindex="0" data-tt="Drafting" data-tip="A first version exists and has not shipped.">Drafting</span>
-          </div>
-        </div>
-
-        <div class="note">
-          <span class="date">Jul 2026</span>
-          <div class="nbody">
-            <a class="nt" href="lattice/">Does reasoning effort replace skills? A pre-registered 16-cell effort lattice</a>
-            <p>Across every dialed model, higher effort reliably raised what the models do on their own (the floor), so <span class="hot" tabindex="0" data-tt="H1" data-tip="H1: raising effort alone lifts a model's score without skills by at least 3 percentage points between its pre-registered endpoints.">H1</span> is supported. However, it did not reliably reduce what the skills add on top, so <span class="hot" tabindex="0" data-tt="H2" data-tip="H2: what the skills add (the loaded score minus the cold score) shrinks by at least 3 points from the low endpoint to the top one.">H2</span> is not supported under <span class="hot" tabindex="0" data-tt="The rule" data-tip="Verdicts are computed only on the cells at each model's lowest and top effort, each run three times, under a 3 percentage point minimum effect frozen before any run. No model's shrinkage cleared the bar.">my pre-registered rule</span>. In practical terms, skills remain significant regardless of the model or effort level. I added Fable max later and the verdicts remained the same.</p>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-            <a class="mini" href="lattice/">study &rarr;</a>
-          </div>
-        </div>
-
-        <div class="note">
-          <span class="date">Jul 2026</span>
-          <div class="nbody">
-            <a class="nt" href="https://github.com/HamzaYM/reliable-ai-skills">Do Claude Code skills actually work? An order-blinded A/B across 16 tasks</a>
-            <p>26 candidate skills I built with Claude's help, and the harness that graded 8 of them <span class="hot" tabindex="0" data-tt="Definition" data-tip="Judges saw the two reports for a task in an alternating order and were not told which arm was which.">order-blinded</span>. <span class="hot" tabindex="0" data-tt="Definition" data-tip="A pre-registered pass/fail expectation a task output either meets or does not.">Must-hits</span> went from <span class="hot" tabindex="0" data-tt="Provenance" data-tip="Summed from the recovered per-task judge data: 14 tasks of 3 expectations plus 2 of 4. Verified independently during the inventory pass.">26/50 to 46/50</span>. The write-up ships with the library.</p>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-            <a class="mini" href="evidence/">the skills study &rarr;</a>
-          </div>
-        </div>
-
-        <div class="note" id="note-case-playtesting">
-          <span class="date">Jul 2026</span>
-          <div class="nbody">
-            <details class="nx">
-              <summary>
-                <span class="nt">Case playtesting: a simulated classroom reads the case cold</span>
-                <span class="nx-cue"></span>
-              </summary>
-              <div class="nx-body">
-                <p>Before a case draft for a graduate course session went in front of real people, I ran it past a fake room first.</p>
-                <p>The setup: seventeen persona agents, each one seat. A risk officer, a CFO, a platform engineer, a policy staffer, and so on, each defined by a professional background, a temperament, and nothing else. Each seat knows exactly what I gave it, and nothing it happened to pick up along the way. The seats are spread across three model tiers. Seventeen copies of the same model give you seventeen flavors of the same read; mixing tiers gives you the skimming executive and the person who checks the exhibits twice, which is what a real room contains.</p>
-                <p>The protocol is the part I'd defend hardest. Every seat reads the draft blind and returns a structured vote. No cross-talk, no anchoring on the loudest agent. Then a withheld fact is revealed and the panel votes again. The gap between round one and round two shows whether the case actually changed minds or everyone just held their seat.</p>
-                <p>I ran the loop the way you'd playtest a board game: full run, read the transcript, revise the draft, run it again. The panel caught things I would have found out the hard way in class, like which exhibit the fast readers skipped and where the discussion stalled with nowhere to go.</p>
-                <p>The rule I took away: A room where people read something and then decide is a shape that you can rebuild with agents. You can cast the seats (give each one a person to be: a risk officer, a CFO, a policy staffer, and decide what each knows), wire the protocol, simulate the meeting before it exists, and revise before bringing anything forward. Upon gathering more data on how reality unfolded, you can incorporate that and revise.</p>
-              </div>
-            </details>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-            <a class="mini" href="https://www.hamz.ai/case-playtesting/">the case study &rarr;</a>
-          </div>
-        </div>
-
-        <div class="note" id="note-shadow-model">
-          <span class="date">Jul 2026</span>
-          <div class="nbody">
-            <a class="nt" href="shadow-lane/">Running the cheap model in the shadows before letting it drive</a>
-            <p>The cheap, fast tier costs a fraction as much so I kept asking myself: would it be possible to switch and maintain this level of performance? Instead of just switching, I built a "shadow lane" and let 48 staging intakes settle the debate.</p>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-            <a class="mini" href="shadow-lane/">the note &rarr;</a>
-          </div>
-        </div>
-
-        <div class="note" id="note-feasibility-engine">
-          <span class="date">Jul 2026</span>
-          <div class="nbody">
-            <details class="nx">
-              <summary>
-                <span class="nt">A feasibility engine that answers the dispatcher's questions, not mine</span>
-                <span class="nx-cue"></span>
-              </summary>
-              <div class="nx-body">
-                <p>At a business-aviation operator, every trip request has to clear the same gauntlet before anyone commits an aircraft: can the passengers actually enter that country, is the airport open and staffed when they land, is the tail out for maintenance, does the crew have legal duty time left, will they arrive in daylight where that matters. Dispatchers carry this checklist in their heads. We built it into software.</p>
-                <p>The engine runs those checks in parallel against each trip, down to the details: domestic legs where customs and visas don't apply, aerodrome clearance hours, maintenance downtime that overlaps the trip dates, scheduling conflicts, and crew duty time computed across all legs, adjusted for the regulatory category the flight operates under. Each check comes back with a status and its reasoning, not just a red or green light.</p>
-                <p>Two design calls mattered more than any individual check. First, thresholds came from the operations floor, not from us; two legs of the same flight only count as a conflict when the gap is under 45 minutes, because above that the schedule absorbs it. Second, overrides are first-class. A dispatcher can wave a check through, and the engine reruns everything afterward so the override is a recorded decision on fresh data, not a silenced alarm.</p>
-                <p>A feasibility engine earns trust by encoding the questions experts already ask, showing its work, and keeping the final call with the human.</p>
-              </div>
-            </details>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-            <a class="mini" href="https://www.hamz.ai/work/aviation-operations/">the case study &rarr;</a>
-          </div>
-        </div>
-
-        <div class="note">
-          <span class="date">2026</span>
-          <div class="nbody">
-            <a class="nt" href="https://www.hamz.ai/designing-agentic-ai/">Designing agentic systems</a>
-            <p>The field guide on how we decide the shape of an agentic system: one agent or many, and where a step should stay plain code instead of a model. The same page carries the interactive agent-topologies primer built for a new MIT Sloan course.</p>
-          </div>
-          <div class="nside">
-            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
-          </div>
-        </div>
-
-      </div>
-      <p class="legend">published &middot; the write-up is public &nbsp;/&nbsp; drafting &middot; not yet</p>
-    </div>
-  </section>
-
   <section id="proof">
     <div class="wrap rv">
-      <div class="sec-eyebrow">Artifacts</div>
       <h2>Public artifacts you can inspect</h2>
       <p>These are the artifacts behind the receipts: a repo you can clone, a study you can re-run, a prototype you can break, etc.</p>
       <div class="grid">

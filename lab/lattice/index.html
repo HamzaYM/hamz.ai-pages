@@ -22,7 +22,7 @@
 <link rel="canonical" href="https://www.hamz.ai/lab/lattice/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="hamz.ai">
-<meta property="og:title" content="The effort lattice · hamz.ai / lab">
+<meta property="og:title" content="Skills or reasoning effort: which matters more?">
 <meta property="og:description" content="Skills or reasoning effort: which matters more? A pre-registered lattice across three dialed Claude models at five effort levels each, plus Haiku at its fixed baseline, found the skill advantage held.">
 <meta property="og:url" content="https://www.hamz.ai/lab/lattice/">
 <meta name="twitter:card" content="summary_large_image">
@@ -32,10 +32,10 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "Does turning up reasoning effort replace skills?",
+  "headline": "Skills or reasoning effort: which matters more?",
   "name": "The effort lattice",
   "url": "https://www.hamz.ai/lab/lattice/",
-  "dateModified": "2026-07-11",
+  "dateModified": "2026-11-28",
   "about": "AI agent evaluation",
   "author": {
     "@type": "Person",
@@ -167,7 +167,7 @@
   .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em;
             text-transform:uppercase; color:var(--acc); margin-bottom:22px; }
   h1{ font-size:clamp(34px,6vw,62px); font-weight:600; line-height:1.02; max-width:20ch; margin-bottom:26px; }
-  .lede{ font-size:clamp(18px,2.3vw,22px); color:var(--dim); max-width:var(--measure); line-height:1.5; }
+  .lede{ font-size:clamp(18px,2.3vw,22px); color:var(--dim); line-height:1.5; }
   .lede strong{ font-weight:500; }
 
   /* in-page anchor nav */
@@ -178,7 +178,7 @@
   .page-nav a b{ color:var(--acc); font-weight:500; margin-right:8px; }
 
   /* draft banner */
-  .draft{ margin-top:34px; max-width:760px; border:1px dashed var(--amber); padding:14px 18px;
+  .draft{ margin-top:34px; border:1px dashed var(--amber); padding:14px 18px;
           font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.03em; }
 
   /* sections */
@@ -188,9 +188,9 @@
   .sec-eyebrow .num{ color:var(--faint); margin-right:10px; }
   h2{ font-size:clamp(26px,4vw,40px); margin-bottom:24px; }
   h3{ font-size:20px; margin:40px 0 14px; }
-  section p{ max-width:var(--measure); margin-bottom:16px; color:var(--ink); }
+  section p{ margin-bottom:16px; color:var(--ink); }
   section li{ color:var(--ink); }
-  .lead{ font-size:20px; color:var(--ink); max-width:var(--measure); }
+  .lead{ font-size:20px; color:var(--ink); }
 
   /* collapsible section accordions (ported from lattice/explorer) */
   details.sec{border:none;background:none;margin:0 0 .4rem;border-radius:0}
@@ -379,7 +379,7 @@
     .tabs-bar{ display:none !important; }
   }
 
-  .cardrow{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; max-width:920px; margin:36px auto 8px; align-items:start; }
+  .cardrow{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin:36px 0 8px; align-items:start; }
   .mini-card{ border:1px solid var(--line); background:var(--raised); padding:22px 24px; }
   .mini-card .ct{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--acc); margin-bottom:10px; }
   .mini-card p{ font-size:15px; margin-bottom:10px; max-width:none; }
@@ -410,9 +410,9 @@
   .takeaways .tk b{ color:var(--ink); font-weight:500; display:block; margin-bottom:4px; }
 
   h4{ font-size:15.5px; margin:26px 0 8px; }
-  ul.plain-list{ list-style:none; max-width:var(--measure); margin:0 0 16px; }
+  ul.plain-list{ list-style:none; margin:0 0 16px; }
   ul.plain-list li{ padding:8px 0 8px 16px; border-left:2px solid var(--line-strong); margin-bottom:10px; font-size:15px; }
-  .skill-groups{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:0 32px; max-width:920px; margin:0 auto; }
+  .skill-groups{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:0 32px; }
   .skill-groups ul{ list-style:none; margin:0 0 6px; }
   .skill-groups li{ font-size:14px; padding:7px 0; border-bottom:1px solid var(--line); }
   .skill-groups li:last-child{ border-bottom:none; }
@@ -508,6 +508,7 @@
     #cost-fig svg polyline[stroke-dasharray]{ stroke-dasharray:14 10; }
     #fig-perf-full svg circle, #fig-perf-zoom svg circle, #cost-fig svg circle{ r:9px; stroke-width:3.5; }
   }
+  @media (max-width:640px){ nav.site-nav .brand-lab{margin-left:-6px;} }
 </style>
 </head>
 <body>
@@ -550,7 +551,7 @@ document.documentElement.classList.add('js');
     <div class="crumbs">
       <a href="../">&larr; the lab</a>
       <a href="https://www.hamz.ai">&larr; hamz.ai</a>
-      <span>Updated July 2026</span>
+      <span>Updated November 2026</span>
     </div>
     <div class="eyebrow">The lab / the effort lattice</div>
     <h1>Skills or reasoning effort: which matters more?</h1>
@@ -1683,6 +1684,7 @@ document.documentElement.classList.add('js');
     <span>
       <a href="https://github.com/HamzaYM">GitHub</a>
       <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="../../builder/">Builder</a>
       <a href="https://www.hamz.ai">hamz.ai &rarr;</a>
     </span>
   </div>

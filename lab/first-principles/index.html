@@ -11,7 +11,7 @@
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Work from first principles &middot; hamz.ai / lab</title>
+<title>Rebuilding the work from what it has to achieve &middot; hamz.ai / lab</title>
 <meta name="description" content="A field note from my lunch-and-learn talks on agents: mapping a real estate agent's work as it is done today, why her wishlist leaves the hold-ups where they are, and starting from the objective for the client and for her.">
 <link rel="canonical" href="https://www.hamz.ai/lab/first-principles/">
 <meta property="og:type" content="article">
@@ -24,9 +24,10 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Rebuilding the work from what it has to achieve",
-  "name": "Work from first principles",
+  "name": "Rebuilding the work from what it has to achieve",
   "url": "https://www.hamz.ai/lab/first-principles/",
-  "dateModified": "2026-10",
+  "datePublished": "2026-10",
+  "dateModified": "2026-11-28",
   "about": "Redesigning work with AI agents from first principles: map the work as it is today, then start from the outcome",
   "author": {
     "@type": "Person",
@@ -164,7 +165,7 @@
   .rows .v{ color:var(--dim); }
   .rows .v strong{ display:block; color:var(--ink); font-weight:600; }
   .objective{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; }
-  .objective p{ font-family:var(--display); font-size:21px; line-height:1.35; font-weight:500; color:var(--ink); margin:0; text-wrap:balance; }
+  .objective p{ font-family:var(--display); font-size:21px; line-height:1.35; font-weight:500; color:var(--ink); margin:0; }
   .objective p + p{ margin-top:14px; }
 
   .takeaway{ border-left:3px solid var(--teal); padding:2px 0 2px 18px; color:var(--ink); }
@@ -214,6 +215,7 @@
 <main>
   <div class="wrap">
 
+    <p>In the <a href="../harness/">previous post</a>, I broke down the model, the harness, the context, and the tools, along with what to check when you hand an agent a task, and in this post I step back from the system to look at the work itself from first principles.</p>
     <p>Alex is looking for a home and gives Maya, a real estate agent, a brief in 2 sentences.</p>
     <blockquote class="said">&ldquo;I'm looking in Harbour District, under 5 million, with at least four bedrooms and a pool. I'd love somewhere quiet to read outside.&rdquo;</blockquote>
     <p>Alex, Maya, and the listings are made up. In my lunch-and-learn talks on AI agents, I ask everyone to put themselves in a real estate agent's shoes, and Maya's work is the example I use to redesign a job.</p>
@@ -258,7 +260,7 @@
     <p>Masha Shunko and Serguei Netessine make this case in &ldquo;<a href="https://hbr.org/2026/09/stop-automating-old-processes-design-new-ones-instead">Stop Automating Old Processes. Design New Ones Instead</a>&rdquo; (Harvard Business Review, September 14, 2026). The article's summary says companies fail to get enterprise-wide returns from AI &ldquo;because they automate individual tasks rather than redesign the workflows that produce business value.&rdquo;</p>
 
     <h2 id="first-principles">Start from what the work has to achieve</h2>
-    <p>First-principles thinking here means rebuilding Maya's work from what it has to achieve. I break it into 4 parts, and the fourth brings in an assistant: an AI model working inside a harness (the software that runs the process around the model), with the information it's given (context) and the actions it can take (tools), as I described in the <a href="../harness/#parts">last post</a>.</p>
+    <p>First-principles thinking here means rebuilding Maya's work from what it has to achieve. I break it into 4 parts, and the fourth brings in an assistant: an AI model working inside a harness (the software that runs the process around the model), with the information it's given (context) and the actions it can take (tools), from <a href="../harness/#parts">part 1</a>.</p>
 
     <!-- F4 · slide 39 · HTML rows -->
     <figure>
