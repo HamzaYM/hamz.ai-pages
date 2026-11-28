@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
+<!--
+  hamz.ai/lab/harness · Field note as its own page (Sep 2026).
+  First of three posts from the lunch-and-learn talks on agents: the model,
+  the harness, the context, and the tools. The same note is listed on
+  /lab/#notes as #note-harness. Serve statically so crawlers and AI fetchers
+  read full text. Diagrams are inline SVG; the three JPEGs in img/ are slides
+  from the talk itself.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model, harness, context, tools &middot; hamz.ai / lab</title>
+<meta name="description" content="A field note from my lunch-and-learn talks on agents: what the model, the harness, the context, and the tools each do when an AI agent works, and what to check when you hand a task to one.">
+<link rel="canonical" href="https://www.hamz.ai/lab/harness/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What's actually running when an AI agent works">
+<meta property="og:description" content="What the model, the harness, the context, and the tools each do when an AI agent works, and what to check when you hand a task to one.">
+<meta property="og:url" content="https://www.hamz.ai/lab/harness/">
+<meta property="og:site_name" content="hamz.ai">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What's actually running when an AI agent works",
+  "name": "Model, harness, context, tools",
+  "url": "https://www.hamz.ai/lab/harness/",
+  "dateModified": "2026-09",
+  "about": "How an AI agent system works: the model, the harness, the context, and the tools",
+  "author": {
+    "@type": "Person",
+    "name": "Hamza Malik",
+    "url": "https://www.hamz.ai",
+    "sameAs": ["https://linkedin.com/in/hamzaymalik", "https://github.com/HamzaYM"]
+  },
+  "description": "What the model, the harness, the context, and the tools each do when an AI agent works, and what to check when you hand a task to one."
+}
+</script>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAMAAADU9GbKAAAAA1BMVEUq2K/E9YyxAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-loud:#2BD7AF;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    /* diagram roles: model / person and context / tools and software */
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --slide:#FAF9F5;
+  }
+  @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#757C77;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+  } }
+  :root[data-theme="dark"]{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58;
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+  }
+  :root[data-theme="light"]{
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#757C77;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
+        -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2{ font-family:var(--display); }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
+  a{ color:var(--teal); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  code{ font-family:var(--mono); font-size:.88em; color:var(--ink); }
+  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; }
+
+  nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
+  nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
+  nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+  @media (max-width:640px){ nav.site-nav{ position:static; } }
+  .lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+  .lab-nav a:hover{ color:var(--teal); text-decoration:none; }
+  .theme-toggle{ display:flex; border:1px solid var(--line); }
+  .theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+  .theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
+
+  header.hero{ padding:64px 0 8px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+  .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  main{ padding:36px 0 96px; }
+  main p{ margin-bottom:18px; color:var(--dim); }
+  main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
+
+  /* figures */
+  figure{ margin:28px 0 30px; }
+  figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-size:14px; line-height:1.5; color:var(--dim); }
+  .replay{ font-family:var(--mono); font-size:11px; color:var(--dim); background:none; border:0; padding:0; cursor:pointer; white-space:nowrap; }
+  .replay:hover,.replay:focus-visible{ color:var(--teal); }
+  .shot img{ display:block; width:100%; height:auto; border:1px solid var(--line); background:var(--slide); }
+  .fig{ width:100%; height:auto; display:block; font-family:var(--sans); overflow:visible; }
+  .fig .shell{ fill:none; stroke:var(--shell); stroke-dasharray:4 4; }
+  .fig .frame{ fill:none; stroke:var(--shell); }
+  .fig .store{ fill:none; stroke:var(--shell); }
+  .fig .ctx{ fill:var(--ctx-f); stroke:var(--ctx-s); }
+  .fig .model{ fill:var(--mod-f); stroke:var(--mod-s); }
+  .fig .tool{ fill:var(--tool-f); stroke:var(--tool-s); }
+  .fig .h{ font-family:var(--display); font-weight:600; font-size:15px; fill:var(--fig-ink); }
+  .fig .b{ font-size:11.5px; fill:var(--fig-dim); }
+  .fig .bi{ font-size:11.5px; fill:var(--fig-ink); }
+  .fig .code{ font-family:var(--mono); font-size:10.5px; fill:var(--fig-ink); }
+  .fig .cap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--fig-dim); }
+  .fig .loopcap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--teal); }
+  .fig .edge{ stroke:var(--edge); stroke-width:1.5; fill:none; }
+  .fig .loop{ stroke:var(--teal); stroke-width:1.5; fill:none; }
+  .fig .st{ transition:opacity .45s ease; }
+  figure.pre .st{ opacity:0; }
+  .narrow{ display:none; }
+  @media (max-width:760px){ .fig.wide{ display:none; } .fig.narrow{ display:block; max-width:420px; } }
+
+  /* table and card figures */
+  .rows{ border-top:1px solid var(--line); }
+  .rows .r{ display:grid; grid-template-columns:120px 1fr; gap:4px 20px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .rows .k{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); padding-top:3px; }
+  .rows .k i{ display:inline-block; width:8px; height:8px; margin-right:8px; border:1px solid; font-style:normal; vertical-align:0; }
+  .rows .v{ color:var(--dim); }
+  .rows .v code{ display:block; margin-top:2px; font-size:13px; }
+  .rows .v span.res{ color:var(--dim); font-family:var(--sans); }
+  .k-ctx i{ background:var(--ctx-f); border-color:var(--ctx-s) !important; }
+  .k-mod i{ background:var(--mod-f); border-color:var(--mod-s) !important; }
+  .k-tool i{ background:var(--tool-f); border-color:var(--tool-s) !important; }
+  .rows.brief .v{ color:var(--ink); }
+  @media (max-width:560px){ .rows .r{ grid-template-columns:1fr; } }
+
+  .takeaway{ border-left:3px solid var(--teal); padding:2px 0 2px 18px; color:var(--ink); }
+  .back{ margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+  footer{ border-top:1px solid var(--line); padding:24px 0; }
+  .foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+         font-family:var(--mono); font-size:12px; color:var(--faint); }
+  .foot a{ color:var(--faint); margin-left:14px; }
+  .foot a:hover{ color:var(--teal); }
+  @media (max-width:560px){ .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; } }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .fig .st{ transition:none; } figure.pre .st{ opacity:1; } }
+  @media print{ nav.site-nav{ position:static; } .theme-toggle, #progress, .replay{ display:none !important; } figure.pre .st{ opacity:1 !important; } }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="site-nav" aria-label="Lab">
+  <div class="nav-inner">
+  <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
+  <a class="brand-lab" href="../">/ lab</a>
+  <div class="nav-right">
+    <div class="lab-nav">
+      <a href="../lattice/">Lattice</a>
+      <a href="../../designing-agentic-ai/">Agent topologies</a>
+      <a href="../skills/">Skills</a>
+      <a href="../learn/">Learn</a>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="system" aria-pressed="true"  title="Match system" aria-label="System theme">&#9680;</button>
+      <button type="button" data-theme-set="light"  aria-pressed="false" title="Light"        aria-label="Light theme">&#9728;</button>
+      <button type="button" data-theme-set="dark"   aria-pressed="false" title="Dark"         aria-label="Dark theme">&#9790;</button>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The lab / field note</div>
+    <h1>What's actually running when an AI agent works</h1>
+    <p class="meta">Field note &middot; September 2026</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p>I opened my first lunch-and-learn talk on agents with one picture: the same task done in a chat, and then done by an agent. This is the first of three posts from those talks. The task is a meeting brief, and what changes between the two is who acts at each step.</p>
+
+    <!-- F1 · slide 3 · redraw, builds on scroll -->
+    <figure class="build" data-step="320">
+      <svg class="fig wide" viewBox="0 0 720 330" role="img" aria-label="Two ways to prepare a meeting brief. Drafting in a chat takes five steps: you gather notes and source records, you paste or upload them into the chat, the model drafts the brief, you review it and copy it into an email, and you send the email. Working with an agent: a tool reads approved sources, the model checks the sources and drafts the brief, and it can loop back to read more if needed. Then either an email tool creates a draft that you review and send, or an email tool sends it when authorized.">
+        <defs>
+          <marker id="f1a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f1t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="cap" x="0" y="14">DRAFTING IN A CHAT</text>
+        <g class="st" data-s="1"><rect class="ctx" x="0.5" y="28" width="128" height="78"/><text class="cap" x="12" y="48">1 &#183; YOU</text><text class="b" x="12" y="70">Gather notes and</text><text class="b" x="12" y="85">source records</text></g>
+        <g class="st" data-s="2"><path class="edge" d="M129,67 L143,67" marker-end="url(#f1a)"/><rect class="ctx" x="148" y="28" width="128" height="78"/><text class="cap" x="160" y="48">2 &#183; YOU</text><text class="b" x="160" y="70">Paste or upload</text><text class="b" x="160" y="85">into the chat</text></g>
+        <g class="st" data-s="3"><path class="edge" d="M277,67 L291,67" marker-end="url(#f1a)"/><rect class="model" x="296" y="28" width="128" height="78"/><text class="cap" x="308" y="48">3 &#183; MODEL</text><text class="b" x="308" y="70">Draft the brief</text></g>
+        <g class="st" data-s="4"><path class="edge" d="M425,67 L439,67" marker-end="url(#f1a)"/><rect class="ctx" x="444" y="28" width="128" height="78"/><text class="cap" x="456" y="48">4 &#183; YOU</text><text class="b" x="456" y="70">Review it, copy it</text><text class="b" x="456" y="85">into an email</text></g>
+        <g class="st" data-s="5"><path class="edge" d="M573,67 L587,67" marker-end="url(#f1a)"/><rect class="ctx" x="591.5" y="28" width="128" height="78"/><text class="cap" x="604" y="48">5 &#183; YOU</text><text class="b" x="604" y="70">Send the email</text></g>
+        <g class="st" data-s="6"><path d="M0,128 L720,128" stroke="var(--line-strong)" stroke-width="1"/><text class="cap" x="0" y="154">WORKING WITH AN AGENT</text></g>
+        <g class="st" data-s="7"><rect class="tool" x="0.5" y="196" width="170" height="78"/><text class="cap" x="12" y="216">1 &#183; TOOL</text><text class="b" x="12" y="238">Read approved sources</text></g>
+        <g class="st" data-s="8"><path class="edge" d="M171,235 L205,235" marker-end="url(#f1a)"/><rect class="model" x="212" y="190" width="190" height="90"/><text class="cap" x="224" y="210">2 &#183; MODEL + TOOLS</text><text class="b" x="224" y="232">Check the sources</text><text class="b" x="224" y="248">Draft the brief</text></g>
+        <g class="st" data-s="9"><path class="loop" d="M307,281 L307,302 L85,302 L85,282" marker-end="url(#f1t)"/><text class="loopcap" x="196" y="322" text-anchor="middle">READ MORE IF NEEDED</text></g>
+        <g class="st" data-s="10">
+          <path class="edge" d="M403,235 L432,235 M432,205 L432,274"/>
+          <path class="edge" d="M432,205 L465,205" marker-end="url(#f1a)"/>
+          <path class="edge" d="M432,274 L465,274" marker-end="url(#f1a)"/>
+          <text class="b" x="440" y="243">or</text>
+          <rect class="tool" x="472" y="190" width="247.5" height="30"/><text class="b" x="484" y="209">3 &#183; Email tool creates a draft</text>
+          <rect class="ctx" x="472" y="220" width="247.5" height="26"/><text class="b" x="484" y="237">You review and send</text>
+          <rect class="tool" x="472" y="252" width="247.5" height="44"/><text class="b" x="484" y="270">3 &#183; Email tool sends it</text><text class="b" x="484" y="286">only when authorized</text>
+        </g>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 600" role="img" aria-label="Drafting in a chat takes five steps: you gather notes and source records, paste or upload them, the model drafts the brief, you review and copy it into an email, and you send it. Working with an agent: a tool reads approved sources, the model checks them and drafts the brief, reading more if needed. Then an email tool either creates a draft you review and send, or sends it when authorized.">
+        <defs>
+          <marker id="f1na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f1nt" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="cap" x="0" y="14">DRAFTING IN A CHAT</text>
+        <g class="st" data-s="1"><rect class="ctx" x="0.5" y="26" width="339" height="34"/><text class="cap" x="12" y="47">1 YOU</text><text class="b" x="84" y="47">Gather notes and source records</text></g>
+        <g class="st" data-s="2"><path class="edge" d="M40,61 L40,70" marker-end="url(#f1na)"/><rect class="ctx" x="0.5" y="74" width="339" height="34"/><text class="cap" x="12" y="95">2 YOU</text><text class="b" x="84" y="95">Paste or upload into the chat</text></g>
+        <g class="st" data-s="3"><path class="edge" d="M40,109 L40,118" marker-end="url(#f1na)"/><rect class="model" x="0.5" y="122" width="339" height="34"/><text class="cap" x="12" y="143">3 MODEL</text><text class="b" x="84" y="143">Draft the brief</text></g>
+        <g class="st" data-s="4"><path class="edge" d="M40,157 L40,166" marker-end="url(#f1na)"/><rect class="ctx" x="0.5" y="170" width="339" height="34"/><text class="cap" x="12" y="191">4 YOU</text><text class="b" x="84" y="191">Review it, copy it into an email</text></g>
+        <g class="st" data-s="5"><path class="edge" d="M40,205 L40,214" marker-end="url(#f1na)"/><rect class="ctx" x="0.5" y="218" width="339" height="34"/><text class="cap" x="12" y="239">5 YOU</text><text class="b" x="84" y="239">Send the email</text></g>
+        <g class="st" data-s="6"><path d="M0,274 L340,274" stroke="var(--line-strong)" stroke-width="1"/><text class="cap" x="0" y="298">WORKING WITH AN AGENT</text></g>
+        <g class="st" data-s="7"><rect class="tool" x="0.5" y="330" width="220" height="44"/><text class="cap" x="12" y="348">1 TOOL</text><text class="b" x="12" y="365">Read approved sources</text></g>
+        <g class="st" data-s="8"><path class="edge" d="M110,375 L110,388" marker-end="url(#f1na)"/><rect class="model" x="0.5" y="392" width="220" height="58"/><text class="cap" x="12" y="410">2 MODEL + TOOLS</text><text class="b" x="12" y="427">Check the sources</text><text class="b" x="12" y="442">Draft the brief</text></g>
+        <g class="st" data-s="9"><path class="loop" d="M221,421 L250,421 L250,352 L227,352" marker-end="url(#f1nt)"/><text class="loopcap" x="258" y="383">READ MORE</text><text class="loopcap" x="258" y="395">IF NEEDED</text></g>
+        <g class="st" data-s="10">
+          <path class="edge" d="M110,451 L110,474" marker-end="url(#f1na)"/>
+          <rect class="tool" x="0.5" y="480" width="339" height="28"/><text class="b" x="12" y="498">3 &#183; Email tool creates a draft</text>
+          <rect class="ctx" x="0.5" y="508" width="339" height="26"/><text class="b" x="12" y="525">You review and send</text>
+          <text class="b" x="12" y="554">or</text>
+          <rect class="tool" x="0.5" y="564" width="339" height="34"/><text class="b" x="12" y="585">3 &#183; Email tool sends it, only when authorized</text>
+        </g>
+      </svg>
+      <figcaption><span>The model generates text and tool requests, and software runs the actions.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
+    </figure>
+
+    <p>In the chat, you move the information in and out by hand. You gather the notes and the source records and paste them in, the model drafts the brief, and then you review it, copy it into an email, and send it. In the agent run, tools read the approved sources and the model checks them and drafts the brief. If the model needs more information it can request another read and check again. An email tool can then create a draft for you to review and send, or send the message itself when it's authorized.</p>
+    <p>The model does the same kind of work in both. It generates text. Everything else in the agent run is ordinary software around the model, and once you can see which part is doing what, you know what to check when you hand a task to an agent. An agent is a model working inside a harness, with context and tools, to carry out a task over one or more steps. I break it into four parts: the model, the harness (the software running the process around the model), the context (what the model is given each time the harness calls it), and the tools (what the software can run for it).</p>
+
+    <h2 id="model">The model generates text, one token at a time</h2>
+    <p>A language model works on tokens. Before your text reaches the model, it gets split into pieces, and each piece is a token. A token can be a whole word, part of a word, or punctuation. &ldquo;The launch date is unconfirmed.&rdquo; is 7 tokens in OpenAI's <a href="https://github.com/openai/tiktoken">cl100k_base tokenizer</a>, and &ldquo;unconfirmed&rdquo; alone takes two of them (&ldquo; un&rdquo; with its leading space, then &ldquo;confirmed&rdquo;). The exact pieces depend on the model's tokenizer but the important point is that each generation step adds one token, which can be smaller than a word.</p>
+    <p>At each step, the model uses the text so far to calculate a probability for every possible next token. A selection rule then picks one, either the most likely token or a random draw guided by the probabilities, and the chosen token joins the text as part of the next input.</p>
+
+    <!-- F2 · slide 8 · screenshot -->
+    <figure class="shot">
+      <a href="img/next-token.jpg"><img src="img/next-token.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Probabilities for the next token. The text so far reads &ldquo;Paris is a city in&rdquo;, the model uses it, and a table gives the next token: France 72%, Europe 18%, Texas 1%, Other 9%. France is selected and the next input becomes &ldquo;Paris is a city in France&rdquo;."></a>
+      <figcaption><span>These numbers are illustrative. &ldquo;Other&rdquo; combines every remaining token.</span></figcaption>
+    </figure>
+
+    <p>Then it repeats. The model calculates a new set of probabilities for the next position, picks again, and keeps going. A period is ordinary punctuation and doesn't end the response by itself. A stop condition decides when the response ends.</p>
+    <p>A poem, a new idea, or the answer to a hard reasoning problem all come out this way, so a creative answer is still generated text. That describes how the output is produced but it doesn't explain everything happening inside the model, and fluent writing alone doesn't show that the model thinks like a person.</p>
+    <p>The model also doesn't change while you use it. Training sets its parameters (the learned numbers inside it), and during ordinary use they stay fixed. What you send changes the response and usually doesn't retrain the model, which is why the rest of this post is about what the model is given and what it's allowed to do. For the inside of the model (attention, and the Transformer architecture from <a href="https://arxiv.org/abs/1706.03762">Vaswani et al., 2017</a>), I would recommend <a href="https://www.3blue1brown.com/lessons/gpt/">3Blue1Brown's lessons</a>.</p>
+
+    <h2 id="action">Generated text can drive action</h2>
+    <p>The same generation process can produce a reply, a line of code, a structured tool request, or the words in a document.</p>
+
+    <!-- F3 · slide 11 · screenshot -->
+    <figure class="shot">
+      <a href="img/generated-text.jpg"><img src="img/generated-text.jpg" width="1600" height="900" loading="lazy" alt="Slide titled Generated text can be all of these things, with four rows. A reply: &ldquo;I can check your balance.&rdquo; Code: python build_slides.py --input notes.docx. A tool request: a JSON object naming getBalance with account ID 123. Document text: Class notes, Agents can read files and use tools, with a file tool arrow into notes.docx. Bottom line: Software runs the commands and creates the files."></a>
+      
+    </figure>
+
+    <p>Generating text and saving a document are separate steps. The model can draft the heading and the sentences, and a file tool puts those words into a .docx file. The same goes for commands: the model generates the command text, and software runs it. Writing that a lookup happened doesn't run it either. The software around the model has to read the request, run the allowed step, and send back the result, and that connection is what lets generated text actually do something.</p>
+
+    <h2 id="parts">Model, harness, context, and tools</h2>
+
+    <!-- F4 · slide 12 · redraw (approved blend), builds on scroll -->
+    <figure class="build" data-step="550">
+      <svg class="fig wide" viewBox="0 0 720 290" role="img" aria-label="The harness, the software that runs the process, contains three parts. Context, the information supplied for this model call, goes to the model. The model generates replies and tool requests, which go to tools, the functions the software can run. The tool result goes back into context for the next call.">
+        <defs>
+          <marker id="f4a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f4t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <rect class="shell" x="1" y="1" width="718" height="288"/>
+        <text class="cap" x="18" y="26">HARNESS</text>
+        <text class="b" x="84" y="26">Software that runs the process</text>
+        <g class="st" data-s="1">
+          <rect class="ctx" x="18" y="48" width="236" height="150"/>
+          <text class="h" x="34" y="76">Context</text>
+          <text class="b" x="34" y="98">Information supplied for</text>
+          <text class="b" x="34" y="113">this model call</text>
+          <text class="b" x="34" y="140">&#183; Instructions and your request</text>
+          <text class="b" x="34" y="158">&#183; Included history and data</text>
+          <text class="b" x="34" y="176">&#183; Tool definitions and results</text>
+        </g>
+        <g class="st" data-s="2">
+          <path class="edge" d="M254,123 L286,123" marker-end="url(#f4a)"/>
+          <rect class="model" x="292" y="78" width="168" height="90"/>
+          <text class="h" x="308" y="106">Model</text>
+          <text class="b" x="308" y="130">Generates replies</text>
+          <text class="b" x="308" y="145">and tool requests</text>
+        </g>
+        <g class="st" data-s="3">
+          <path class="edge" d="M460,123 L492,123" marker-end="url(#f4a)"/>
+          <rect class="tool" x="498" y="78" width="204" height="90"/>
+          <text class="h" x="514" y="106">Tools</text>
+          <text class="b" x="514" y="130">Functions the software</text>
+          <text class="b" x="514" y="145">can run</text>
+        </g>
+        <g class="st" data-s="4">
+          <path class="loop" d="M600,168 L600,248 L136,248 L136,206" marker-end="url(#f4t)"/>
+          <text class="loopcap" x="368" y="266" text-anchor="middle">TOOL RESULT FOR THE NEXT CALL</text>
+        </g>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 480" role="img" aria-label="The harness contains context, the model, and tools, stacked top to bottom. Context goes to the model, the model's tool requests go to tools, and the tool result goes back into context for the next call.">
+        <defs>
+          <marker id="f4na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f4nt" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <rect class="shell" x="1" y="1" width="338" height="478"/>
+        <text class="cap" x="16" y="24">HARNESS</text>
+        <text class="b" x="80" y="24">Software that runs the process</text>
+        <g class="st" data-s="1">
+          <rect class="ctx" x="16" y="40" width="260" height="140"/>
+          <text class="h" x="30" y="66">Context</text>
+          <text class="b" x="30" y="88">Information supplied for this call</text>
+          <text class="b" x="30" y="118">&#183; Instructions and your request</text>
+          <text class="b" x="30" y="138">&#183; Included history and data</text>
+          <text class="b" x="30" y="158">&#183; Tool definitions and results</text>
+        </g>
+        <g class="st" data-s="2">
+          <path class="edge" d="M146,180 L146,206" marker-end="url(#f4na)"/>
+          <rect class="model" x="16" y="212" width="260" height="84"/>
+          <text class="h" x="30" y="240">Model</text>
+          <text class="b" x="30" y="264">Generates replies and tool requests</text>
+        </g>
+        <g class="st" data-s="3">
+          <path class="edge" d="M146,296 L146,322" marker-end="url(#f4na)"/>
+          <rect class="tool" x="16" y="328" width="260" height="84"/>
+          <text class="h" x="30" y="356">Tools</text>
+          <text class="b" x="30" y="380">Functions the software can run</text>
+        </g>
+        <g class="st" data-s="4">
+          <path class="loop" d="M146,412 L146,430 L310,430 L310,110 L284,110" marker-end="url(#f4nt)"/>
+          <text class="loopcap" x="310" y="450" text-anchor="end">TOOL RESULT FOR THE NEXT CALL</text>
+        </g>
+      </svg>
+      <figcaption><span>The harness supplies context, runs allowed tools, and checks limits.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
+    </figure>
+
+    <p>The model generates replies and tool requests. Context is what the harness sends into a model call: the instructions, your request, any history or records it includes, and the results of earlier tool calls. Tools are functions the software can run, like reading a file or looking up a balance, and their results can become context for the next call.</p>
+    <p>The harness is the software running the process around the model. An application like Claude Code or Cursor's agent is the product you use, and the harness is the part of it that runs this process. Elsewhere in this lab, &ldquo;harness&rdquo; usually means an <a href="../learn/#glossary">eval harness</a> (the program that runs a model on fixed tasks and scores the answers). On this page it means the agent harness.</p>
+
+    <h2 id="harness">The harness runs the loop</h2>
+    <p>Take a request to make slides from a Word document. The harness prepares the input (the task, the instructions, and the tools the model can request) and sends it to the model. The model requests <code>readFile</code> on project-notes.docx. The harness checks the request, runs the function, and puts the document text into the next input alongside the task. Now the model has the notes and can draft the slides.</p>
+
+    <!-- F5 · A28 loop with the slide 13 run under each step · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 222" role="img" aria-label="The harness runs four steps. One, prepare: assemble the current context, in the example the task, instructions, and available tools. Two, call: send it to the model, which requests readFile on project-notes.docx. Three, run: execute an allowed tool, here checking access and reading the document. Four, continue: return the result to the model, so the document text joins the next input. From step four the loop goes back to step two for the next call.">
+        <defs>
+          <marker id="f5a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f5t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <path class="loop" d="M639,40 L639,20 L267,20 L267,33" marker-end="url(#f5t)"/>
+        <text class="loopcap" x="453" y="14" text-anchor="middle">NEXT CALL</text>
+        <rect class="ctx" x="0.5" y="40" width="162" height="38"/><text class="cap" x="12" y="63">1</text><text class="h" x="28" y="64">Prepare</text>
+        <path class="edge" d="M163,59 L180,59" marker-end="url(#f5a)"/>
+        <rect class="model" x="186" y="40" width="162" height="38"/><text class="cap" x="198" y="63">2</text><text class="h" x="214" y="64">Call</text>
+        <path class="edge" d="M349,59 L366,59" marker-end="url(#f5a)"/>
+        <rect class="tool" x="372" y="40" width="162" height="38"/><text class="cap" x="384" y="63">3</text><text class="h" x="400" y="64">Run</text>
+        <path class="edge" d="M535,59 L552,59" marker-end="url(#f5a)"/>
+        <rect class="ctx" x="557.5" y="40" width="162" height="38"/><text class="cap" x="570" y="63">4</text><text class="h" x="586" y="64">Continue</text>
+        <text class="bi" x="0" y="102">Assemble the</text><text class="bi" x="0" y="117">current context.</text>
+        <text class="bi" x="186" y="102">Send it to</text><text class="bi" x="186" y="117">the model.</text>
+        <text class="bi" x="372" y="102">Run an</text><text class="bi" x="372" y="117">allowed tool.</text>
+        <text class="bi" x="558" y="102">Return the result</text><text class="bi" x="558" y="117">to the model.</text>
+        <path d="M0,140 L720,140" stroke="var(--line-strong)" stroke-width="1"/>
+        <text class="cap" x="0" y="162">EXAMPLE &#183; &#8220;MAKE SLIDES USING PROJECT-NOTES.DOCX.&#8221;</text>
+        <text class="b" x="0" y="186">Task + instructions</text><text class="b" x="0" y="201">+ available tools</text>
+        <text class="code" x="186" y="186">readFile</text><text class="b" x="186" y="201">project-notes.docx</text>
+        <text class="b" x="372" y="186">Check access.</text><text class="b" x="372" y="201">Read the document.</text>
+        <text class="b" x="558" y="186">Document text joins</text><text class="b" x="558" y="201">the next input</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 330" role="img" aria-label="The harness runs four steps for the request to make slides using project-notes.docx. Prepare: assemble the task, instructions, and available tools. Call: send it to the model, which requests readFile on project-notes.docx. Run: check access and read the document. Continue: the document text joins the next input. The loop goes back to call for the next step.">
+        <defs>
+          <marker id="f5na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f5nt" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="cap" x="0" y="12">EXAMPLE &#183; &#8220;MAKE SLIDES USING PROJECT-NOTES.DOCX.&#8221;</text>
+        <rect class="ctx" x="18.5" y="28" width="96" height="44"/><text class="cap" x="28" y="54">1</text><text class="h" x="42" y="55">Prepare</text>
+        <text class="bi" x="126" y="45">Assemble the current context.</text><text class="b" x="126" y="62">Task + instructions + tools</text>
+        <path class="edge" d="M66,73 L66,92" marker-end="url(#f5na)"/>
+        <rect class="model" x="18.5" y="98" width="96" height="44"/><text class="cap" x="28" y="124">2</text><text class="h" x="42" y="125">Call</text>
+        <text class="bi" x="126" y="115">Send it to the model.</text><text class="code" x="126" y="132">readFile(project-notes.docx)</text>
+        <path class="edge" d="M66,143 L66,162" marker-end="url(#f5na)"/>
+        <rect class="tool" x="18.5" y="168" width="96" height="44"/><text class="cap" x="28" y="194">3</text><text class="h" x="42" y="195">Run</text>
+        <text class="bi" x="126" y="185">Run an allowed tool.</text><text class="b" x="126" y="202">Check access, read the document</text>
+        <path class="edge" d="M66,213 L66,232" marker-end="url(#f5na)"/>
+        <rect class="ctx" x="18.5" y="238" width="96" height="44"/><text class="cap" x="28" y="264">4</text><text class="h" x="42" y="265">Continue</text>
+        <text class="bi" x="126" y="255">Return the result to the model.</text><text class="b" x="126" y="272">Document text joins the next input</text>
+        <path class="loop" d="M18,260 L5,260 L5,120 L12,120" marker-end="url(#f5nt)"/>
+        <text class="loopcap" x="0" y="308">BACK TO STEP 2 FOR THE NEXT CALL</text>
+      </svg>
+      
+    </figure>
+
+    <p>The result can also be an error. If the lookup fails, or comes back without the field the task needs, the model has to work with what the tool actually returned and can't act like it got a clean answer. The harness can also enforce limits, ask a person for approval, or stop the process, and different apps handle these controls differently. A request from the model doesn't grant access to anything.</p>
+    <p>There are two different loops here and they're easy to mix up. One happens while the model writes a single response, adding one token at a time. The other is the harness going back and forth between calling the model and running a tool, then sending each tool result into the next model call.</p>
+
+    <h2 id="context">Context is what the model sees on this call</h2>
+    <p>Saved information (project notes, files and records, saved preferences, earlier conversations) only matters when the harness includes it in the context for a call. Software reads and selects what goes in, and saving something somewhere doesn't make it available to every future response.</p>
+
+    <!-- F6 · slide 14 with the A08 arrow label · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 232" role="img" aria-label="On the left, saved information: project notes, files and records, saved preferences, and earlier conversations. Software reads and selects from it into the context window, the token capacity for this call. Inside the window, the current input holds the prompt and instructions, included history and facts, and sources and tool results. Next to it, the output holds the generated tokens.">
+        <defs><marker id="f6a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs>
+        <text class="cap" x="0" y="26">SAVED INFORMATION</text>
+        <rect class="store" x="0.5" y="44" width="168" height="30"/><text class="b" x="12" y="63">Project notes</text>
+        <rect class="store" x="0.5" y="82" width="168" height="30"/><text class="b" x="12" y="101">Files and records</text>
+        <rect class="store" x="0.5" y="120" width="168" height="30"/><text class="b" x="12" y="139">Saved preferences</text>
+        <rect class="store" x="0.5" y="158" width="168" height="30"/><text class="b" x="12" y="177">Earlier conversations</text>
+        <path class="edge" d="M178,116 L262,116" marker-end="url(#f6a)"/>
+        <text class="b" x="220" y="92" text-anchor="middle">Software reads</text><text class="b" x="220" y="106" text-anchor="middle">and selects</text>
+        <rect class="frame" x="270.5" y="4.5" width="449" height="222"/>
+        <text class="cap" x="286" y="28">CONTEXT WINDOW</text><text class="b" x="390" y="28">The token capacity for this call</text>
+        <rect class="ctx" x="286" y="46" width="292" height="162"/>
+        <text class="h" x="300" y="72">Current input</text>
+        <text class="b" x="300" y="102">&#183; Prompt and instructions</text>
+        <text class="b" x="300" y="124">&#183; Included history and facts</text>
+        <text class="b" x="300" y="146">&#183; Sources and tool results</text>
+        <rect class="model" x="590" y="46" width="114" height="162"/>
+        <text class="h" x="602" y="72">Output</text>
+        <text class="b" x="602" y="102">Generated</text><text class="b" x="602" y="117">tokens</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 380" role="img" aria-label="Saved information, such as project notes, files and records, saved preferences, and earlier conversations, is read and selected by software into the context window, the token capacity for this call. The window holds the current input and the generated output.">
+        <defs><marker id="f6na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs>
+        <text class="cap" x="0" y="12">SAVED INFORMATION</text>
+        <rect class="store" x="0.5" y="22" width="164" height="30"/><text class="b" x="10" y="41">Project notes</text>
+        <rect class="store" x="175.5" y="22" width="164" height="30"/><text class="b" x="185" y="41">Files and records</text>
+        <rect class="store" x="0.5" y="58" width="164" height="30"/><text class="b" x="10" y="77">Saved preferences</text>
+        <rect class="store" x="175.5" y="58" width="164" height="30"/><text class="b" x="185" y="77">Earlier conversations</text>
+        <path class="edge" d="M170,94 L170,128" marker-end="url(#f6na)"/>
+        <text class="b" x="180" y="115">Software reads and selects</text>
+        <rect class="frame" x="0.5" y="136.5" width="339" height="240"/>
+        <text class="cap" x="12" y="158">CONTEXT WINDOW</text><text class="b" x="12" y="175">The token capacity for this call</text>
+        <rect class="ctx" x="12" y="188" width="316" height="104"/>
+        <text class="h" x="24" y="212">Current input</text>
+        <text class="b" x="24" y="236">&#183; Prompt and instructions</text>
+        <text class="b" x="24" y="256">&#183; Included history and facts</text>
+        <text class="b" x="24" y="276">&#183; Sources and tool results</text>
+        <rect class="model" x="12" y="302" width="316" height="62"/>
+        <text class="h" x="24" y="326">Output</text>
+        <text class="b" x="24" y="348">Generated tokens</text>
+      </svg>
+      
+    </figure>
+
+    <p>The context window is the token capacity for the call, and the input and the generated output share it. A larger window can hold more material but it doesn't guarantee that every detail will be used correctly.</p>
+    <p>Skills are one way context gets in. In Claude's Agent Skills, the model starts with a short listing for each available skill (its name and description), and when a task matches one, the full SKILL.md file loads into context and guides the work. A skill is mainly instructions in a text file, and it can bundle reference files or scripts. Loading one doesn't grant the model any account access it didn't already have. I explain how I write and test the skills I use for coding on <a href="../learn/#what-is-a-skill">the learn page</a>, and Anthropic's <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">skills documentation</a> covers how they load in general.</p>
+    <p>Conversation history works the same way. Each call re-sends the instructions and every message above it, including the model's own earlier replies.</p>
+
+    <!-- F7 · slide 17 · redraw, builds on scroll -->
+    <figure class="build" data-step="380">
+      <svg class="fig wide" viewBox="0 0 720 236" role="img" aria-label="A conversation across three calls. Call 1 sends the instructions, use plain English, and your first message, explain agents, and returns reply 1. Call 2 sends everything above, including reply 1, plus your second message asking for a classroom example using a course syllabus, and returns reply 2. Call 3 sends all of that plus your third message asking to add the tool call and the source page, and returns reply 3, in which the agent calls a file search tool and cites the syllabus page.">
+        <defs><marker id="f7a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs>
+        <g class="st" data-s="1"><rect class="ctx" x="0.5" y="8" width="480" height="26"/><text class="cap" x="10" y="24">INSTRUCTIONS</text><text class="b" x="100" y="25">Use plain English.</text><rect class="ctx" x="0.5" y="40" width="480" height="26"/><text class="cap" x="10" y="56">YOU</text><text class="b" x="100" y="57">Explain agents.</text></g>
+        <g class="st" data-s="2"><path class="edge" d="M538,8 L550,8 L550,66 L538,66"/><path class="edge" d="M544,66 L544,85 L487,85" marker-end="url(#f7a)"/><text class="cap" x="494" y="79">CALL 1</text></g>
+        <g class="st" data-s="3"><rect class="model" x="0.5" y="72" width="480" height="26"/><text class="cap" x="10" y="88">MODEL</text><text class="b" x="100" y="89">Agents can use tools to complete tasks.</text></g>
+        <g class="st" data-s="4"><rect class="ctx" x="0.5" y="104" width="480" height="26"/><text class="cap" x="10" y="120">YOU</text><text class="b" x="100" y="121">Give a classroom example using a course syllabus.</text></g>
+        <g class="st" data-s="5"><path class="edge" d="M593,8 L605,8 L605,130 L593,130"/><path class="edge" d="M599,130 L599,149 L487,149" marker-end="url(#f7a)"/><text class="cap" x="494" y="143">CALL 2</text></g>
+        <g class="st" data-s="6"><rect class="model" x="0.5" y="136" width="480" height="26"/><text class="cap" x="10" y="152">MODEL</text><text class="b" x="100" y="153">An agent finds the assigned reading in the syllabus.</text></g>
+        <g class="st" data-s="7"><rect class="ctx" x="0.5" y="168" width="480" height="26"/><text class="cap" x="10" y="184">YOU</text><text class="b" x="100" y="185">Now add the tool call and the source page to that example.</text></g>
+        <g class="st" data-s="8"><path class="edge" d="M648,8 L660,8 L660,194 L648,194"/><path class="edge" d="M654,194 L654,213 L487,213" marker-end="url(#f7a)"/><text class="cap" x="494" y="207">CALL 3</text></g>
+        <g class="st" data-s="9"><rect class="model" x="0.5" y="200" width="480" height="26"/><text class="cap" x="10" y="216">MODEL</text><text class="b" x="100" y="217">The agent calls a file search tool, then cites the syllabus page.</text></g>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 372" role="img" aria-label="A conversation across three calls. Each call sends the instructions and every message above it, including the model's earlier replies, and returns the next reply.">
+        <defs><marker id="f7na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs>
+        <g class="st" data-s="1"><rect class="ctx" x="0.5" y="4" width="230" height="38"/><text class="cap" x="8" y="18">INSTRUCTIONS</text><text class="b" x="8" y="34">Use plain English.</text><rect class="ctx" x="0.5" y="48" width="230" height="38"/><text class="cap" x="8" y="62">YOU</text><text class="b" x="8" y="78">Explain agents.</text></g>
+        <g class="st" data-s="2"><path class="edge" d="M278,4 L290,4 L290,86 L278,86"/><path class="edge" d="M284,86 L284,117 L237,117" marker-end="url(#f7na)"/><text class="cap" x="240" y="131">CALL 1</text></g>
+        <g class="st" data-s="3"><rect class="model" x="0.5" y="92" width="230" height="50"/><text class="cap" x="8" y="106">MODEL</text><text class="b" x="8" y="122">Agents can use tools to</text><text class="b" x="8" y="136">complete tasks.</text></g>
+        <g class="st" data-s="4"><rect class="ctx" x="0.5" y="148" width="230" height="50"/><text class="cap" x="8" y="162">YOU</text><text class="b" x="8" y="178">Give a classroom example using</text><text class="b" x="8" y="192">a course syllabus.</text></g>
+        <g class="st" data-s="5"><path class="edge" d="M300,4 L312,4 L312,198 L300,198"/><path class="edge" d="M306,198 L306,229 L237,229" marker-end="url(#f7na)"/><text class="cap" x="240" y="243">CALL 2</text></g>
+        <g class="st" data-s="6"><rect class="model" x="0.5" y="204" width="230" height="50"/><text class="cap" x="8" y="218">MODEL</text><text class="b" x="8" y="234">An agent finds the assigned</text><text class="b" x="8" y="248">reading in the syllabus.</text></g>
+        <g class="st" data-s="7"><rect class="ctx" x="0.5" y="260" width="230" height="50"/><text class="cap" x="8" y="274">YOU</text><text class="b" x="8" y="290">Now add the tool call and the</text><text class="b" x="8" y="304">source page to that example.</text></g>
+        <g class="st" data-s="8"><path class="edge" d="M322,4 L334,4 L334,310 L322,310"/><path class="edge" d="M328,310 L328,341 L237,341" marker-end="url(#f7na)"/><text class="cap" x="240" y="355">CALL 3</text></g>
+        <g class="st" data-s="9"><rect class="model" x="0.5" y="316" width="230" height="50"/><text class="cap" x="8" y="330">MODEL</text><text class="b" x="8" y="346">The agent calls a file search tool,</text><text class="b" x="8" y="360">then cites the syllabus page.</text></g>
+      </svg>
+      <figcaption><span>Earlier replies become input for later calls.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
+    </figure>
+
+    <p>This example from the talk keeps the full history, but a harness can select or shorten the history before sending it.</p>
+    <p>Longer context can also make tasks less reliable. <a href="https://arxiv.org/abs/2404.06654">RULER</a> is a benchmark with tasks like retrieving information, following connections, and answering questions over long text. On RULER, two 2024 models, Llama 3.1 70B and Mistral Large 2411, stay near 95% up to a quarter of the context window each one claims to support, but fall to 66.6% and 48.1% at the full window.</p>
+
+    <!-- F8 · slide 18 · screenshot (chart) -->
+    <figure class="shot">
+      <a href="img/ruler.jpg"><img src="img/ruler.jpg" width="1600" height="900" loading="lazy" alt="Line chart titled Longer context can make tasks less reliable. RULER score against test length as a share of the claimed window. Llama 3.1 70B scores 96.5% at the shortest length, 88.4% at half the window, and 66.6% at the full window. Mistral Large 2411 scores 96.4%, 85.9%, and 48.1% at the same points. Side note: a fresh chat can help, bring a checked summary and the sources you need."></a>
+      <figcaption><span>From the talk, using NVIDIA's RULER results (75% was not tested).</span></figcaption>
+    </figure>
+
+    <p>There is no single percentage where every model fails. When a conversation gets long or confused, a fresh chat with a checked summary and the sources you still need can help. Keep the goal, the important decisions, and the open questions in that summary.</p>
+    <p>Caching is related but separate. When a later request starts with exactly the same beginning (the prefix, usually the instructions and the earlier messages) and that prefix is still cached, some of the processing can be reused, which makes that part of the input cheaper. The cached tokens still take up the same context space. I cover when it's worth designing for in the <a href="../../designing-agentic-ai/#caching">caching section</a> of my field guide on designing agentic systems.</p>
+
+    <h2 id="tools">Tools are functions the software can run</h2>
+    <p>A tool is a function or program the software can run. The model generates a request using the tool's defined name and inputs, the harness checks that the request is allowed and runs it, and the result can become part of the next input.</p>
+    <p>Checking a bank balance shows the difference. A person opens the bank's screen, enters account 123, reads $1,250, and replies. With an agent, the model generates <code>getBalance("123")</code>, the harness runs it against the same bank service, and the model replies with the same number. Instead of someone clicking through a screen, the harness runs a defined software call. (The bank, the account, and the tool are illustrative.)</p>
+    <p>Tools can read, calculate, act, and delegate.</p>
+
+    <!-- F9 · slide 22 · HTML table -->
+    <figure>
+      <div class="rows">
+        <div class="r"><div class="k">Read</div><div class="v">Search the web or read a file<code>readFile("syllabus.pdf") <span class="res">returns the extracted text</span></code></div></div>
+        <div class="r"><div class="k">Calculate</div><div class="v">Run a formula or analyze data<code>percentChange(8000, 10400) <span class="res">returns 30</span></code></div></div>
+        <div class="r"><div class="k">Act</div><div class="v">Create an event or draft an email<code>createDraft(to, subject, body) <span class="res">creates a draft for review</span></code></div></div>
+        <div class="r"><div class="k">Delegate</div><div class="v">Ask another agent to do a task<code>agent(task) <span class="res">returns findings and sources</span></code></div></div>
+      </div>
+      <figcaption><span>Illustrative tool names.</span></figcaption>
+    </figure>
+
+    <p>Calculating is a good example of where plain code helps. A deterministic function returns the same result for the same inputs under the same rules, so <code>percentChange(8000, 10400)</code> always returns 30. A current model can often do this arithmetic itself, but a tool makes the rule, the inputs, and the result explicit so you can repeat it and check how it worked.</p>
+    <p>You still have to choose the right inputs. In a made-up example from the talk, a customer had 8,000 production runs in August and 10,400 in September, plus 15,600 test runs in September that don't count toward their contract. Passing 8,000 and the 26,000 September total to the same function returns 225% (26,000 minus 8,000, divided by 8,000), and passing production in both months returns 30%. The code applied its rule correctly both times but the first comparison mixed a production-only baseline with a total that included tests. Check the field, the period, the source, and the meaning of each number before it goes anywhere. I cover where plain code belongs in a bigger system in the field guide's section on <a href="../../designing-agentic-ai/#not-every-step">steps that should not use a model</a>.</p>
+
+    <h2 id="mcp">MCP gives tools a common connection</h2>
+    <p>An API (application programming interface) defines the requests one program can make to another: the supported operations, the inputs each one needs, and the result or error it returns. It works like a bank teller who handles a fixed list of requests (checking a balance, listing transactions, making a payment), and the application follows those rules instead of having an open-ended conversation.</p>
+    <p>MCP (Model Context Protocol) gives AI applications and tool servers a shared way to describe tools, call them, and return results. The application has an MCP client, and the client first asks a server which tools it offers and what inputs they take. When the model requests one of them, the harness sends the request through the client, the server runs the tool (here by calling the bank's own API), and the result comes back through the server and the client into the next model input.</p>
+
+    <!-- F10 · A35 (slide 70) · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 236" role="img" aria-label="An AI application, the model plus its harness, has an MCP client. Step 1: the client discovers the tools an MCP server offers. Step 2: the client calls a tool, and the server, which offers a getBalance tool, calls the bank API, which runs the bank's own operations. Step 3: the API result returns to the server, then through the client, and enters the next model input.">
+        <defs>
+          <marker id="f10a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f10t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <rect class="shell" x="0.5" y="24.5" width="200" height="156"/>
+        <text class="h" x="14" y="52">AI application</text>
+        <text class="b" x="14" y="74">Model + harness</text>
+        <rect class="tool" x="120" y="62" width="68" height="106"/><text class="cap" x="130" y="84">MCP</text><text class="cap" x="130" y="98">CLIENT</text>
+        <text class="b" x="212" y="74">1 &#183; Discover tools</text>
+        <path class="edge" d="M189,84 L322,84" marker-end="url(#f10a)"/>
+        <text class="b" x="212" y="108">2 &#183; Call a tool</text>
+        <path class="edge" d="M189,118 L322,118" marker-end="url(#f10a)"/>
+        <path class="loop" d="M329,151 L196,151" marker-end="url(#f10t)"/>
+        <text class="b" x="212" y="172">3 &#183; Return result</text>
+        <rect class="tool" x="330" y="24.5" width="180" height="156"/>
+        <text class="h" x="344" y="52">MCP server</text>
+        <text class="b" x="344" y="74">Offers a</text>
+        <text class="code" x="344" y="90">getBalance</text>
+        <text class="b" x="344" y="106">tool</text>
+        <path class="edge" d="M511,84 L594,84" marker-end="url(#f10a)"/>
+        <path class="loop" d="M599,122 L518,122" marker-end="url(#f10t)"/>
+        <text class="loopcap" x="520" y="140">API RESULT</text>
+        <rect class="tool" x="600" y="54.5" width="119.5" height="96"/>
+        <text class="h" x="612" y="80">Bank API</text>
+        <text class="b" x="612" y="102">The bank's own</text>
+        <text class="b" x="612" y="117">operations</text>
+        <path class="loop" d="M100,181 L100,204" marker-end="url(#f10t)"/>
+        <text class="loopcap" x="0" y="228">RESULT ENTERS THE NEXT MODEL INPUT</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 392" role="img" aria-label="An AI application, the model plus its harness, has an MCP client. The client discovers the tools an MCP server offers, then calls one. The server, which offers getBalance, calls the bank API. The result returns through the server and the client and enters the next model input.">
+        <defs>
+          <marker id="f10na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f10nt" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <rect class="shell" x="0.5" y="0.5" width="339" height="118"/>
+        <text class="h" x="12" y="26">AI application</text>
+        <text class="b" x="12" y="46">Model + harness</text>
+        <text class="loopcap" x="12" y="64">THE RESULT ENTERS THE NEXT MODEL INPUT</text>
+        <rect class="tool" x="12" y="74" width="316" height="32"/><text class="cap" x="24" y="94">MCP CLIENT</text>
+        <path class="edge" d="M40,107 L40,188" marker-end="url(#f10na)"/><text class="b" x="48" y="150">1 Discover</text><text class="b" x="48" y="165">tools</text>
+        <path class="edge" d="M150,107 L150,188" marker-end="url(#f10na)"/><text class="b" x="158" y="150">2 Call</text><text class="b" x="158" y="165">a tool</text>
+        <path class="loop" d="M250,194 L250,113" marker-end="url(#f10nt)"/><text class="loopcap" x="258" y="150">3 RETURN</text><text class="loopcap" x="258" y="163">RESULT</text>
+        <rect class="tool" x="0.5" y="194.5" width="339" height="74"/>
+        <text class="h" x="12" y="220">MCP server</text>
+        <text class="b" x="12" y="240">Offers a</text><text class="code" x="62" y="240">getBalance</text><text class="b" x="134" y="240">tool</text>
+        <path class="edge" d="M110,269 L110,318" marker-end="url(#f10na)"/>
+        <path class="loop" d="M230,324 L230,275" marker-end="url(#f10nt)"/><text class="loopcap" x="238" y="303">API RESULT</text>
+        <rect class="tool" x="0.5" y="324.5" width="339" height="64"/>
+        <text class="h" x="12" y="350">Bank API</text>
+        <text class="b" x="12" y="370">The bank's own operations</text>
+      </svg>
+      <figcaption><span>MCP defines the messages, but the service still controls access.</span></figcaption>
+    </figure>
+
+    <p>MCP is optional, and it doesn't grant permission by itself. The harness and the bank still enforce access, and the model still has to use the returned result accurately. A file server can offer completely different tools through the same protocol, and the <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">MCP specification</a> has the full message format.</p>
+    <p>Anthropic's Claude apps use two more words for these connections. A connector is a connection to another app's data or actions, used within the access you grant (for example, letting an agent search your email). A plugin is a package for a type of work that can combine instructions, skills, tools, and connectors.</p>
+
+    <h2 id="multi-agent">One agent can call another</h2>
+    <p>Delegation is another tool. The main agent's model can generate a request like <code>agent(task)</code>, and the harness runs that tool and starts another agent with the assigned task. The other agent can have its own harness, model, context, and permitted tools, and it returns findings to the main agent. The agent tool only gives the main agent a defined way to ask for help. The main agent's model decides when to use it, and the main agent still checks what comes back, because a delegated result isn't automatically correct.</p>
+    <p>One task can also fan out to several agents. To prepare tomorrow's project meeting brief, the main agent (what the field guide calls the orchestrator) can assign three independent pieces of work to three worker agents: research recent updates, check the numbers, and review the project notes.</p>
+
+    <!-- F11 · slide 24 · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 318" role="img" aria-label="For the request to prepare tomorrow's project meeting brief, the main agent plans the work and fans out to three agents, each with its own context and tools. One researches updates by reading approved company sources and returns findings and links. One checks the numbers by reading records and calculating changes and returns figures and checks. One reviews the project notes to find decisions and open questions and returns decisions and questions. The results come back to the main agent, which checks them and writes the brief.">
+        <defs>
+          <marker id="f11a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f11t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="bi" x="0" y="14">&#8220;Prepare tomorrow's project meeting brief.&#8221;</text>
+        <rect class="model" x="210" y="28" width="300" height="36"/><text class="bi" x="360" y="50" text-anchor="middle">Main agent plans the work</text>
+        <path class="edge" d="M360,64 L360,84 M113,84 L607,84"/>
+        <path class="edge" d="M113,84 L113,100" marker-end="url(#f11a)"/>
+        <path class="edge" d="M360,84 L360,100" marker-end="url(#f11a)"/>
+        <path class="edge" d="M607,84 L607,100" marker-end="url(#f11a)"/>
+        <rect class="shell" x="0.5" y="106" width="225" height="92"/>
+        <text class="h" x="12" y="130">Research updates</text><text class="cap" x="12" y="150">OWN CONTEXT + TOOLS</text>
+        <text class="b" x="12" y="172">Read approved</text><text class="b" x="12" y="187">company sources</text>
+        <rect class="shell" x="247.5" y="106" width="225" height="92"/>
+        <text class="h" x="260" y="130">Check the numbers</text><text class="cap" x="260" y="150">OWN CONTEXT + TOOLS</text>
+        <text class="b" x="260" y="172">Read records and</text><text class="b" x="260" y="187">calculate changes</text>
+        <rect class="shell" x="494.5" y="106" width="225" height="92"/>
+        <text class="h" x="507" y="130">Review project notes</text><text class="cap" x="507" y="150">OWN CONTEXT + TOOLS</text>
+        <text class="b" x="507" y="172">Find decisions and</text><text class="b" x="507" y="187">open questions</text>
+        <path class="edge" d="M113,199 L113,212" marker-end="url(#f11a)"/>
+        <path class="edge" d="M360,199 L360,212" marker-end="url(#f11a)"/>
+        <path class="edge" d="M607,199 L607,212" marker-end="url(#f11a)"/>
+        <text class="bi" x="113" y="232" text-anchor="middle">Findings + links</text>
+        <text class="bi" x="360" y="232" text-anchor="middle">Figures + checks</text>
+        <text class="bi" x="607" y="232" text-anchor="middle">Decisions + questions</text>
+        <path class="loop" d="M113,240 L113,256 L607,256 L607,240 M360,240 L360,256"/>
+        <path class="loop" d="M360,256 L360,272" marker-end="url(#f11t)"/>
+        <rect class="model" x="0.5" y="279" width="719" height="36"/><text class="bi" x="360" y="301" text-anchor="middle">Main agent checks the results and writes the brief.</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 452" role="img" aria-label="The main agent plans the work for tomorrow's project meeting brief and fans out to three agents, each with its own context and tools: research updates, which returns findings and links; check the numbers, which returns figures and checks; and review project notes, which returns decisions and questions. The main agent checks the results and writes the brief.">
+        <defs>
+          <marker id="f11na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f11nt" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="bi" x="0" y="14">&#8220;Prepare tomorrow's project meeting brief.&#8221;</text>
+        <rect class="model" x="0.5" y="26" width="339" height="34"/><text class="bi" x="12" y="47">Main agent plans the work</text>
+        <path class="edge" d="M10,61 L10,330 M10,118 L22,118 M10,222 L22,222 M10,326 L22,326"/>
+        <path class="edge" d="M10,118 L20,118" marker-end="url(#f11na)"/>
+        <path class="edge" d="M10,222 L20,222" marker-end="url(#f11na)"/>
+        <path class="edge" d="M10,326 L20,326" marker-end="url(#f11na)"/>
+        <rect class="shell" x="26.5" y="76" width="286" height="88"/>
+        <text class="h" x="38" y="98">Research updates</text><text class="cap" x="38" y="116">OWN CONTEXT + TOOLS</text>
+        <text class="b" x="38" y="134">Read approved company sources</text><text class="loopcap" x="38" y="154">&#8594; FINDINGS + LINKS</text>
+        <rect class="shell" x="26.5" y="180" width="286" height="88"/>
+        <text class="h" x="38" y="202">Check the numbers</text><text class="cap" x="38" y="220">OWN CONTEXT + TOOLS</text>
+        <text class="b" x="38" y="238">Read records and calculate changes</text><text class="loopcap" x="38" y="258">&#8594; FIGURES + CHECKS</text>
+        <rect class="shell" x="26.5" y="284" width="286" height="88"/>
+        <text class="h" x="38" y="306">Review project notes</text><text class="cap" x="38" y="324">OWN CONTEXT + TOOLS</text>
+        <text class="b" x="38" y="342">Find decisions and open questions</text><text class="loopcap" x="38" y="362">&#8594; DECISIONS + QUESTIONS</text>
+        <path class="loop" d="M313,120 L328,120 L328,396 M313,224 L328,224 M313,328 L328,328"/>
+        <path class="loop" d="M328,396 L328,404" marker-end="url(#f11nt)"/>
+        <rect class="model" x="0.5" y="410" width="339" height="40"/><text class="bi" x="12" y="429">Main agent checks the results</text><text class="bi" x="12" y="443">and writes the brief.</text>
+      </svg>
+      <figcaption><span>Detailed work stays in each worker's context, and only the focused results go back into the main agent's context.</span></figcaption>
+    </figure>
+
+    <p>One worker can read many pages, another can inspect records and run calculations, and the third can go through a long document, each returning short findings with source references. That keeps the long intermediate work out of the main agent's context. The returned results still take up space in that context, and running the workers can increase total tokens and cost. I cover when more agents help, and the shapes a system can take, in the field guide's sections on <a href="../../designing-agentic-ai/#why-multi">splitting the work</a> and <a href="../../designing-agentic-ai/#the-shapes">the five topologies</a>.</p>
+
+    <h2 id="handing-off">What to check when you hand a task to an agent</h2>
+    <p>Once you can see the model, the harness, the context, and the tools, the request you write changes. Writing a prompt is about making the task clear, but for an agent you also have to spell out the allowed actions and the review. In one message, I spell out four things: the output, the sources, the permission, and the checks.</p>
+
+    <!-- F12 · slide 33 · HTML card -->
+    <figure>
+      <div class="rows brief">
+        <div class="r"><div class="k">Output</div><div class="v">Prepare a one-page meeting brief.</div></div>
+        <div class="r"><div class="k">Sources</div><div class="v">Use the approved project notes and account records.</div></div>
+        <div class="r"><div class="k">Permission</div><div class="v">Create a draft. Ask before sending anything.</div></div>
+        <div class="r"><div class="k">Checks</div><div class="v">Verify dates, numbers, and links. Flag missing facts.</div></div>
+      </div>
+      
+    </figure>
+
+    <p>That wording gives the agent a useful task and gives me something to review. A longer prompt isn't automatically better, because the useful detail is the output, the sources, the permission, and the checks. The permission line tells the model what it's allowed to do, but the harness still has to enforce that limit. An agent given a draft tool and no send tool can't send the brief, no matter what the prompt says.</p>
+    <p>The permission line also decides what happens when the run hits something unexpected. If a lookup fails, the agent can keep going and note the failed check. If the data it needs is missing, it should ask for the right field. If the model proposes an action it doesn't have permission for, like sending the brief, the harness should stop the run and ask first.</p>
+    <p class="takeaway">When an agent gets something wrong, ask which part did it. Check what it was given (the context), what it was allowed to run (the tools and the harness), and whether a number was calculated by code or generated by the model. Then write the next request with the output, the sources, the permission, and the checks spelled out.</p>
+    <p>In the next post, I step back from the system and look at the work itself, from first principles.</p>
+
+    <div class="back">
+      <a href="../#notes">&larr; all field notes</a> &nbsp;&middot;&nbsp; <a href="../../designing-agentic-ai/">the agent topologies field guide &rarr;</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>hamz.ai &middot; Hamza Malik &middot; The Lab</span>
+    <span>
+      <a href="https://github.com/HamzaYM">GitHub</a>
+      <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="https://www.hamz.ai">hamz.ai &rarr;</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress */
+  var bar = document.getElementById('progress');
+  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
+    bar.style.width = max>0 ? (h.scrollTop/max*100)+'%' : '0%'; }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* build-on-scroll: figures render complete unless JS runs, motion is allowed,
+     and the figure starts below the viewport */
+  Array.prototype.forEach.call(document.querySelectorAll('figure.build'), function(f){
+    var step = +f.getAttribute('data-step') || 550, timers = [];
+    var gs = f.querySelectorAll('.st');
+    var btn = f.querySelector('.replay');
+    function play(){
+      timers.forEach(clearTimeout); timers = [];
+      f.classList.remove('pre');
+      Array.prototype.forEach.call(gs, function(g){ g.style.opacity = 0; });
+      Array.prototype.forEach.call(gs, function(g){
+        timers.push(setTimeout(function(){ g.style.opacity = 1; }, (+g.getAttribute('data-s')) * step));
+      });
+    }
+    if(reduced) return;
+    if(btn){ btn.hidden = false; btn.addEventListener('click', play); }
+    var r = f.getBoundingClientRect();
+    if('IntersectionObserver' in window && r.top > window.innerHeight){
+      f.classList.add('pre');
+      var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ io.disconnect(); play(); } }, {threshold:.35});
+      io.observe(f);
+    }
+  });
+
+  /* theme toggle */
+  var root = document.documentElement;
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle button'));
+  function cur(){ try{ return localStorage.getItem('hamz-theme') || 'system'; }catch(e){ return 'system'; } }
+  function paint(v){ btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.themeSet===v ? 'true' : 'false'); }); }
+  function apply(v){
+    if(v==='light'||v==='dark'){ root.setAttribute('data-theme',v); }
+    else{ root.removeAttribute('data-theme'); }
+    try{ localStorage.setItem('hamz-theme',v); }catch(e){}
+    paint(v);
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.themeSet); }); });
+  paint(cur());
+})();
+</script>
+
+</body>
+</html>
