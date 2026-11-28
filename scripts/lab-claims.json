@@ -344,27 +344,27 @@
     },
     {
       "id": "lattice-cost-on-lattice-page",
-      "claim": "The lattice page states the shipped-record cost $1,296.94.",
+      "claim": "The lattice page states the shipped-record cost $1,283.16.",
       "pages": [
         "lab/lattice/index.html"
       ],
       "source": {
         "kind": "page_literal",
         "file": "lab/lattice/index.html",
-        "needle": "$1,296.94"
+        "needle": "$1,283.16"
       },
       "expect": true
     },
     {
       "id": "lattice-cost-on-builder",
-      "claim": "The builder page states the total lattice spend, $1,516.56.",
+      "claim": "The builder page states the total lattice spend, $1,502.78.",
       "pages": [
         "builder/index.html"
       ],
       "source": {
         "kind": "page_literal",
         "file": "builder/index.html",
-        "needle": "$1,516.56"
+        "needle": "$1,502.78"
       },
       "expect": true
     },
