@@ -145,6 +145,8 @@
   .fig .risk{ fill:none; stroke:var(--risk-s); stroke-dasharray:4 3; }
   .fig .riskbox{ fill:none; stroke:var(--risk-s); }
   .fig .strike{ stroke:var(--risk-s); stroke-width:1.2; }
+  .fig .pain{ fill:var(--raised); stroke:var(--risk-s); }
+  .fig .drop{ stroke:var(--risk-s); stroke-width:1.2; stroke-dasharray:3 3; fill:none; }
   .fig .h{ font-family:var(--display); font-weight:600; font-size:15px; fill:var(--fig-ink); }
   .fig .b{ font-size:11.5px; fill:var(--fig-dim); }
   .fig .bi{ font-size:11.5px; fill:var(--fig-ink); }
@@ -154,6 +156,7 @@
   .fig .code{ font-family:var(--mono); font-size:10.5px; fill:var(--fig-ink); }
   .fig .cap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--fig-dim); }
   .fig .riskcap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--risk-s); }
+  .fig .act{ font-family:var(--mono); font-weight:500; font-size:10.3px; letter-spacing:.04em; fill:var(--fig-dim); }
   .fig .loopcap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--teal); }
   .fig .edge{ stroke:var(--edge); stroke-width:1.5; fill:none; }
   .fig .loop{ stroke:var(--teal); stroke-width:1.5; fill:none; }
@@ -232,6 +235,14 @@
 
     <h2 id="today">How Maya arranges a visit today</h2>
     <p>Arranging a visit for Alex takes 7 steps, starting from a 2-sentence brief: Harbour District, under $5M, at least 4 bedrooms, a pool, and somewhere quiet to read outside. Software can check the first 4 but the fifth needs Maya's experience, and a visit. Alex and Maya start with the brief, then Maya searches multiple sites (the longest step), compares and gathers details, and writes and sends the options. Next, Alex chooses a home to visit. After that, Maya, Alex, and the listing rep (the person who shows the home for the seller) agree on a visit time, and Maya and Alex attend the visit. Maya is in 6 of the 7 steps and does 3 of them on her own.</p>
+
+    <!-- F0 · slide 36 · same figure as part 2 (#today), builds on scroll -->
+    <figure class="build" data-step="420">
+      <svg class="fig wide" viewBox="0 0 720 340" role="img" aria-label="How Maya, a real estate agent, arranges a visit today, in 7 steps: the buyer brief is received by Alex and Maya, Maya searches multiple sites (the longest step), Maya compares and gathers details, Maya writes and sends the options, Alex chooses a home to visit, Maya, Alex, and the listing rep agree on a visit time, and Maya and Alex attend the visit. Between the steps Maya works by hand: she types the brief into Marketplace North, types it again into Marketplace South, copies prices, details, and pictures, rebuilds the email by hand, trades times by text, and remembers her other showings and the drive. If Alex wants different options, Maya clarifies the brief with Alex and the process goes back to the start."><defs><marker id="f2a-today" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs><text class="riskcap" x="149.3" y="22" text-anchor="middle">LONGEST STEP</text><text class="act" x="44.0" y="63" text-anchor="middle">ALEX AND MAYA</text><rect class="ctx" x="0.5" y="72.5" width="87" height="68"/><text class="bi" x="44.0" y="103.0" text-anchor="middle">Buyer brief</text><text class="bi" x="44.0" y="117.0" text-anchor="middle">received</text><path class="edge" d="M89.0,106.5 L100.3,106.5" marker-end="url(#f2a-today)"/><text class="act" x="149.3" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="105.8" y="72.5" width="87" height="68"/><text class="bi" x="149.3" y="103.0" text-anchor="middle">Search</text><text class="bi" x="149.3" y="117.0" text-anchor="middle">multiple sites</text><path class="edge" d="M194.3,106.5 L205.7,106.5" marker-end="url(#f2a-today)"/><text class="act" x="254.7" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="211.2" y="72.5" width="87" height="68"/><text class="bi" x="254.7" y="103.0" text-anchor="middle">Compare and</text><text class="bi" x="254.7" y="117.0" text-anchor="middle">gather details</text><path class="edge" d="M299.7,106.5 L311.0,106.5" marker-end="url(#f2a-today)"/><text class="act" x="360.0" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="316.5" y="72.5" width="87" height="68"/><text class="bi" x="360.0" y="96.0" text-anchor="middle">Write and</text><text class="bi" x="360.0" y="110.0" text-anchor="middle">send the</text><text class="bi" x="360.0" y="124.0" text-anchor="middle">options</text><path class="edge" d="M405.0,106.5 L416.3,106.5" marker-end="url(#f2a-today)"/><text class="act" x="465.3" y="63" text-anchor="middle">ALEX</text><rect class="ctx" x="421.8" y="72.5" width="87" height="68"/><text class="bi" x="465.3" y="103.0" text-anchor="middle">Choose a</text><text class="bi" x="465.3" y="117.0" text-anchor="middle">home to visit</text><path class="edge" d="M510.3,106.5 L521.7,106.5" marker-end="url(#f2a-today)"/><text class="act" x="570.7" y="51" text-anchor="middle">MAYA, ALEX, AND</text><text class="act" x="570.7" y="63" text-anchor="middle">THE LISTING REP</text><rect class="ctx" x="527.2" y="72.5" width="87" height="68"/><text class="bi" x="570.7" y="103.0" text-anchor="middle">Agree a</text><text class="bi" x="570.7" y="117.0" text-anchor="middle">visit time</text><path class="edge" d="M615.7,106.5 L627.0,106.5" marker-end="url(#f2a-today)"/><text class="act" x="676.0" y="63" text-anchor="middle">MAYA AND ALEX</text><rect class="ctx" x="632.5" y="72.5" width="87" height="68"/><text class="bi" x="676.0" y="103.0" text-anchor="middle">Attend the</text><text class="bi" x="676.0" y="117.0" text-anchor="middle">visit</text><g class="st" data-s="1"><text class="riskcap" x="0" y="188">BY HAND</text><text class="riskcap" x="0" y="201">BETWEEN</text><text class="riskcap" x="0" y="214">STEPS</text></g><g class="st" data-s="1"><path class="drop" d="M149.3,141 L149.3,172"/><rect class="pain" x="99.8" y="172.5" width="99" height="57"/><text class="bi" x="149.3" y="191.5" text-anchor="middle">Types the brief</text><text class="bi" x="149.3" y="205.0" text-anchor="middle">into Marketplace</text><text class="bi" x="149.3" y="218.5" text-anchor="middle">North</text></g><g class="st" data-s="2"><rect class="pain" x="99.8" y="238.5" width="99" height="57"/><text class="bi" x="149.3" y="257.5" text-anchor="middle">Types it again</text><text class="bi" x="149.3" y="271.0" text-anchor="middle">into Marketplace</text><text class="bi" x="149.3" y="284.5" text-anchor="middle">South</text></g><g class="st" data-s="3"><path class="drop" d="M254.7,141 L254.7,172"/><rect class="pain" x="205.2" y="172.5" width="99" height="57"/><text class="bi" x="254.7" y="191.5" text-anchor="middle">Copies prices,</text><text class="bi" x="254.7" y="205.0" text-anchor="middle">details, and</text><text class="bi" x="254.7" y="218.5" text-anchor="middle">pictures</text></g><g class="st" data-s="4"><path class="drop" d="M360.0,141 L360.0,172"/><rect class="pain" x="310.5" y="172.5" width="99" height="57"/><text class="bi" x="360.0" y="198.2" text-anchor="middle">Rebuilds the</text><text class="bi" x="360.0" y="211.8" text-anchor="middle">email by hand</text></g><g class="st" data-s="5"><path class="drop" d="M570.7,141 L570.7,172"/><rect class="pain" x="521.2" y="172.5" width="99" height="57"/><text class="bi" x="570.7" y="198.2" text-anchor="middle">Trades times</text><text class="bi" x="570.7" y="211.8" text-anchor="middle">by text</text></g><g class="st" data-s="6"><rect class="pain" x="521.2" y="238.5" width="99" height="57"/><text class="bi" x="570.7" y="257.5" text-anchor="middle">Remembers her</text><text class="bi" x="570.7" y="271.0" text-anchor="middle">other showings</text><text class="bi" x="570.7" y="284.5" text-anchor="middle">and the drive</text></g><g class="st" data-s="7"><path class="edge" d="M465.3,141 L465.3,314 L76,314 L76,147" marker-end="url(#f2a-today)"/><text class="cap" x="270.7" y="332" text-anchor="middle">DIFFERENT OPTIONS: MAYA CLARIFIES THE BRIEF WITH ALEX</text></g></svg>
+      <svg class="fig narrow" viewBox="0 20 340 620" role="img" aria-label="How Maya, a real estate agent, arranges a visit today, in 7 steps: the buyer brief is received by Alex and Maya, Maya searches multiple sites (the longest step), Maya compares and gathers details, Maya writes and sends the options, Alex chooses a home to visit, Maya, Alex, and the listing rep agree on a visit time, and Maya and Alex attend the visit. Between the steps Maya works by hand: she types the brief into Marketplace North, types it again into Marketplace South, copies prices, details, and pictures, rebuilds the email by hand, trades times by text, and remembers her other showings and the drive. If Alex wants different options, Maya clarifies the brief with Alex and the process goes back to the start."><defs><marker id="f2na-today" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs><rect class="ctx" x=".5" y="24.5" width="300" height="44"/><text class="act" x="10" y="41">ALEX AND MAYA</text><text class="bi" x="10" y="59">Buyer brief received</text><rect class="ctx" x=".5" y="84.5" width="300" height="44"/><text class="act" x="10" y="101">MAYA</text><text class="bi" x="10" y="119">Search multiple sites</text><text class="riskcap" x="292" y="101" text-anchor="end">LONGEST STEP</text><g class="st" data-s="1"><path class="drop" d="M50,129 L50,136"/><rect class="pain" x="36.5" y="136.5" width="264" height="26"/><text class="bi" x="46" y="153">Types the brief into Marketplace North</text></g><g class="st" data-s="2"><rect class="pain" x="36.5" y="166.5" width="264" height="26"/><text class="bi" x="46" y="183">Types it again into Marketplace South</text></g><rect class="ctx" x=".5" y="204.5" width="300" height="44"/><text class="act" x="10" y="221">MAYA</text><text class="bi" x="10" y="239">Compare and gather details</text><g class="st" data-s="3"><path class="drop" d="M50,249 L50,256"/><rect class="pain" x="36.5" y="256.5" width="264" height="26"/><text class="bi" x="46" y="273">Copies prices, details, and pictures</text></g><rect class="ctx" x=".5" y="294.5" width="300" height="44"/><text class="act" x="10" y="311">MAYA</text><text class="bi" x="10" y="329">Write and send the options</text><g class="st" data-s="4"><path class="drop" d="M50,339 L50,346"/><rect class="pain" x="36.5" y="346.5" width="264" height="26"/><text class="bi" x="46" y="363">Rebuilds the email by hand</text></g><rect class="ctx" x=".5" y="384.5" width="300" height="44"/><text class="act" x="10" y="401">ALEX</text><text class="bi" x="10" y="419">Choose a home to visit</text><rect class="ctx" x=".5" y="472.5" width="300" height="44"/><text class="act" x="10" y="489">MAYA, ALEX, AND THE LISTING REP</text><text class="bi" x="10" y="507">Agree a visit time</text><g class="st" data-s="5"><path class="drop" d="M50,517 L50,524"/><rect class="pain" x="36.5" y="524.5" width="264" height="26"/><text class="bi" x="46" y="541">Trades times by text</text></g><g class="st" data-s="6"><rect class="pain" x="36.5" y="554.5" width="264" height="26"/><text class="bi" x="46" y="571">Remembers her other showings and the drive</text></g><rect class="ctx" x=".5" y="592.5" width="300" height="44"/><text class="act" x="10" y="609">MAYA AND ALEX</text><text class="bi" x="10" y="627">Attend the visit</text><path class="edge" d="M14,69 L14,79" marker-end="url(#f2na-today)"/><path class="edge" d="M14,129 L14,199" marker-end="url(#f2na-today)"/><path class="edge" d="M14,249 L14,289" marker-end="url(#f2na-today)"/><path class="edge" d="M14,339 L14,379" marker-end="url(#f2na-today)"/><path class="edge" d="M14,429 L14,467" marker-end="url(#f2na-today)"/><path class="edge" d="M14,517 L14,587" marker-end="url(#f2na-today)"/><g class="st" data-s="7"><path class="edge" d="M301,406.0 L324,406.0 L324,46.0 L307,46.0" marker-end="url(#f2na-today)"/><text class="cap" x="296" y="444" text-anchor="end">DIFFERENT OPTIONS: MAYA</text><text class="cap" x="296" y="457" text-anchor="end">CLARIFIES THE BRIEF WITH ALEX</text></g></svg>
+      <figcaption><span>The by-hand work happens between the steps.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
+    </figure>
+
     <p>Between those steps, Maya moves the information by hand. To search, she types the brief into Marketplace North and types it again into Marketplace South. To compare the homes, she copies prices, details, and pictures. To send the options, she rebuilds the email by hand. To agree on a visit time, she trades times by text and remembers her other showings and the drive. If none of the options fit, Maya goes back to Alex to clarify the brief and the whole process starts again.</p>
 
     <h2 id="what-disappears">The redesigned process</h2>
@@ -535,6 +546,33 @@
 
     <h2 id="scheduling">Scheduling the visit</h2>
     <p>Today, Maya trades times by text. She asks Alex, &ldquo;Could you do Thursday afternoon?&rdquo; and Alex says any time from 2 to 4. She asks the listing rep about seeing Cedar House on Thursday after 2, and the rep says 2:15 to 3:30 works. Neither of them knows that Maya has a 1:30 to 2:00 showing across town and 30 minutes to drive back, so 2:30 is the earliest she can make it. That constraint was never written down anywhere.</p>
+
+    <!-- F12 · slide 46 · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 230" role="img" aria-label="Before: the schedule lives in Maya's head. Maya asks Alex, could you do Thursday afternoon, and Alex replies any time from 2 to 4. Maya asks the listing rep, could we see Cedar House on Thursday after 2, and the rep replies 2:15 to 3:30 works. Only Maya remembers a 1:30 to 2:00 showing across town and 30 minutes to drive back, so 2:30 is the earliest she can make it, and none of that is in the messages.">
+        <rect class="ctx" x="0.5" y="0.5" width="340" height="48"/><text class="act" x="12" y="18">MAYA TO ALEX</text><text class="bi" x="12" y="37">Could you do Thursday afternoon?</text>
+        <rect class="ctx" x="80.5" y="56.5" width="340" height="48"/><text class="act" x="92" y="74">ALEX</text><text class="bi" x="92" y="93">Any time from 2 to 4.</text>
+        <rect class="ctx" x="0.5" y="124.5" width="340" height="48"/><text class="act" x="12" y="142">MAYA TO THE LISTING REP</text><text class="bi" x="12" y="161">Could we see Cedar House on Thursday after 2?</text>
+        <rect class="ctx" x="80.5" y="180.5" width="340" height="48"/><text class="act" x="92" y="198">LISTING REP</text><text class="bi" x="92" y="217">2:15 to 3:30 works.</text>
+        <rect class="risk" x="460.5" y="0.5" width="259" height="228"/>
+        <text class="riskcap" x="476" y="26">WHAT MAYA REMEMBERS</text>
+        <text class="bi" x="476" y="82">A 1:30 to 2:00 showing across town</text>
+        <text class="bi" x="476" y="128">30 minutes to drive back</text>
+        <text class="bb" x="476" y="174">So 2:30 at the earliest</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 366" role="img" aria-label="Before: the schedule lives in Maya's head. Maya asks Alex, could you do Thursday afternoon, and Alex replies any time from 2 to 4. Maya asks the listing rep, could we see Cedar House on Thursday after 2, and the rep replies 2:15 to 3:30 works. Only Maya remembers a 1:30 to 2:00 showing across town and 30 minutes to drive back, so 2:30 is the earliest she can make it, and none of that is in the messages.">
+        <rect class="ctx" x="0.5" y="0.5" width="296" height="46"/><text class="act" x="12" y="17">MAYA TO ALEX</text><text class="bi" x="12" y="36">Could you do Thursday afternoon?</text>
+        <rect class="ctx" x="43.5" y="54.5" width="296" height="46"/><text class="act" x="55" y="71">ALEX</text><text class="bi" x="55" y="90">Any time from 2 to 4.</text>
+        <rect class="ctx" x="0.5" y="116.5" width="296" height="62"/><text class="act" x="12" y="133">MAYA TO THE LISTING REP</text><text class="bi" x="12" y="152">Could we see Cedar House on</text><text class="bi" x="12" y="168">Thursday after 2?</text>
+        <rect class="ctx" x="43.5" y="186.5" width="296" height="46"/><text class="act" x="55" y="203">LISTING REP</text><text class="bi" x="55" y="222">2:15 to 3:30 works.</text>
+        <rect class="risk" x="0.5" y="252.5" width="339" height="112"/>
+        <text class="riskcap" x="12" y="274">WHAT MAYA REMEMBERS</text>
+        <text class="bi" x="12" y="302">A 1:30 to 2:00 showing across town</text>
+        <text class="bi" x="12" y="324">30 minutes to drive back</text>
+        <text class="bb" x="12" y="346">So 2:30 at the earliest</text>
+      </svg>
+      <figcaption><span>Before: the schedule lives in Maya's head.</span></figcaption>
+    </figure>
     <p>Once Maya's calendar has the showing and the drive, and the replies from Alex and the rep are read in, software can compute the overlap.</p>
 
     <!-- F5 · slide 47 · redraw, static -->
@@ -586,6 +624,36 @@
 
     <p>Maya and Alex visit Cedar House. Alex likes the courtyard and asks about afternoon noise, and Maya follows up. The quiet place to read outside is the part of the brief that needed the visit and Maya.</p>
     <p>If the agreed time stops working (say Maya's 2:30 becomes busy), the assistant asks everyone for another time and checks again before it confirms. If there's no common time, Maya takes over. The assistant never books through a conflict.</p>
+
+    <!-- F13 · slide 48 · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 144" role="img" aria-label="If the agreed time stops working: Maya's 2:30 becomes busy, so the assistant asks everyone for another time, then checks again before it confirms. If there's no common time, Maya takes over.">
+        <defs>
+          <marker id="fca-conflict" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+        </defs>
+        <rect class="riskbox" x="0.5" y="0.5" width="200" height="48"/><text class="risktx" x="100.5" y="29" text-anchor="middle">Maya's 2:30 becomes busy</text>
+        <path class="edge" d="M201,24.5 L232,24.5" marker-end="url(#fca-conflict)"/>
+        <rect class="model" x="239.5" y="0.5" width="220" height="48"/><text class="bi" x="349.5" y="29" text-anchor="middle">Ask everyone for another time</text>
+        <path class="edge" d="M460,24.5 L492,24.5" marker-end="url(#fca-conflict)"/>
+        <rect class="model" x="499.5" y="0.5" width="220" height="48"/><text class="bi" x="609.5" y="29" text-anchor="middle">Check again, then confirm</text>
+        <path class="edge" d="M349.5,49 L349.5,91" marker-end="url(#fca-conflict)"/>
+        <text class="b" x="360" y="74">No common time</text>
+        <rect class="ctx" x="239.5" y="98.5" width="220" height="44"/><text class="bi" x="349.5" y="125" text-anchor="middle">Maya takes over</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 164" role="img" aria-label="If the agreed time stops working: Maya's 2:30 becomes busy, so the assistant asks everyone for another time, then checks again before it confirms. If there's no common time, Maya takes over.">
+        <defs>
+          <marker id="fcna-conflict" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+        </defs>
+        <rect class="riskbox" x="0.5" y="0.5" width="339" height="36"/><text class="risktx" x="12" y="23">Maya's 2:30 becomes busy</text>
+        <path class="edge" d="M30,37 L30,49" marker-end="url(#fcna-conflict)"/>
+        <rect class="model" x="0.5" y="56.5" width="339" height="36"/><text class="bi" x="12" y="79">Ask everyone for another time</text>
+        <path class="edge" d="M170,93 L170,102 M80,102 L260,102"/>
+        <path class="edge" d="M80,102 L80,111" marker-end="url(#fcna-conflict)"/>
+        <path class="edge" d="M260,102 L260,111" marker-end="url(#fcna-conflict)"/>
+        <rect class="model" x="0.5" y="118.5" width="160" height="44"/><text class="bi" x="12" y="137">Check again,</text><text class="bi" x="12" y="153">then confirm</text>
+        <rect class="ctx" x="179.5" y="118.5" width="160" height="44"/><text class="bi" x="191" y="137">No common time:</text><text class="bi" x="191" y="153">Maya takes over</text>
+      </svg>
+    </figure>
 
     <h2 id="needs">What the assistant needs, and what it can't do</h2>
     <p>Building this mostly means writing down what the assistant is given, what it can run, and what it can't. The model sits inside a harness (the software around the model that runs the steps it asks for and checks the rules). The harness gives the model its context, which is everything the model reads on a call, and runs the tools the model asks for. These are the 4 parts I explained in the September field note on <a href="../harness/#parts">the model, harness, context, and tools</a>, filled in for Maya.</p>
@@ -781,6 +849,42 @@
 
     <h2 id="rollout">Rolling it out and planning recovery</h2>
     <p>I wouldn't switch all of this on at once. Step 1 is drafts only. Maya keeps working as she does today, compares the assistant's drafts with her own, and records what she corrects, so the assistant runs in &ldquo;shadow mode&rdquo; and nothing it produces reaches Alex. When the tests pass, step 2 adds limited visit booking: for a home Alex chose, with approved contacts and confirmed times. Sending the options to Alex stays Maya's action.</p>
+
+    <!-- F14 · slide 52 · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 182" role="img" aria-label="Trying it with Maya, one step at a time. Step 1, drafts only, runs in shadow mode: Maya keeps working as she does today, compares the assistant's drafts with her own, and records what she corrects. When the tests pass, step 2 adds limited visit booking, for a home Alex chose, with approved contacts and confirmed times. Sending the options to Alex stays Maya's action.">
+        <defs>
+          <marker id="frt-rollout" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="cap" x="0" y="12">SHADOW MODE</text>
+        <rect class="model" x="0.5" y="22.5" width="266" height="108"/>
+        <text class="cap" x="14" y="42">STEP 1</text><text class="h" x="14" y="62">Drafts only</text>
+        <text class="bi" x="14" y="84">Maya keeps working as she does today,</text><text class="bi" x="14" y="99">compares the assistant's drafts with</text><text class="bi" x="14" y="114">her own, and records what she corrects.</text>
+        <path class="loop" d="M267,76.5 L298.5,76.5" marker-end="url(#frt-rollout)"/>
+        <polygon class="tool" points="306,76.5 360,38.5 414,76.5 360,114.5"/><text class="bb" x="360" y="80.5" text-anchor="middle">Tests pass</text>
+        <path class="loop" d="M414,76.5 L446,76.5" marker-end="url(#frt-rollout)"/>
+        <rect class="model" x="453.5" y="22.5" width="266" height="108"/>
+        <text class="cap" x="467" y="42">STEP 2</text><text class="h" x="467" y="62">Limited visit booking</text>
+        <text class="bi" x="467" y="84">For a home Alex chose, with approved</text><text class="bi" x="467" y="99">contacts and confirmed times.</text>
+        <rect class="ctx" x="0.5" y="146.5" width="719" height="34"/><text class="bb" x="12" y="168">Sending the options to Alex stays Maya's action.</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 386" role="img" aria-label="Trying it with Maya, one step at a time. Step 1, drafts only, runs in shadow mode: Maya keeps working as she does today, compares the assistant's drafts with her own, and records what she corrects. When the tests pass, step 2 adds limited visit booking, for a home Alex chose, with approved contacts and confirmed times. Sending the options to Alex stays Maya's action.">
+        <defs>
+          <marker id="frnt-rollout" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="cap" x="0" y="12">SHADOW MODE</text>
+        <rect class="model" x="0.5" y="20.5" width="339" height="104"/>
+        <text class="cap" x="12" y="40">STEP 1</text><text class="h" x="12" y="60">Drafts only</text>
+        <text class="bi" x="12" y="80">Maya keeps working as she does today,</text><text class="bi" x="12" y="95">compares the assistant's drafts with her</text><text class="bi" x="12" y="110">own, and records what she corrects.</text>
+        <path class="loop" d="M170,125 L170,139" marker-end="url(#frnt-rollout)"/>
+        <polygon class="tool" points="106,180 170,146 234,180 170,214"/><text class="bb" x="170" y="184" text-anchor="middle">Tests pass</text>
+        <path class="loop" d="M170,214 L170,228" marker-end="url(#frnt-rollout)"/>
+        <rect class="model" x="0.5" y="235.5" width="339" height="84"/>
+        <text class="cap" x="12" y="255">STEP 2</text><text class="h" x="12" y="275">Limited visit booking</text>
+        <text class="bi" x="12" y="295">For a home Alex chose, with approved contacts</text><text class="bi" x="12" y="310">and confirmed times.</text>
+        <rect class="ctx" x="0.5" y="335.5" width="339" height="48"/><text class="bb" x="12" y="355">Sending the options to Alex stays</text><text class="bb" x="12" y="371">Maya's action.</text>
+      </svg>
+    </figure>
     <p>I'd plan recovery before launch too, and it depends on what kind of step failed.</p>
 
     <!-- F9 · slide 53 · redraw, static -->
@@ -863,6 +967,41 @@
     </figure>
 
     <p>The suite keeps growing after launch. Live buyer requests come in, and Maya or whoever runs the assistant watches her corrections and the blocked requests, reviews the failures along with a sample of the passes, and turns each new failure into a saved test. Fix it, then rerun the saved tests. New failures grow the suite.</p>
+
+    <!-- F15 · slide 54 · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 112" role="img" aria-label="After launch, keep watching: live buyer requests come in, Maya or whoever runs the assistant watches her corrections and the blocked requests, reviews the failures and a sample of passes, and turns each new failure into a saved test. A loop runs from the saved test back to the live requests: fix, then rerun the saved tests.">
+        <defs>
+          <marker id="fwa-watch" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="fwt-watch" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <rect class="ctx" x="0.5" y="0.5" width="161" height="56"/><text class="bi" x="81" y="25" text-anchor="middle">Live buyer</text><text class="bi" x="81" y="41" text-anchor="middle">requests</text>
+        <path class="edge" d="M162,28.5 L179,28.5" marker-end="url(#fwa-watch)"/>
+        <rect class="ctx" x="186.5" y="0.5" width="161" height="56"/><text class="bi" x="267" y="25" text-anchor="middle">Watch corrections and</text><text class="bi" x="267" y="41" text-anchor="middle">blocked requests</text>
+        <path class="edge" d="M348,28.5 L365,28.5" marker-end="url(#fwa-watch)"/>
+        <rect class="ctx" x="372.5" y="0.5" width="161" height="56"/><text class="bi" x="453" y="25" text-anchor="middle">Review failures and</text><text class="bi" x="453" y="41" text-anchor="middle">a sample of passes</text>
+        <path class="edge" d="M534,28.5 L551,28.5" marker-end="url(#fwa-watch)"/>
+        <rect class="tool" x="558.5" y="0.5" width="161" height="56"/><text class="bi" x="639" y="25" text-anchor="middle">A new failure becomes</text><text class="bi" x="639" y="41" text-anchor="middle">a saved test</text>
+        <path class="loop" d="M639,57 L639,84 L81,84 L81,64" marker-end="url(#fwt-watch)"/>
+        <text class="loopcap" x="360" y="104" text-anchor="middle">FIX, THEN RERUN THE SAVED TESTS</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 244" role="img" aria-label="After launch, keep watching: live buyer requests come in, Maya or whoever runs the assistant watches her corrections and the blocked requests, reviews the failures and a sample of passes, and turns each new failure into a saved test. A loop runs from the saved test back to the live requests: fix, then rerun the saved tests.">
+        <defs>
+          <marker id="fwna-watch" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="fwnt-watch" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <rect class="ctx" x="40.5" y="0.5" width="299" height="36"/><text class="bi" x="52" y="23">Live buyer requests</text>
+        <path class="edge" d="M190,37 L190,49" marker-end="url(#fwna-watch)"/>
+        <rect class="ctx" x="40.5" y="56.5" width="299" height="36"/><text class="bi" x="52" y="79">Watch corrections and blocked requests</text>
+        <path class="edge" d="M190,93 L190,105" marker-end="url(#fwna-watch)"/>
+        <rect class="ctx" x="40.5" y="112.5" width="299" height="36"/><text class="bi" x="52" y="135">Review failures and a sample of passes</text>
+        <path class="edge" d="M190,149 L190,161" marker-end="url(#fwna-watch)"/>
+        <rect class="tool" x="40.5" y="168.5" width="299" height="36"/><text class="bi" x="52" y="191">A new failure becomes a saved test</text>
+        <path class="loop" d="M190,205 L190,218 L16,218 L16,18.5 L33,18.5" marker-end="url(#fwnt-watch)"/>
+        <text class="loopcap" x="40" y="238">FIX, THEN RERUN THE SAVED TESTS</text>
+      </svg>
+      <figcaption><span>After launch, keep watching.</span></figcaption>
+    </figure>
 
     <h2 id="human">The hardest part of all of this work is the human component</h2>
     <p>Maya's objection to all of this is about her job:</p>

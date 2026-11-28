@@ -57,6 +57,7 @@
     --mod-f:#122B26; --mod-s:#2BD7AF;
     --ctx-f:#261F17; --ctx-s:#D49B54;
     --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --risk-s:#E07A6E;
     --slide:#FAF9F5;
   }
   @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
@@ -68,6 +69,7 @@
     --mod-f:#E2F2EE; --mod-s:#05705B;
     --ctx-f:#F4ECE1; --ctx-s:#96692E;
     --tool-f:#EAEBF4; --tool-s:#4F5B93;
+    --risk-s:#B0342A;
   } }
   :root[data-theme="dark"]{
     --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
@@ -78,6 +80,7 @@
     --mod-f:#122B26; --mod-s:#2BD7AF;
     --ctx-f:#261F17; --ctx-s:#D49B54;
     --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --risk-s:#E07A6E;
   }
   :root[data-theme="light"]{
     --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
@@ -88,6 +91,7 @@
     --mod-f:#E2F2EE; --mod-s:#05705B;
     --ctx-f:#F4ECE1; --ctx-s:#96692E;
     --tool-f:#EAEBF4; --tool-s:#4F5B93;
+    --risk-s:#B0342A;
   }
   *{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
   html{ scroll-behavior:smooth; }
@@ -144,6 +148,9 @@
   .fig .loopcap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--teal); }
   .fig .edge{ stroke:var(--edge); stroke-width:1.5; fill:none; }
   .fig .loop{ stroke:var(--teal); stroke-width:1.5; fill:none; }
+  .fig .riskbox{ fill:none; stroke:var(--risk-s); }
+  .fig .riskcap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--risk-s); }
+  .fig .big{ font-family:var(--display); font-weight:600; font-size:30px; fill:var(--fig-ink); }
   .fig .st{ transition:opacity .45s ease; }
   figure.pre .st{ opacity:0; }
   .narrow{ display:none; }
@@ -478,6 +485,58 @@
 
     <p>The context window is the token capacity for the call, and the input and the generated output share it. A larger window can hold more material but it doesn't guarantee that every detail will be used correctly.</p>
     <p>Skills are one way context gets in. In Claude's Agent Skills, the model starts with a short listing for each available skill (its name and description), and when a task matches one, the full SKILL.md file loads into context and guides the work. A skill is mainly instructions in a text file, and it can bundle reference files or scripts. Loading one doesn't grant the model any account access it didn't already have. I explain how I write and test the skills I use for coding on <a href="../learn/#what-is-a-skill">the learn page</a>, and Anthropic's <a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">skills documentation</a> covers how they load in general.</p>
+    <!-- F13 · slide 16 · redraw, builds on scroll -->
+    <figure class="build" data-step="450">
+      <svg class="fig wide" viewBox="0 0 720 266" role="img" aria-label="Skills load in 2 stages. Already in context: a short skill listing, with the name Presentations and the description create or edit PowerPoint slides. Your request, create 6 slides for Friday, matches it, so the full SKILL.md loads into context: instructions in a text file, such as use the approved theme, keep the slides editable, and check sources and text fit. The model uses these instructions to create and check the slides.">
+        <defs><marker id="f13t-skill" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker></defs>
+        <text class="cap" x="0" y="14">ALREADY IN CONTEXT</text>
+        <rect class="ctx" x="0.5" y="28.5" width="300" height="84"/>
+        <text class="cap" x="14" y="50">SKILL LISTING</text>
+        <text class="bi" x="14" y="74">Name: Presentations</text>
+        <text class="b" x="14" y="94">Description: Create or edit PowerPoint slides</text>
+        <g class="st" data-s="1"><rect class="ctx" x="0.5" y="126.5" width="300" height="70"/>
+        <text class="cap" x="14" y="148">YOUR REQUEST</text>
+        <text class="bi" x="14" y="172">Create 6 slides for Friday.</text></g>
+        <g class="st" data-s="2"><path class="loop" d="M302,162 L392,162" marker-end="url(#f13t-skill)"/>
+        <text class="loopcap" x="346" y="152" text-anchor="middle">LOAD</text>
+        <text class="cap" x="400" y="14">FULL INSTRUCTIONS ENTER CONTEXT</text>
+        <rect class="ctx" x="400.5" y="28.5" width="319" height="168"/>
+        <text class="h" x="414" y="54">SKILL.md</text><text class="cap" x="706" y="54" text-anchor="end">EXAMPLE LINES</text>
+        <text class="b" x="414" y="76">Instructions in a text file</text>
+        <text class="bi" x="414" y="112">Use the approved theme</text>
+        <text class="bi" x="414" y="136">Keep the slides editable</text>
+        <text class="bi" x="414" y="160">Check sources and text fit</text></g>
+        <g class="st" data-s="3"><path class="loop" d="M560,197 L560,223" marker-end="url(#f13t-skill)"/>
+        <rect class="model" x="0.5" y="230.5" width="719" height="34"/>
+        <text class="bi" x="14" y="252">The model uses these instructions to create and check the slides.</text></g>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 444" role="img" aria-label="Already in context: a short skill listing, with the name Presentations and the description create or edit PowerPoint slides. Your request, create 6 slides for Friday, loads the full SKILL.md into context: instructions in a text file, such as use the approved theme, keep the slides editable, and check sources and text fit. The model uses these instructions to create and check the slides.">
+        <defs><marker id="f13nt-skill" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker></defs>
+        <text class="cap" x="0" y="12">ALREADY IN CONTEXT</text>
+        <rect class="ctx" x="0.5" y="22.5" width="339" height="76"/>
+        <text class="cap" x="12" y="42">SKILL LISTING</text>
+        <text class="bi" x="12" y="64">Name: Presentations</text>
+        <text class="b" x="12" y="84">Description: Create or edit PowerPoint slides</text>
+        <g class="st" data-s="1"><rect class="ctx" x="0.5" y="106.5" width="339" height="60"/>
+        <text class="cap" x="12" y="126">YOUR REQUEST</text>
+        <text class="bi" x="12" y="150">Create 6 slides for Friday.</text></g>
+        <g class="st" data-s="2"><path class="loop" d="M40,167 L40,202" marker-end="url(#f13nt-skill)"/>
+        <text class="loopcap" x="52" y="189">LOAD</text>
+        <rect class="ctx" x="0.5" y="208.5" width="339" height="150"/>
+        <text class="cap" x="12" y="228">FULL INSTRUCTIONS ENTER CONTEXT</text>
+        <text class="h" x="12" y="252">SKILL.md</text><text class="cap" x="328" y="252" text-anchor="end">EXAMPLE LINES</text>
+        <text class="b" x="12" y="272">Instructions in a text file</text>
+        <text class="bi" x="12" y="298">Use the approved theme</text>
+        <text class="bi" x="12" y="318">Keep the slides editable</text>
+        <text class="bi" x="12" y="338">Check sources and text fit</text></g>
+        <g class="st" data-s="3"><path class="loop" d="M40,359 L40,382" marker-end="url(#f13nt-skill)"/>
+        <rect class="model" x="0.5" y="388.5" width="339" height="52"/>
+        <text class="bi" x="12" y="410">The model uses these instructions</text>
+        <text class="bi" x="12" y="428">to create and check the slides.</text></g>
+      </svg>
+      <figcaption><span>Short listings load first, and full instructions load when needed.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
+    </figure>
+
     <p>Conversation history works the same way. Each call re-sends the instructions and every message above it, including the model's own earlier replies.</p>
 
     <!-- F7 · slide 17 · redraw, builds on scroll -->
@@ -524,6 +583,92 @@
     <h2 id="tools">Tools are functions the software can run</h2>
     <p>A tool is a function or program the software can run. The model generates a request using the tool's defined name and inputs, the harness checks that the request is allowed and runs it, and the result can become part of the next input.</p>
     <p>Checking a bank balance shows the difference. A person opens the bank's screen, enters account 123, reads $1,250, and replies. With an agent, the model generates <code>getBalance("123")</code>, the harness runs it against the same bank service, and the model replies with the same number. Instead of someone clicking through a screen, the harness runs a defined software call. (The bank, the account, and the tool are illustrative.)</p>
+    <!-- F14 · slide 21 · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 248" role="img" aria-label="Checking a balance through a screen or a tool. Screen lookup and human reply: a person opens the bank interface, finds account 123, sends the request to the bank service, reads the result, account 123: $1,250, and replies, your balance is $1,250. Tool call and model response: the model generates getBalance(&quot;123&quot;), the harness runs the tool against the same bank service, which checks access and returns USD 1,250, and the model replies with the same number.">
+        <defs>
+          <marker id="f14a-bank" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f14t-bank" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="cap" x="0" y="14">SCREEN LOOKUP + HUMAN REPLY</text>
+        <rect class="ctx" x="0.5" y="24.5" width="180" height="100"/>
+        <text class="cap" x="12" y="46">PERSON</text>
+        <text class="b" x="12" y="68">Finds account 123</text>
+        <text class="b" x="12" y="84">and reads the result</text>
+        <text class="bi" x="12" y="112">&#8220;Your balance is $1,250.&#8221;</text>
+        <path class="edge" d="M181,62 L204,62" marker-end="url(#f14a-bank)"/>
+        <path class="edge" d="M209,104 L187,104" marker-end="url(#f14a-bank)"/>
+        <rect class="frame" x="210.5" y="24.5" width="250" height="100"/>
+        <text class="h" x="222" y="48">Bank interface</text>
+        <text class="b" x="222" y="68">Find an account</text>
+        <rect class="store" x="222.5" y="76.5" width="90" height="20"/><text class="code" x="230" y="90">123</text>
+        <rect class="tool" x="320.5" y="76.5" width="128" height="20"/><text class="b" x="332" y="91">Open account</text>
+        <rect class="store" x="222.5" y="100.5" width="226" height="18"/><text class="code" x="230" y="113">Account 123: $1,250</text>
+        <path class="edge" d="M461,58 L534,58" marker-end="url(#f14a-bank)"/><text class="b" x="498" y="50" text-anchor="middle">Request</text>
+        <path class="edge" d="M539,96 L467,96" marker-end="url(#f14a-bank)"/><text class="b" x="500" y="114" text-anchor="middle">Result</text>
+        <text class="cap" x="0" y="150">TOOL CALL + MODEL RESPONSE</text>
+        <rect class="model" x="0.5" y="160.5" width="180" height="80"/>
+        <text class="cap" x="12" y="182">MODEL</text>
+        <text class="code" x="12" y="204">getBalance("123")</text>
+        <text class="bi" x="12" y="228">&#8220;Your balance is $1,250.&#8221;</text>
+        <path class="loop" d="M181,198 L204,198" marker-end="url(#f14t-bank)"/>
+        <path class="loop" d="M209,226 L187,226" marker-end="url(#f14t-bank)"/>
+        <rect class="shell" x="210.5" y="160.5" width="250" height="80"/>
+        <text class="h" x="222" y="186">Harness runs the tool</text>
+        <text class="code" x="222" y="208">getBalance("123")</text>
+        <path class="loop" d="M461,184 L534,184" marker-end="url(#f14t-bank)"/>
+        <text class="loopcap" x="500" y="204" text-anchor="middle">RETURNS</text><text class="loopcap" x="500" y="217" text-anchor="middle">USD 1,250</text>
+        <path class="loop" d="M539,228 L467,228" marker-end="url(#f14t-bank)"/>
+        <rect class="tool" x="540.5" y="24.5" width="179" height="216"/>
+        <text class="h" x="552" y="50">Bank service</text>
+        <text class="b" x="552" y="70">Checks access</text>
+        <rect class="store" x="552.5" y="140.5" width="155" height="74"/>
+        <text class="cap" x="562" y="160">ACCOUNT RECORDS</text>
+        <text class="bi" x="562" y="182">Account 123</text>
+        <text class="bi" x="562" y="200">USD 1,250</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 568" role="img" aria-label="Checking a balance through a screen or a tool. A person finds account 123 on the bank interface, which sends the request to the bank service and shows the result, account 123: $1,250, and the person replies, your balance is $1,250. The model generates getBalance(&quot;123&quot;), the harness runs the tool against the same bank service, which checks access and returns USD 1,250, and the model replies with the same number.">
+        <defs>
+          <marker id="f14na-bank" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="f14nt-bank" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <text class="cap" x="0" y="12">SCREEN LOOKUP + HUMAN REPLY</text>
+        <rect class="ctx" x="0.5" y="22.5" width="339" height="52"/>
+        <text class="cap" x="12" y="42">PERSON</text>
+        <text class="bi" x="12" y="64">&#8220;Your balance is $1,250.&#8221;</text>
+        <path class="edge" d="M60,75 L60,93" marker-end="url(#f14na-bank)"/>
+        <path class="edge" d="M280,98 L280,81" marker-end="url(#f14na-bank)"/>
+        <rect class="frame" x="0.5" y="98.5" width="339" height="104"/>
+        <text class="h" x="12" y="120">Bank interface</text>
+        <text class="b" x="12" y="140">Find an account</text>
+        <rect class="store" x="12.5" y="148.5" width="90" height="20"/><text class="code" x="20" y="162">123</text>
+        <rect class="tool" x="110.5" y="148.5" width="120" height="20"/><text class="b" x="122" y="163">Open account</text>
+        <rect class="store" x="12.5" y="174.5" width="218" height="20"/><text class="code" x="20" y="188">Account 123: $1,250</text>
+        <path class="edge" d="M60,203 L60,236" marker-end="url(#f14na-bank)"/><text class="b" x="70" y="224">Request</text>
+        <path class="edge" d="M280,242 L280,209" marker-end="url(#f14na-bank)"/><text class="b" x="270" y="224" text-anchor="end">Result</text>
+        <rect class="tool" x="0.5" y="242.5" width="339" height="96"/>
+        <text class="h" x="12" y="266">Bank service</text>
+        <text class="b" x="12" y="286">Checks access</text>
+        <rect class="store" x="176.5" y="254.5" width="152" height="72"/>
+        <text class="cap" x="186" y="274">ACCOUNT RECORDS</text>
+        <text class="bi" x="186" y="296">Account 123</text>
+        <text class="bi" x="186" y="314">USD 1,250</text>
+        <path class="loop" d="M60,382 L60,345" marker-end="url(#f14nt-bank)"/>
+        <path class="loop" d="M280,339 L280,376" marker-end="url(#f14nt-bank)"/>
+        <text class="loopcap" x="270" y="364" text-anchor="end">RETURNS USD 1,250</text>
+        <rect class="shell" x="0.5" y="382.5" width="339" height="60"/>
+        <text class="h" x="12" y="406">Harness runs the tool</text>
+        <text class="code" x="12" y="428">getBalance("123")</text>
+        <path class="loop" d="M60,470 L60,449" marker-end="url(#f14nt-bank)"/>
+        <path class="loop" d="M280,443 L280,464" marker-end="url(#f14nt-bank)"/>
+        <rect class="model" x="0.5" y="470.5" width="339" height="74"/>
+        <text class="cap" x="12" y="490">MODEL</text>
+        <text class="code" x="12" y="510">getBalance("123")</text>
+        <text class="bi" x="12" y="532">&#8220;Your balance is $1,250.&#8221;</text>
+        <text class="cap" x="0" y="562">TOOL CALL + MODEL RESPONSE</text>
+      </svg>
+    </figure>
+
     <p>Tools can read, calculate, act, and delegate.</p>
 
     <!-- F9 · slide 22 · HTML table -->
@@ -539,6 +684,49 @@
 
     <p>Calculating is a good example of where plain code helps. A deterministic function returns the same result for the same inputs under the same rules, so <code>percentChange(8000, 10400)</code> always returns 30. A current model can often do this arithmetic itself, but a tool makes the rule, the inputs, and the result explicit so you can repeat it and check how it worked.</p>
     <p>You still have to choose the right inputs. In a made-up example from the talk, a customer had 8,000 production runs in August and 10,400 in September, plus 15,600 test runs in September that don't count toward their contract. Passing 8,000 and the 26,000 September total to the same function returns 225% (26,000 minus 8,000, divided by 8,000), and passing production in both months returns 30%. The code applied its rule correctly both times but the first comparison mixed a production-only baseline with a total that included tests. Check the field, the period, the source, and the meaning of each number before it goes anywhere. I cover where plain code belongs in a bigger system in the field guide's section on <a href="../../designing-agentic-ai/#not-every-step">steps that should not use a model</a>.</p>
+
+    <!-- F15 · A12 (slide 47) · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 214" role="img" aria-label="September has 26,000 total runs: 10,400 production runs, which are live inspections, and 15,600 tests, which are excluded from contract usage. Mixed fields: comparing 8,000 August production runs with all 26,000 September runs gives 225%. Same field in both months: comparing 8,000 with 10,400 production runs gives 30%.">
+        <text class="cap" x="0" y="14">SEPTEMBER HAS 26,000 TOTAL RUNS</text>
+        <rect class="store" x="0.5" y="24.5" width="288" height="52"/>
+        <text class="h" x="12" y="48">10,400 production</text>
+        <text class="b" x="12" y="66">Live inspections</text>
+        <rect class="store" x="288.5" y="24.5" width="431" height="52"/>
+        <text class="h" x="300" y="48">15,600 tests</text>
+        <text class="b" x="300" y="66">Excluded from contract usage</text>
+        <rect class="riskbox" x="0.5" y="96.5" width="340" height="114"/>
+        <text class="riskcap" x="14" y="118">MIXED FIELDS</text>
+        <text class="h" x="14" y="142">8,000 &#8594; 26,000</text>
+        <text class="big" x="14" y="182">225%</text>
+        <text class="b" x="14" y="200">Production &#8594; all runs</text>
+        <rect class="frame" x="379.5" y="96.5" width="340" height="114"/>
+        <text class="cap" x="394" y="118">SAME FIELD IN BOTH MONTHS</text>
+        <text class="h" x="394" y="142">8,000 &#8594; 10,400</text>
+        <text class="big" x="394" y="182">30%</text>
+        <text class="b" x="394" y="200">Production &#8594; production</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 272" role="img" aria-label="September has 26,000 total runs: 10,400 production runs, which are live inspections, and 15,600 tests, which are excluded from contract usage. Mixed fields, production in August to all runs in September, 8,000 to 26,000, gives 225%. The same field in both months, production to production, 8,000 to 10,400, gives 30%.">
+        <text class="cap" x="0" y="12">SEPTEMBER HAS 26,000 TOTAL RUNS</text>
+        <rect class="store" x="0.5" y="22.5" width="136" height="56"/>
+        <text class="bi" x="10" y="44">10,400 production</text>
+        <text class="b" x="10" y="62">Live inspections</text>
+        <rect class="store" x="136.5" y="22.5" width="203" height="56"/>
+        <text class="bi" x="146" y="44">15,600 tests</text>
+        <text class="b" x="146" y="62">Excluded from contract usage</text>
+        <rect class="riskbox" x="0.5" y="96.5" width="339" height="80"/>
+        <text class="riskcap" x="12" y="116">MIXED FIELDS</text>
+        <text class="h" x="12" y="140">8,000 &#8594; 26,000</text>
+        <text class="b" x="12" y="162">Production &#8594; all runs</text>
+        <text class="big" x="326" y="152" text-anchor="end">225%</text>
+        <rect class="frame" x="0.5" y="188.5" width="339" height="80"/>
+        <text class="cap" x="12" y="208">SAME FIELD IN BOTH MONTHS</text>
+        <text class="h" x="12" y="232">8,000 &#8594; 10,400</text>
+        <text class="b" x="12" y="254">Production &#8594; production</text>
+        <text class="big" x="326" y="244" text-anchor="end">30%</text>
+      </svg>
+      <figcaption><span>A correct calculation needs the right field.</span></figcaption>
+    </figure>
 
     <h2 id="mcp">MCP gives tools a common connection</h2>
     <p>An API (application programming interface) defines the requests one program can make to another: the supported operations, the inputs each one needs, and the result or error it returns. It works like a bank teller who handles a fixed list of requests (checking a balance, listing transactions, making a payment), and the application follows those rules instead of having an open-ended conversation.</p>
@@ -685,6 +873,49 @@
 
     <p>That wording gives the agent a useful task and gives me something to review. A longer prompt isn't automatically better, because the useful detail is the output, the sources, the permission, and the checks. The permission line tells the model what it's allowed to do, but the harness still has to enforce that limit. An agent given a draft tool and no send tool can't send the brief, no matter what the prompt says.</p>
     <p>The permission line also decides what happens when the run hits something unexpected. If a lookup fails, the agent can keep going and note the failed check. If the data it needs is missing, it should ask for the right field. If the model proposes an action it doesn't have permission for, like sending the brief, the harness should stop the run and ask first.</p>
+    <!-- F16 · A13 (slide 48) · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 206" role="img" aria-label="The process can continue, ask, or stop. Tool error: the company-news lookup failed, so continue and note the failed news check. Missing data: the usage result does not separate production and tests, so ask for the correct field. Proposed action: the model proposes sending the brief, so do not send, and ask for permission.">
+        <defs><marker id="f16a-next" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs>
+        <text class="cap" x="0" y="14">RETURNED EVIDENCE OR PROPOSED ACTION</text>
+        <text class="cap" x="460" y="14">NEXT STEP</text>
+        <rect class="tool" x="0.5" y="26.5" width="134" height="52"/><text class="cap" x="12" y="56">TOOL ERROR</text>
+        <text class="b" x="150" y="56">The company-news lookup failed.</text>
+        <path class="edge" d="M410,52 L452,52" marker-end="url(#f16a-next)"/>
+        <rect class="frame" x="460.5" y="26.5" width="259" height="52"/>
+        <text class="bi" x="472" y="48">Continue and note the</text><text class="bi" x="472" y="64">failed news check.</text>
+        <rect class="ctx" x="0.5" y="88.5" width="134" height="52"/><text class="cap" x="12" y="118">MISSING DATA</text>
+        <text class="b" x="150" y="110">The usage result does not separate</text><text class="b" x="150" y="126">production and tests.</text>
+        <path class="edge" d="M410,114 L452,114" marker-end="url(#f16a-next)"/>
+        <rect class="frame" x="460.5" y="88.5" width="259" height="52"/>
+        <text class="bi" x="472" y="118">Ask for the correct field.</text>
+        <rect class="model" x="0.5" y="150.5" width="134" height="52"/><text class="cap" x="12" y="180">PROPOSED ACTION</text>
+        <text class="b" x="150" y="180">The model proposes sending the brief.</text>
+        <path class="edge" d="M410,176 L452,176" marker-end="url(#f16a-next)"/>
+        <rect class="riskbox" x="460.5" y="150.5" width="259" height="52"/>
+        <text class="bi" x="472" y="172">Do not send.</text><text class="bi" x="472" y="188">Ask for permission.</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 410" role="img" aria-label="The process can continue, ask, or stop. Tool error: the company-news lookup failed, so continue and note the failed news check. Missing data: the usage result does not separate production and tests, so ask for the correct field. Proposed action: the model proposes sending the brief, so do not send, and ask for permission.">
+        <defs><marker id="f16na-next" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs>
+        <rect class="tool" x="0.5" y="0.5" width="339" height="64"/><text class="cap" x="12" y="20">TOOL ERROR</text>
+        <text class="b" x="12" y="42">The company-news lookup failed.</text>
+        <path class="edge" d="M30,65 L30,80" marker-end="url(#f16na-next)"/>
+        <rect class="frame" x="0.5" y="86.5" width="339" height="40"/>
+        <text class="bi" x="12" y="111">Continue and note the failed news check.</text>
+        <rect class="ctx" x="0.5" y="140.5" width="339" height="64"/><text class="cap" x="12" y="160">MISSING DATA</text>
+        <text class="b" x="12" y="180">The usage result does not separate</text><text class="b" x="12" y="196">production and tests.</text>
+        <path class="edge" d="M30,205 L30,220" marker-end="url(#f16na-next)"/>
+        <rect class="frame" x="0.5" y="226.5" width="339" height="40"/>
+        <text class="bi" x="12" y="251">Ask for the correct field.</text>
+        <rect class="model" x="0.5" y="280.5" width="339" height="64"/><text class="cap" x="12" y="300">PROPOSED ACTION</text>
+        <text class="b" x="12" y="322">The model proposes sending the brief.</text>
+        <path class="edge" d="M30,345 L30,360" marker-end="url(#f16na-next)"/>
+        <rect class="riskbox" x="0.5" y="366.5" width="339" height="40"/>
+        <text class="bi" x="12" y="391">Do not send. Ask for permission.</text>
+      </svg>
+      <figcaption><span>The permission is to create a draft and ask before sending anything.</span></figcaption>
+    </figure>
+
     <p class="takeaway">When an agent gets something wrong, ask which part did it. Check what it was given (the context), what it was allowed to run (the tools and the harness), and whether a number was calculated by code or generated by the model. Then write the next request with the output, the sources, the permission, and the checks spelled out.</p>
     <p>In <a href="../first-principles/">the next post</a>, I step back from the system and look at the work itself, from first principles.</p>
 
