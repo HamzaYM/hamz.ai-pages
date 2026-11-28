@@ -27,7 +27,7 @@
   "headline": "Do Claude Code skills change agent behavior?",
   "name": "The skills study",
   "url": "https://www.hamz.ai/lab/evidence/",
-  "dateModified": "2026-07-09",
+  "dateModified": "2026-11-28",
   "about": "AI agent evaluation",
   "author": {
     "@type": "Person",
@@ -44,211 +44,236 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    /* surfaces */
-    --bg:#0F0F0F;
-    --raised:#161616;
-    --raised-2:#1C1C1C;
-    --hover:#1C1C1C;
-    /* lines */
-    --line:#262626;
-    --line-strong:#333333;
-    /* ink */
-    --ink:#F2F2F0;
-    --dim:#9A9A94;
-    --faint:#85857F;
-    /* accent */
-    --teal:#2BD7AF;
-    --teal-dim:#1A6B58;
-    --teal-tint:rgba(43,215,175,0.08);
-    --teal-loud:#2BD7AF;
-    --amber:#D9A441;
-    /* tooltip chip (inverted ink) */
-    --tip-text:#0F0F0F;
-    --tt-accent:#067A63;
-    /* type */
-    --display:"Space Grotesk", system-ui, sans-serif;
-    --sans:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
-    /* layout */
-    --max:1080px;
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-loud:#2BD7AF;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    /* diagram roles: model / person and context / tools and software */
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --slide:#FAF9F5;
+    --raised-2:#1C1C1C; --tip-accent:#05705B;
   }
-  /* system prefers light, and the user hasn't explicitly chosen dark */
   @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
-    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFEAE3; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
-    --amber:#8F6A1B;
-    --tip-text:#F7F5F2; --tt-accent:#2BD7AF;
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+    --raised-2:#EFEAE3; --tip-accent:#2BD7AF;
   } }
-  /* explicit light toggle wins over everything */
-  :root[data-theme="light"]{
-    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFEAE3; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
-    --amber:#8F6A1B;
-    --tip-text:#F7F5F2; --tt-accent:#2BD7AF;
+  :root[data-theme="dark"]{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58;
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --raised-2:#1C1C1C; --tip-accent:#05705B;
   }
-
-  *{margin:0;padding:0;box-sizing:border-box;border-radius:0 !important;}
-  html{scroll-behavior:smooth;}
-  body{ background:var(--bg); color:var(--dim); font-family:var(--sans);
-        font-size:17px; line-height:1.6; letter-spacing:-0.01em;
+  :root[data-theme="light"]{
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+    --raised-2:#EFEAE3; --tip-accent:#2BD7AF;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
         -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  h1,h2,h3,h4{ font-family:var(--display); color:var(--ink); font-weight:500; letter-spacing:-0.02em; line-height:1.08; }
+  h1,h2,h3{ font-family:var(--display); }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
   a{ color:var(--teal); text-decoration:none; }
-  strong{ color:var(--ink); font-weight:500; }
-  ::selection{ background:var(--teal); color:#0F0F0F; }
+  a:hover{ text-decoration:underline; }
   :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  code{ font-family:var(--mono); font-size:.88em; color:var(--ink); }
+  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; }
 
-  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px; }
-
-  /* progress bar */
-  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal); z-index:70; transition:width .1s linear; }
-
-  /* nav (opaque flavor, page ships the theme toggle) */
   nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
-  nav.site-nav .nav-inner{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding-top:13px; padding-bottom:13px; }
+  nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
   nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
   nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
   nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
-  nav.site-nav .brand-lab:hover{ color:var(--teal); }
-  nav.site-nav .nav-right{ margin-left:auto; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  .lab-nav{ display:flex; gap:14px; flex-wrap:wrap; }
-  .lab-nav a{ font-family:var(--mono); font-size:12px; color:var(--faint); padding:4px 2px; border-bottom:1px solid transparent; }
-  .lab-nav a:hover{ color:var(--teal); }
-  .lab-nav a[aria-current="page"]{ color:var(--ink); border-bottom-color:var(--teal); }
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+  @media (max-width:640px){ nav.site-nav{ position:static; } }
+  .lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+  .lab-nav a:hover{ color:var(--teal); text-decoration:none; }
   .theme-toggle{ display:flex; border:1px solid var(--line); }
-  .theme-toggle button{ background:none; border:none; border-right:1px solid var(--line); color:var(--faint);
-       font-size:13px; line-height:1; padding:7px 10px; cursor:pointer; transition:color .15s,background .15s; }
-  .theme-toggle button:last-child{ border-right:none; }
-  .theme-toggle button:hover{ color:var(--dim); }
-  .theme-toggle button[aria-pressed="true"]{ background:var(--teal-loud); color:#0F0F0F; }
-  @media(max-width:520px){ .lab-nav{ gap:10px; } }
-  @media(max-width:640px){
-    nav.site-nav{ position:static; }
-    nav.site-nav .nav-inner{ gap:8px 14px; padding-top:11px; padding-bottom:11px; }
-    nav.site-nav .nav-right{ gap:8px 12px; }
-    .lab-nav{ gap:6px 12px; }
-  }
+  .theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+  .theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
+
+  header.hero{ padding:64px 0 8px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+  .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  main{ padding:36px 0 96px; }
+  main p{ margin-bottom:18px; color:var(--dim); }
+  main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
+  main h3{ font-size:17px; line-height:1.3; color:var(--ink); font-weight:600; letter-spacing:-0.01em; }
+  section{ scroll-margin-top:72px; }
+  strong{ font-weight:600; color:var(--ink); }
+
+  /* figures */
+  figure{ margin:28px 0 30px; }
+  figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-size:14px; line-height:1.5; color:var(--dim); }
+  .fig{ width:100%; height:auto; display:block; font-family:var(--sans); overflow:visible; }
+  .fig .shell{ fill:none; stroke:var(--shell); stroke-dasharray:4 4; }
+  .fig .frame{ fill:none; stroke:var(--shell); }
+  .fig .store{ fill:none; stroke:var(--shell); }
+  .fig .ctx{ fill:var(--ctx-f); stroke:var(--ctx-s); }
+  .fig .model{ fill:var(--mod-f); stroke:var(--mod-s); }
+  .fig .tool{ fill:var(--tool-f); stroke:var(--tool-s); }
+  .fig .h{ font-family:var(--display); font-weight:600; font-size:15px; fill:var(--fig-ink); }
+  .fig .b{ font-size:11.5px; fill:var(--fig-dim); }
+  .fig .bi{ font-size:11.5px; fill:var(--fig-ink); }
+  .fig .code{ font-family:var(--mono); font-size:10.5px; fill:var(--fig-ink); }
+  .fig .cap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--fig-dim); }
+  .fig .loopcap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--teal); }
+  .fig .edge{ stroke:var(--edge); stroke-width:1.5; fill:none; }
+  .fig .loop{ stroke:var(--teal); stroke-width:1.5; fill:none; }
+  .narrow{ display:none; }
+  @media (max-width:760px){ .fig.wide{ display:none; } .fig.narrow{ display:block; max-width:420px; } }
+  /* the key path, in this page's markup */
+  .fig .cap.key{ fill:var(--teal); }
+  .fig .edge.key{ stroke:var(--teal); }
+
+  .takeaway{ border-left:3px solid var(--teal); padding:2px 0 2px 18px; color:var(--ink); }
+  .back{ margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+  footer{ border-top:1px solid var(--line); padding:24px 0; }
+  .foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+         font-family:var(--mono); font-size:12px; color:var(--faint); }
+  .foot a{ color:var(--faint); margin-left:14px; }
+  .foot a:hover{ color:var(--teal); }
+  @media (max-width:560px){ .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; } }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+  @media print{ nav.site-nav{ position:static; } .theme-toggle, #progress{ display:none !important; } }
 
   /* tooltip */
-  #tip{ position:fixed; z-index:300; max-width:280px; background:var(--ink); color:var(--tip-text);
-        font-family:var(--sans); font-size:.86rem; line-height:1.45; padding:12px 14px;
-        box-shadow:0 10px 30px rgba(0,0,0,.22); pointer-events:none;
-        opacity:0; transform:translateY(4px); transition:opacity .14s ease, transform .14s ease; }
+  #tip{ position:fixed; z-index:300; max-width:300px; background:var(--ink); color:var(--bg); font-family:var(--sans); font-size:14px; line-height:1.45; padding:12px 14px; pointer-events:none; opacity:0; transform:translateY(4px); transition:opacity .14s ease,transform .14s ease; }
   #tip.show{ opacity:1; transform:none; }
-  #tip .tt{ font-family:var(--mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase;
-        color:var(--tt-accent); display:block; margin-bottom:5px; }
-  .hot{ cursor:pointer; border-bottom:1px dotted var(--line-strong); }
-  .hot:hover, .hot:focus-visible{ border-bottom-color:var(--teal); }
-  .hot:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  #tip .tt{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--tip-accent); display:block; margin-bottom:5px; }
+  .hot{ cursor:help; border-bottom:1px dotted var(--line-strong); outline-offset:2px; }
+  .hot:hover,.hot:focus{ border-bottom-color:var(--teal); color:var(--ink); }
+  @media (prefers-reduced-motion:reduce){ #tip{ transition:none; } }
 
-  /* hero */
-  .hero{ padding:88px 0 60px; border-bottom:1px solid var(--line); }
-  .crumbs{ font-family:var(--mono); font-size:12px; color:var(--faint); display:flex; gap:16px; flex-wrap:wrap; margin-bottom:30px; }
-  .crumbs a{ color:var(--faint); }
-  .crumbs a:hover{ color:var(--teal); }
-  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em;
-            text-transform:uppercase; color:var(--teal); margin-bottom:22px; }
-  h1{ font-size:clamp(34px,6vw,62px); font-weight:600; line-height:1.02; max-width:20ch; margin-bottom:26px; }
-  .lede{ font-size:clamp(18px,2.3vw,22px); color:var(--dim); max-width:62ch; line-height:1.5; }
-  .lede strong{ font-weight:500; }
+  .label{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+  .go{ font-family:var(--mono); font-size:13px; }
 
-  /* sections */
-  section{ padding:76px 0; border-bottom:1px solid var(--line); }
-  .sec-eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em;
-                text-transform:uppercase; color:var(--teal); margin-bottom:16px; }
-  .sec-eyebrow .num{ color:var(--faint); margin-right:10px; }
-  h2{ font-size:clamp(26px,4vw,40px); margin-bottom:24px; max-width:24ch; }
-  section p{ max-width:760px; margin-bottom:16px; }
-  .lead{ font-size:20px; color:var(--ink); max-width:62ch; }
+  /* figures: page extras on the harness system */
+  .fig .slot{ fill:none; stroke:var(--shell); stroke-dasharray:4 4; }
+  .fig .num{ font-family:var(--display); font-weight:600; font-size:30px; letter-spacing:-.02em; fill:var(--fig-ink); }
+  .fig .num.key{ fill:var(--teal); }
+  .fig .c{ text-anchor:middle; dominant-baseline:central; }
+  .fig .m{ dominant-baseline:central; }
+  .fig .edge.dash{ stroke-dasharray:4 4; }
+  /* the design figure is drawn 750 wide; larger caps keep it at 10px or more in the 712px column */
+  #design .fig.wide .cap{ font-size:11.5px; }
+  .legend{ display:flex; flex-wrap:wrap; gap:8px 22px; font-family:var(--mono); font-size:12px; color:var(--faint); margin-bottom:16px; }
+  .legend span{ display:inline-flex; align-items:center; gap:8px; }
+  .legend i{ width:12px; height:12px; display:inline-block; }
+  .legend .lm{ background:var(--mod-f); border:1px solid var(--mod-s); }
+  .legend .lc{ background:var(--ctx-f); border:1px solid var(--ctx-s); }
 
   /* A/B bars */
-  .ab{ margin:36px 0 8px; border:1px solid var(--line); background:var(--raised); padding:26px 24px; display:grid; gap:16px; max-width:760px; }
-  .ab-row{ display:grid; grid-template-columns:150px 1fr 74px; gap:14px; align-items:center; }
-  .ab-row .lbl{ font-family:var(--mono); font-size:12px; color:var(--dim); letter-spacing:0.02em; }
-  .ab-track{ height:14px; background:var(--raised-2); border:1px solid var(--line); overflow:hidden; }
-  .ab-fill{ height:100%; transition:width 1.1s cubic-bezier(.22,1,.36,1); }
-  .ab-base .ab-fill{ background:var(--faint); }
-  .ab-skill .ab-fill{ background:var(--teal-loud); }
-  .ab-row .val{ text-align:right; font-family:var(--mono); font-size:13px; color:var(--ink); font-weight:500; white-space:nowrap; justify-self:end; }
-  @media(max-width:640px){ .ab-row{ grid-template-columns:96px 1fr 64px; gap:10px; } .ab-row .lbl{ font-size:11px; } }
+  .ab{ margin:28px 0 30px; padding-top:14px; border-top:1px solid var(--line); }
+  .ab-row{ display:grid; grid-template-columns:190px minmax(0,1fr) 112px; gap:18px; align-items:center; margin-top:14px; }
+  .ab-row .lbl{ font-size:15px; color:var(--dim); }
+  .ab-track{ height:10px; background:var(--line); }
+  .ab-fill{ height:100%; background:var(--faint); transition:width 1.1s cubic-bezier(.22,1,.36,1); }
+  .ab-skill .ab-fill{ background:var(--teal); }
+  .ab-skill .lbl{ color:var(--ink); }
+  .ab-row .val{ justify-self:end; font-family:var(--mono); font-size:13px; color:var(--ink); font-weight:500; white-space:nowrap; }
+  .ab-row .val i{ font-style:normal; color:var(--faint); font-weight:400; margin-left:8px; }
+
+  /* timeline */
+  .tl{ margin:28px 0 30px; border-top:1px solid var(--line); }
+  .tl-row{ display:grid; grid-template-columns:64px minmax(0,1fr) minmax(0,240px); gap:4px 26px; align-items:start; padding:14px 0; border-bottom:1px solid var(--line); }
+  .tl-head{ padding-top:10px; padding-bottom:10px; align-items:center; }
+  .tl-head .label:first-child{ grid-column:1 / 3; }
+  .tl-time{ font-family:var(--mono); font-size:13px; color:var(--teal); justify-self:start; margin-top:3px; }
+  .tl-what b{ font-family:var(--display); font-weight:600; font-size:17px; color:var(--ink); display:block; line-height:1.3; margin-bottom:2px; }
+  .tl-what span{ font-size:15px; color:var(--dim); }
+  .track{ position:relative; height:16px; align-self:center; background:linear-gradient(to right,var(--line-strong) 1px,transparent 1px) 0 0/25% 100% repeat-x; border-right:1px solid var(--line-strong); }
+  .track::before{ content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:var(--line-strong); }
+  .track .mk{ position:absolute; top:50%; width:9px; height:9px; transform:translate(-50%,-50%); background:var(--fig-dim); }
+  .track .mk.key{ background:var(--teal); }
+  .axis{ position:relative; height:14px; }
+  .axis span{ position:absolute; top:0; transform:translateX(-50%); font-family:var(--mono); font-size:11px; line-height:14px; color:var(--faint); }
+  .axis span:first-child{ transform:none; }
+  .axis span:last-child{ transform:translateX(-100%); }
+
+  /* limits: a hairline list */
+  .bounds{ margin:28px 0 30px; border-top:1px solid var(--line); }
+  .bounds>div{ padding:14px 0 15px; border-bottom:1px solid var(--line); }
+  .bounds h3{ margin-bottom:4px; }
+  .bounds p{ margin:0; }
+
+  /* comparison */
+  .cmp{ width:100%; border-collapse:collapse; margin:28px 0 30px; border-top:1px solid var(--line); font-size:15px; }
+  .cmp th,.cmp td{ text-align:left; vertical-align:top; padding:14px 20px 14px 0; border-bottom:1px solid var(--line); }
+  .cmp td:last-child{ padding-right:0; }
+  .cmp thead th{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); padding-top:10px; padding-bottom:10px; }
+  .cmp tbody th{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); width:110px; padding-top:17px; }
+  .cmp td{ color:var(--dim); width:42%; }
+  .cmp td+td{ color:var(--ink); }
+
+  .final{ padding-top:40px; }
+
   @media (prefers-reduced-motion:reduce){ .ab-fill{ transition:none; } }
-
-  /* timeline (bordered stack) */
-  .timeline{ margin-top:36px; border:1px solid var(--line); max-width:760px; }
-  .trow{ display:flex; gap:18px; padding:18px 22px; border-bottom:1px solid var(--line); background:var(--raised); transition:background .18s; }
-  .trow:last-child{ border-bottom:none; }
-  .trow:hover{ background:var(--hover); }
-  .trow .tt-time{ font-family:var(--mono); font-size:12px; color:var(--teal); flex-shrink:0; width:104px; padding-top:3px; }
-  .trow .tt-desc{ font-size:15px; color:var(--dim); }
-  .trow .tt-desc b{ color:var(--ink); font-weight:500; }
-  .timeline-note{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; letter-spacing:0.02em; }
-  @media(max-width:520px){ .trow{ flex-direction:column; gap:6px; } .trow .tt-time{ width:auto; } }
-
-  /* callout */
-  .callout{ margin-top:32px; border:1px solid var(--line); border-left:2px solid var(--amber);
-            background:var(--raised); padding:24px 26px; max-width:760px; }
-  .callout .ct{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); margin-bottom:12px; }
-  .callout p{ font-size:15px; margin-bottom:14px; }
-  .callout p:last-child{ margin-bottom:0; }
-
-  /* lattice handoff (mirrors the chain page's handoff pattern) */
-  .handoff{ margin-top:32px; border:1px solid var(--line); border-left:2px solid var(--teal);
-            background:var(--raised); padding:24px 26px; max-width:760px; }
-  .handoff .ct{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); margin-bottom:12px; }
-  .handoff p{ font-size:15.5px; color:var(--dim); max-width:66ch; margin-bottom:0; }
-  .handoff .go{ display:inline-block; margin-top:14px; font-family:var(--mono); font-size:13px; color:var(--teal); }
-  .handoff .go:hover{ border-bottom:1px solid var(--teal); }
-
-  /* pull quote / outro */
-  .final{ padding:88px 0; border-bottom:none; }
-  .pull{ margin:0; padding:4px 0 4px 28px; border-left:2px solid var(--teal);
-         font-family:var(--display); font-size:clamp(22px,3.2vw,30px); line-height:1.25;
-         color:var(--ink); font-weight:500; max-width:28ch; letter-spacing:-0.02em; }
-
-  /* footer */
-  footer{ border-top:1px solid var(--line); padding:30px 0 56px; }
-  .foot{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; font-family:var(--mono); font-size:12px; color:var(--faint); }
-  .foot a{ color:var(--dim); margin-right:16px; }
-  .foot a:last-child{ margin-right:0; }
-  .foot a:hover{ color:var(--teal); }
-
-  /* reveal */
-  .rv{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
-  .rv.in{ opacity:1; transform:none; }
-
-  @media (prefers-reduced-motion:reduce){
-    html{ scroll-behavior:auto; }
-    .rv{ opacity:1; transform:none; transition:none; }
-    #tip{ transition:none; }
+  @media (max-width:760px){
+    .cmp thead{ display:none; }
+    .cmp tr{ display:block; padding:14px 0; border-bottom:1px solid var(--line); }
+    .cmp th,.cmp td{ display:block; width:auto; padding:0; border:none; }
+    .cmp tbody th{ padding:0 0 8px; color:var(--ink); }
+    .cmp td+td{ margin-top:10px; }
+    .cmp td::before{ content:attr(data-col); display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-bottom:2px; }
+  }
+  @media (max-width:640px){
+    .ab-row{ grid-template-columns:minmax(0,1fr) auto; gap:8px 12px; }
+    .ab-track{ grid-column:1 / -1; grid-row:2; }
+    .tl-row{ grid-template-columns:56px minmax(0,1fr); }
+    .tl-row .track,.tl-head .axis{ grid-column:1 / -1; margin-top:10px; }
+    .tl-head .axis{ margin-top:4px; }
   }
 </style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
 <div id="progress"></div>
 
 <nav class="site-nav" aria-label="Lab">
-  <div class="wrap nav-inner">
-  <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
-  <a class="brand-lab" href="../">/ lab</a>
-  <div class="nav-right">
-    <div class="lab-nav">
-      <a href="../lattice/">Lattice</a>
-      <a href="../../designing-agentic-ai/">Agent topologies</a>
-      <a href="../skills/">Skills</a>
-      <a href="../learn/">Learn</a>
+  <div class="nav-inner">
+    <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
+    <a class="brand-lab" href="../">/ lab</a>
+    <div class="nav-right">
+      <div class="lab-nav">
+        <a href="../lattice/">Lattice</a>
+        <a href="../../designing-agentic-ai/">Agent topologies</a>
+        <a href="../skills/">Skills</a>
+        <a href="../learn/">Learn</a>
+      </div>
+      <div class="theme-toggle" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="system" aria-pressed="true" title="Match system" aria-label="System theme">&#9680;</button>
+        <button type="button" data-theme-set="light" aria-pressed="false" title="Light" aria-label="Light theme">&#9728;</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" title="Dark" aria-label="Dark theme">&#9790;</button>
+      </div>
     </div>
-    <div class="theme-toggle" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="system" aria-pressed="true"  title="Match system" aria-label="System theme">&#9680;</button>
-      <button type="button" data-theme-set="light"  aria-pressed="false" title="Light"        aria-label="Light theme">&#9728;</button>
-      <button type="button" data-theme-set="dark"   aria-pressed="false" title="Dark"         aria-label="Dark theme">&#9790;</button>
-    </div>
-  </div>
   </div>
 </nav>
 
@@ -256,218 +281,346 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow" style="margin-bottom:14px"><a href="../">part of the lab</a></div>
-    <div class="crumbs">
-      <a href="https://www.hamz.ai">&larr; hamz.ai</a>
-      <span>Updated July 2026</span>
-    </div>
-    <div class="eyebrow">The lab / the skills study</div>
     <h1>Do Claude Code skills change agent behavior?</h1>
-    <p class="lede">A <a href="../skills/">skill</a> is a written playbook an agent loads before it works. The question was whether loading one changes what the agent actually does. I did not want an opinion about that, so I measured it.</p>
-    <div class="handoff">
-      <div class="ct">Read the lattice first</div>
-      <p>One judge that was never told which output came from which run (order-blinded judge) graded each pair once. The effort lattice re-ran this question but added repeated runs, two blinded judges (with a third settling disagreements), and a second vendor re-scoring a sample of the calls. This time, it was on the 17-skill released library exactly as shipped. I would recommend prioritizing your read on that study, but I will keep this page up for transparency as it is where the released skills came from.</p>
-      <a class="go" href="../lattice/">Read the effort lattice &rarr;</a>
-    </div>
+    <p class="meta">By Hamza Malik &middot; Updated November 2026</p>
   </div>
 </header>
 
 <main>
+  <div class="wrap">
+    <p class="lede">A <a href="../skills/">skill</a> is a written playbook an agent loads before it works. The question was whether loading one changes what the agent actually does. I did not want an opinion about that, so I measured it.</p>
+    <div class="handoff">
+      <p>One judge that was never told which output came from which run (order-blinded judge) graded each pair once. The effort lattice re-ran this question but added repeated runs, 2 blinded judges (with a third settling disagreements), and a second vendor re-scoring a sample of the calls. This time, it was on the 17-skill released library exactly as shipped. I would recommend prioritizing your read on that study but I will keep this page up for transparency as it is where the released skills came from.</p>
+      <p><a class="go" href="../lattice/">Read the effort lattice &rarr;</a></p>
+    </div>
+  </div>
 
   <!-- 01 · THE DESIGN -->
   <section id="design">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">01</span>The design</div>
+    <div class="wrap">
       <h2>The design</h2>
-      <p class="lead">I made these skills myself, with Claude helping: it went through what I keep asking my agents to do across two production codebases, helped me consolidate those repeated asks into 26 candidate skills, and has helped me refine them since. I selected eight for an order-blinded A/B across <span class="hot" tabindex="0" data-tt="Why 50" data-tip="The pre-registered plan carries 50 expectations. An early write-up said 51, which was a miscount, corrected here.">50 pre-registered must-hits</span> in 16 tasks: eight skills, two tasks each.</p>
-      <p>A <span class="hot" tabindex="0" data-tt="Definition" data-tip="A pre-registered pass/fail expectation a task output either meets or does not.">must-hit</span> is a pass/fail expectation written in advance. The output either meets it or it does not, and each task carried its own short list, 50 across the suite.</p>
-      <p>Two words in that design carry the weight. <strong>Pre-registered</strong> means the pass rule and every expectation were written down before any skill file existed, so the test could not drift toward the result I wanted. <strong>Order-blinded</strong> means judges saw the two reports for a task in an alternating order and were not told which arm was which.</p>
-      <p>Every task ran twice. In the cold arm, an agent worked the task with no skill loaded. In the loaded arm, an agent worked the same task with the skill loaded. A judge then graded each pair against the task's must-hits.</p>
-      <p>The harness this ran on is <a href="../chain/#evidence">stage 03 of the assurance chain</a>, the standard the client work passes. That page describes the instrument. This page is what happened when I pointed it at my own tools.</p>
+      <div class="prose">
+        <p class="lead">I made these skills myself, with Claude helping: it went through what I keep asking my agents to do across 2 production codebases, helped me consolidate those repeated asks into 26 candidate skills, and has helped me refine them since. I selected 8 for an order-blinded A/B across <span class="hot" tabindex="0" data-tt="Why 50" data-tip="The pre-registered plan carries 50 expectations. An early write-up said 51, which was a miscount, corrected here.">50 pre-registered must-hits</span> in 16 tasks: 8 skills, 2 tasks each.</p>
+        <p>A must-hit is a pass/fail expectation written in advance. The output either meets it or it does not, and each task carried its own short list, 50 across the suite.</p>
+        <p>Two words in that design carry the weight. <strong>Pre-registered</strong> means the pass rule and every expectation were written down before any skill file existed, so the test could not drift toward the result I wanted. <strong>Order-blinded</strong> means judges saw the 2 reports for a task in an alternating order and were not told which arm was which.</p>
+        <p>Every task ran twice. In the cold arm, an agent worked the task with no skill loaded. In the loaded arm, an agent worked the same task with the skill loaded. A judge then graded each pair against the task's must-hits.</p>
+      </div>
+
+      <figure>
+        <div class="legend" aria-hidden="true"><span><i class="lm"></i>Agent or model</span><span><i class="lc"></i>Task, skill, or written context</span></div>
+        <svg class="fig wide" viewBox="17.5 25.5 750 261" role="img" aria-label="Every task ran twice. In the cold arm an agent worked the task with no skill loaded. In the loaded arm an agent worked the same task with the skill loaded, which is the only difference between the arms. An order-blinded judge graded each pair of reports against the task's pre-registered must-hits.">
+          <defs>
+            <marker id="dA" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+            <marker id="dT" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+          </defs>
+          <path class="edge" d="M122,150 H150 M150,108 V192"/>
+          <path class="edge" d="M150,108 H233" marker-end="url(#dA)"/>
+          <path class="edge" d="M150,192 H233" marker-end="url(#dA)"/>
+          <path class="edge" d="M360,108 H420 V140 H473" marker-end="url(#dA)"/>
+          <path class="edge" d="M360,192 H420 V160 H473" marker-end="url(#dA)"/>
+          <path class="edge" d="M545,75 V120" marker-end="url(#dA)"/>
+          <path class="edge" d="M610,150 H638" marker-end="url(#dA)"/>
+          <path class="edge key" d="M300,240 V222" marker-end="url(#dT)"/>
+          <text class="cap" x="390" y="100" text-anchor="middle">REPORT</text>
+          <text class="cap" x="390" y="184" text-anchor="middle">REPORT</text>
+          <text class="cap key" x="314" y="233">THE ONLY DIFFERENCE</text>
+
+          <rect class="ctx" x="18" y="127" width="104" height="46"/>
+          <text class="h c" x="70" y="142">Task</text><text class="b c" x="70" y="160">1 of 16</text>
+
+          <rect class="slot" x="250" y="26" width="100" height="34"/>
+          <text class="b c" x="300" y="43">no skill</text>
+          <rect class="model" x="240" y="85" width="120" height="46"/>
+          <text class="h c" x="300" y="100">Agent</text><text class="b c" x="300" y="118">cold arm</text>
+
+          <rect class="model" x="240" y="169" width="120" height="46"/>
+          <text class="h c" x="300" y="184">Agent</text><text class="b c" x="300" y="202">loaded arm</text>
+          <rect class="ctx" x="240" y="240" width="120" height="46"/>
+          <text class="h c" x="300" y="255">Skill</text><text class="b c" x="300" y="273">under test</text>
+
+          <rect class="ctx" x="480" y="29" width="130" height="46"/>
+          <text class="h c" x="545" y="44">Must-hits</text><text class="b c" x="545" y="62">pre-registered</text>
+          <rect class="model" x="480" y="127" width="130" height="46"/>
+          <text class="h c" x="545" y="142">Judge</text><text class="b c" x="545" y="160">order-blinded</text>
+          <rect class="frame" x="645" y="127" width="122" height="46"/>
+          <text class="h c" x="706" y="142">Graded pair</text><text class="b c" x="706" y="160">per must-hit</text>
+        </svg>
+        <svg class="fig narrow" viewBox="0 0 340 452" role="img" aria-label="Every task ran twice. In the cold arm an agent worked the task with no skill loaded. In the loaded arm an agent worked the same task with the skill loaded, which is the only difference between the arms. An order-blinded judge graded each pair of reports against the task's pre-registered must-hits.">
+          <defs>
+            <marker id="dnA" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+            <marker id="dnT" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+          </defs>
+          <path class="edge" d="M90,120 H112 M112,78 V162"/>
+          <path class="edge" d="M112,78 H149" marker-end="url(#dnA)"/>
+          <path class="edge" d="M112,162 H149" marker-end="url(#dnA)"/>
+          <path class="edge" d="M275,78 H322 V330 H306" marker-end="url(#dnA)"/>
+          <path class="edge" d="M275,162 H322"/>
+          <path class="edge" d="M150,330 H174" marker-end="url(#dnA)"/>
+          <path class="edge" d="M240,353 V391" marker-end="url(#dnA)"/>
+          <path class="edge key" d="M215,209 V191" marker-end="url(#dnT)"/>
+          <text class="cap" x="316" y="292" text-anchor="end">REPORTS</text>
+          <text class="cap key" x="215" y="272" text-anchor="middle">THE ONLY DIFFERENCE</text>
+
+          <rect class="ctx" x="6" y="97" width="84" height="46"/>
+          <text class="h c" x="48" y="112">Task</text><text class="b c" x="48" y="130">1 of 16</text>
+
+          <rect class="slot" x="165" y="6" width="100" height="32"/>
+          <text class="b c" x="215" y="22">no skill</text>
+          <rect class="model" x="155" y="55" width="120" height="46"/>
+          <text class="h c" x="215" y="70">Agent</text><text class="b c" x="215" y="88">cold arm</text>
+          <rect class="model" x="155" y="139" width="120" height="46"/>
+          <text class="h c" x="215" y="154">Agent</text><text class="b c" x="215" y="172">loaded arm</text>
+          <rect class="ctx" x="155" y="209" width="120" height="46"/>
+          <text class="h c" x="215" y="224">Skill</text><text class="b c" x="215" y="242">under test</text>
+
+          <rect class="ctx" x="20" y="307" width="130" height="46"/>
+          <text class="h c" x="85" y="322">Must-hits</text><text class="b c" x="85" y="340">pre-registered</text>
+          <rect class="model" x="180" y="307" width="120" height="46"/>
+          <text class="h c" x="240" y="322">Judge</text><text class="b c" x="240" y="340">order-blinded</text>
+          <rect class="frame" x="175" y="398" width="130" height="46"/>
+          <text class="h c" x="240" y="413">Graded pair</text><text class="b c" x="240" y="431">per must-hit</text>
+        </svg>
+      </figure>
+
+      <div class="prose">
+        <p>The harness this ran on is <a href="../chain/#evidence">stage 03 of the assurance chain</a>, the standard the client work passes. That page describes the instrument. This page is what happened when I pointed it at my own tools.</p>
+      </div>
     </div>
   </section>
 
   <!-- 02 · THE NUMBERS -->
   <section id="numbers">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">02</span>The numbers</div>
+    <div class="wrap">
       <h2>The numbers</h2>
-      <p class="lead">Fifty must-hits, graded in both arms.</p>
-      <div class="ab" id="ab">
-        <div class="ab-row ab-base"><span class="lbl">baseline, no skills</span><div class="ab-track"><div class="ab-fill" data-w="52" style="width:52%"></div></div><span class="val hot" tabindex="0" data-tt="Provenance" data-tip="Summed from the recovered per-task judge data: 14 tasks of 3 expectations plus 2 of 4. Verified independently during the inventory pass.">26 / 50</span></div>
-        <div class="ab-row ab-skill"><span class="lbl">with the tested skills</span><div class="ab-track"><div class="ab-fill" data-w="92" style="width:92%"></div></div><span class="val hot" tabindex="0" data-tt="Provenance" data-tip="Summed from the recovered per-task judge data: 14 tasks of 3 expectations plus 2 of 4. Verified independently during the inventory pass.">46 / 50</span></div>
+      <div class="ab" id="ab" role="group" aria-label="Must-hits met: 26 of 50 with no skills, 46 of 50 with the tested skills.">
+        <div class="label">50 must-hits, graded in both arms</div>
+        <div class="ab-row ab-base"><span class="lbl">Baseline, no skills</span><div class="ab-track"><div class="ab-fill" data-w="52" style="width:52%"></div></div><span class="val hot" tabindex="0" data-tt="Provenance" data-tip="Summed from the recovered per-task judge data: 14 tasks with 3 must-hits each plus 2 tasks with 4. I verified the sum independently.">26 / 50<i>52%</i></span></div>
+        <div class="ab-row ab-skill"><span class="lbl">With the tested skills</span><div class="ab-track"><div class="ab-fill" data-w="92" style="width:92%"></div></div><span class="val hot" tabindex="0" data-tt="Provenance" data-tip="Summed from the recovered per-task judge data: 14 tasks with 3 must-hits each plus 2 tasks with 4. I verified the sum independently.">46 / 50<i>92%</i></span></div>
       </div>
-      <p style="margin-top:24px">Task must-hits rose from 26/50 to 46/50, and all 8 tested skills cleared the pre-registered rule. The lineage, in one line: 8 repository-specific skills tested, 17 generalized skills released, 5 of the 17 carrying individual A/B lineage. The library ships as <a href="https://github.com/HamzaYM/reliable-ai-skills">Reliable AI Skills</a>, open source, with the harness included so you can grade your own.</p>
-      <p>The rule itself was fixed in the plan before the first run: a skill passes only if its loaded runs beat its cold runs and clear at least two thirds of their must-hits. Four tasks tied between arms; the gains came from the rest.</p>
-      <div class="handoff">
-        <div class="ct">This study has a sequel</div>
-        <p>A bigger, pre-registered experiment followed: it tested whether more reasoning effort erases what the skills add, across three Claude models at five effort levels each, plus Haiku as a fixed baseline. It is complete, and the answer is on its own page.</p>
-        <a class="go" href="../lattice/">Read the effort lattice &rarr;</a>
+      <div class="prose">
+        <p>All 8 tested skills cleared the pre-registered rule. In one line, the lineage is 8 repo-specific skills tested, 17 portable skills released, and 5 of the 17 carrying individual A/B lineage. The library ships as <a href="https://github.com/HamzaYM/reliable-ai-skills">Reliable AI Skills</a>, open source, with the harness included so you can grade your own.</p>
+        <p>The rule itself was fixed in the plan before the first run: a skill passes only if its loaded runs beat its cold runs and clear at least two thirds of their must-hits. The arms tied on 4 tasks and the gains came from the rest.</p>
       </div>
     </div>
   </section>
 
   <!-- 03 · THE TIMELINE -->
   <section id="timeline">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">03</span>The timeline</div>
+    <div class="wrap">
       <h2>The timeline</h2>
-      <p class="lead">The whole study ran on 2026-07-02, and the order of the timestamps is the point: the plan came first, and none of the extracted skill files existed when it was written.</p>
-      <div class="timeline">
-        <div class="trow"><span class="tt-time hot" tabindex="0" data-tt="Recorded times" data-tip="All four timestamps are the recorded completion times of the runs. Same day, all UTC.">07:52</span><span class="tt-desc"><b>Plan written.</b> Every task, every must-hit, and the pass rule, down on paper. Before any of the extracted skill files had been written.</span></div>
-        <div class="trow"><span class="tt-time">17:37</span><span class="tt-desc"><b>Cold arm complete.</b> <span class="hot" tabindex="0" data-tt="Cold arm" data-tip="The cold arm ran every task with no skill loaded. Same tasks, same must-hits as the loaded arm.">Sixteen tasks, no skills loaded.</span></span></div>
-        <div class="trow"><span class="tt-time">21:33</span><span class="tt-desc"><b>Loaded arm complete.</b> <span class="hot" tabindex="0" data-tt="Loaded arm" data-tip="The loaded arm ran the same 16 tasks with the skill under test loaded. The only difference between arms is the skill.">The same sixteen tasks, skills loaded.</span></span></div>
-        <div class="trow"><span class="tt-time">21:36</span><span class="tt-desc"><b>Judges complete.</b> <span class="hot" tabindex="0" data-tt="LLM-as-judge" data-tip="A model grades each pair of reports against the task's written must-hits, one judge run per task, with the arm order withheld.">One order-blinded judge run per task.</span></span></div>
+      <div class="prose">
+        <p class="lead">The whole study ran on 2026-07-02 and the order of the timestamps is the point: the plan came first, and none of the extracted skill files existed when it was written.</p>
       </div>
-      <p class="timeline-note">2026-07-02 &middot; all times UTC</p>
+      <div class="tl" role="list">
+        <div class="tl-row tl-head" aria-hidden="true">
+          <span class="label">2026-07-02 &middot; all times UTC</span>
+          <div class="axis"><span style="left:0">00:00</span><span style="left:25%">06:00</span><span style="left:50%">12:00</span><span style="left:75%">18:00</span><span style="left:100%">24:00</span></div>
+        </div>
+        <div class="tl-row" role="listitem">
+          <span class="tl-time hot" tabindex="0" data-tt="Recorded times" data-tip="All 4 timestamps are the recorded completion times of the runs, on the same day and in UTC.">07:52</span>
+          <div class="tl-what"><b>Plan written</b><span>Every task, every must-hit, and the pass rule went down on paper before any of the extracted skill files had been written.</span></div>
+          <div class="track" aria-hidden="true"><i class="mk key" style="left:32.78%"></i></div>
+        </div>
+        <div class="tl-row" role="listitem">
+          <span class="tl-time">17:37</span>
+          <div class="tl-what"><b>Cold arm complete</b><span class="hot" tabindex="0" data-tt="Cold arm" data-tip="The cold arm ran every task with no skill loaded. It used the same tasks and the same must-hits as the loaded arm.">All 16 tasks ran with no skills loaded.</span></div>
+          <div class="track" aria-hidden="true"><i class="mk" style="left:73.40%"></i></div>
+        </div>
+        <div class="tl-row" role="listitem">
+          <span class="tl-time">21:33</span>
+          <div class="tl-what"><b>Loaded arm complete</b><span class="hot" tabindex="0" data-tt="Loaded arm" data-tip="The loaded arm ran the same 16 tasks with the skill under test loaded. The only difference between arms is the skill.">The same 16 tasks ran with skills loaded.</span></div>
+          <div class="track" aria-hidden="true"><i class="mk" style="left:89.79%"></i></div>
+        </div>
+        <div class="tl-row" role="listitem">
+          <span class="tl-time">21:36</span>
+          <div class="tl-what"><b>Judging complete</b><span class="hot" tabindex="0" data-tt="LLM-as-judge" data-tip="A model grades each pair of reports against the task's written must-hits, one judge run per task, with the arm order withheld.">One order-blinded judge run graded each pair.</span></div>
+          <div class="track" aria-hidden="true"><i class="mk" style="left:90.00%"></i></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 04 · WHAT THIS DOES NOT SHOW -->
   <section id="limits">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">04</span>What this does not show</div>
+    <div class="wrap">
       <h2>What this does not show</h2>
-      <p class="lead">This study has its limits and for the sake of transparency, I am stating them plainly. That way, you don't need to go looking for them yourself and the results stay clearly bounded.</p>
-      <div class="callout">
-        <div class="ct">The stated limit</div>
-        <p>The judging was <span class="hot" tabindex="0" data-tt="Order-blinded" data-tip="Judges saw the two reports for a task in an alternating order and were not told which arm was which.">order-blinded</span>, not content-blinded. The order key was withheld from the judges. The content was not scrubbed. Some outputs contained an actions section that revealed a skill may have been consulted, and some judge verdicts noticed it. The next version of the harness judges outputs only, so that leak closes.</p>
-      <p>Two more bounds worth stating. Each task used one cold run and one loaded run, with one judge pass per pair, so the result is directional for this suite; it does not estimate run-to-run variance. And the eight tested skills were a selected subset of the 26 candidates, so the result should not be read as evidence that every candidate would have passed.
+      <div class="prose">
+        <p class="lead">This study has its limits and for the sake of transparency, I am stating them plainly. That way, you don't need to go looking for them yourself and the results stay clearly bounded.</p>
       </div>
-      <p style="margin-top:32px">The released library is also not a straight copy of what was tested. The honest accounting: I consolidated the 26 repo-specific skills into 15 generalized skills (19 merged down to 9, including 2 that were largely absorbed into other merges; 6 carried over 1:1; 1 dropped as product-specific), plus 2 promoted from a separate personal library, for 17 total.</p>
-      <div style="margin:28px 0 8px">
-<svg class="lin-a" viewBox="0 0 960 376" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono', monospace" role="img" aria-label="Skill lineage: 26 repo-specific skills consolidated into 15 generalized skills, plus 2 from a personal library, 17 portable skills released. The skills study tested 8 of the 26. The effort lattice tested the released 17.">
-  <style>
-    .lin-a {
-      --bg:#0F0F0F; --raised:#161616; --line:#262626;
-      --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F; --accent:#2BD7AF;
-    }
-    @media (prefers-color-scheme: light) {
-      .lin-a {
-        --bg:#F7F5F2; --raised:#FFFFFF; --line:#E3E0D9;
-        --ink:#191C1B; --dim:#5C5C56; --faint:#7A7A74; --accent:#05705B;
-      }
-    }
-    [data-theme="dark"] .lin-a {
-      --bg:#0F0F0F; --raised:#161616; --line:#262626;
-      --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F; --accent:#2BD7AF;
-    }
-    [data-theme="light"] .lin-a {
-      --bg:#F7F5F2; --raised:#FFFFFF; --line:#E3E0D9;
-      --ink:#191C1B; --dim:#5C5C56; --faint:#7A7A74; --accent:#05705B;
-    }
-    .lin-a .num { font-family:'Space Grotesk', sans-serif; font-weight:600; fill:var(--ink); }
-    .lin-a .num-ac { fill:var(--accent); }
-    .lin-a .lab { fill:var(--dim); letter-spacing:1.5px; }
-    .lin-a .lab-f { fill:var(--faint); letter-spacing:1px; }
-    .lin-a .lab-ac { fill:var(--accent); letter-spacing:1.5px; }
-    .lin-a .node { fill:var(--raised); stroke:var(--line); }
-    .lin-a .node-ac { fill:var(--raised); stroke:var(--accent); }
-    .lin-a .flow { stroke:var(--faint); fill:none; stroke-width:1; }
-    .lin-a .arrow { fill:var(--faint); }
-    .lin-a .dlink { stroke:var(--line); stroke-dasharray:3 4; }
-    .lin-a .callout { fill:none; stroke:var(--line); }
-  </style>
+      <div class="bounds">
+        <div>
+          <h3>The content could reveal the arm</h3>
+          <p>The judging was <span class="hot" tabindex="0" data-tt="Order-blinded" data-tip="Judges saw the 2 reports for a task in an alternating order and were not told which arm was which.">order-blinded</span> but it was not content-blinded. I withheld the order key from the judges. I did not scrub the content. Some outputs contained an actions section that revealed a skill may have been consulted, and some judge verdicts noticed it. The harness I built for the effort lattice judges outputs only, which closes that leak.</p>
+        </div>
+        <div>
+          <h3>Each arm ran once per task</h3>
+          <p>Each task used one cold run and one loaded run, with one judge pass per pair, so the result is directional for this suite and it does not estimate run-to-run variance.</p>
+        </div>
+        <div>
+          <h3>I tested a selected subset</h3>
+          <p>I selected the 8 tested skills from the 26 candidates, so the result is not evidence that every candidate would have passed.</p>
+        </div>
+      </div>
 
-  <rect x="0" y="0" width="960" height="376" fill="var(--bg)"/>
+      <div class="prose">
+        <p>The released library also differs from what I tested. I consolidated the 26 repo-specific skills into 15 generalized skills, plus 2 promoted from a separate personal library, for 17 total. Of the 26, 19 merged down to 9 (including 2 that were largely absorbed into other merges), 6 carried over 1:1, and 1 was dropped as product-specific.</p>
+      </div>
 
-  <text x="32" y="40" class="lab-f" font-size="11" letter-spacing="2">SKILL LINEAGE</text>
+      <figure>
+        <svg class="fig wide" viewBox="0 0 720 322" role="img" aria-label="Skill lineage: 26 repo-specific skills consolidated into 15 generalized skills, plus 2 from a personal library, 17 portable skills released. The skills study tested 8 of the 26. The effort lattice tested the released 17.">
+          <defs>
+            <marker id="lA" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+            <marker id="lT" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+          </defs>
+          <path class="edge key" d="M141,82 H301" marker-end="url(#lT)"/>
+          <path class="edge key" d="M141,148 H301" marker-end="url(#lT)"/>
+          <path class="edge" d="M141,174 H262 M262,167 V181"/>
+          <path class="edge key" d="M449,130 H561" marker-end="url(#lT)"/>
+          <path class="edge" d="M520,51 V123" marker-end="url(#lA)"/>
+          <path class="edge dash" d="M70,200 V240"/>
+          <path class="edge dash" d="M643.5,200 V240"/>
+          <text class="cap" x="150" y="74">19 MERGED DOWN TO 9</text>
+          <text class="cap" x="150" y="98">INCL. 2 ABSORBED</text>
+          <text class="cap" x="150" y="111">INTO OTHER MERGES</text>
+          <text class="cap" x="150" y="140">6 CARRIED OVER 1:1</text>
+          <text class="cap" x="150" y="166">1 DROPPED &#183;</text>
+          <text class="cap" x="150" y="192">PRODUCT-SPECIFIC</text>
 
-  <!-- node 26 -->
-  <rect x="32" y="72" width="150" height="132" class="node"/>
-  <text x="107" y="140" class="num" font-size="44" text-anchor="middle">26</text>
-  <text x="107" y="170" class="lab" font-size="9" text-anchor="middle">REPO-SPECIFIC SKILLS</text>
-  <text x="107" y="188" class="lab-f" font-size="8" text-anchor="middle">FROM 2 CODEBASES</text>
+          <rect class="ctx" x="0.5" y="60.5" width="140" height="139"/>
+          <text class="num c" x="70.5" y="102">26</text>
+          <text class="bi c" x="70.5" y="146">repo-specific skills</text>
+          <text class="b c" x="70.5" y="164">from 2 codebases</text>
 
-  <!-- branches -->
-  <line x1="182" y1="104" x2="462" y2="104" class="flow"/>
-  <polygon points="462,100 470,104 462,108" class="arrow"/>
-  <text x="192" y="94" class="lab" font-size="10">19 MERGED DOWN TO 9</text>
-  <text x="192" y="118" class="lab-f" font-size="8.5">INCL. 2 ABSORBED INTO OTHER MERGES</text>
+          <rect class="ctx" x="308.5" y="60.5" width="140" height="139"/>
+          <text class="num c" x="378.5" y="102">15</text>
+          <text class="bi c" x="378.5" y="146">generalized skills</text>
+          <text class="b c" x="378.5" y="164">9 merged + 6 carried</text>
 
-  <line x1="182" y1="152" x2="462" y2="152" class="flow"/>
-  <polygon points="462,148 470,152 462,156" class="arrow"/>
-  <text x="192" y="144" class="lab" font-size="10">6 CARRIED OVER 1:1</text>
+          <rect class="ctx" x="440.5" y="8.5" width="160" height="42"/>
+          <text class="num m" x="454" y="29" style="font-size:20px">+2</text>
+          <text class="b" x="490" y="25">promoted from a</text>
+          <text class="b" x="490" y="40">personal library</text>
 
-  <line x1="182" y1="192" x2="412" y2="192" class="flow"/>
-  <line x1="412" y1="186" x2="412" y2="198" class="flow"/>
-  <text x="192" y="184" class="lab-f" font-size="10">1 DROPPED &#183; PRODUCT-SPECIFIC</text>
+          <rect class="ctx" x="568.5" y="60.5" width="151" height="139"/>
+          <text class="num key c" x="644" y="102">17</text>
+          <text class="bi c" x="644" y="146">portable skills</text>
+          <text class="b c" x="644" y="164">released</text>
 
-  <!-- node 15 -->
-  <rect x="470" y="72" width="150" height="132" class="node"/>
-  <text x="545" y="140" class="num" font-size="44" text-anchor="middle">15</text>
-  <text x="545" y="170" class="lab" font-size="9" text-anchor="middle">GENERALIZED SKILLS</text>
-  <text x="545" y="188" class="lab-f" font-size="8" text-anchor="middle">9 MERGED + 6 CARRIED</text>
+          <rect class="frame" x="0.5" y="240.5" width="352" height="80"/>
+          <text class="h" x="16" y="266">The skills study</text>
+          <text class="cap" x="336" y="266" text-anchor="end">JUL 2026</text>
+          <text class="b" x="16" y="288">A/B tested 8 of the 26</text>
+          <text class="b" x="16" y="306">50 must-hits: 26/50 cold, 46/50 with skills</text>
 
-  <!-- +2 joining -->
-  <rect x="608" y="8" width="176" height="52" class="node"/>
-  <text x="630" y="42" class="num" font-size="22">+2</text>
-  <text x="672" y="30" class="lab" font-size="8.5">PROMOTED FROM A</text>
-  <text x="672" y="46" class="lab" font-size="8.5">PERSONAL LIBRARY</text>
-  <line x1="696" y1="60" x2="696" y2="148" class="flow"/>
+          <rect class="frame" x="367.5" y="240.5" width="352" height="80"/>
+          <text class="h" x="384" y="266">The effort lattice</text>
+          <text class="cap" x="704" y="266" text-anchor="end">JUL 2026</text>
+          <text class="b" x="384" y="288">Tested the released 17 as shipped</text>
+          <text class="b" x="384" y="306">16 conditions &#183; 2,652 marks judged blind</text>
+        </svg>
+        <svg class="fig narrow" viewBox="0 0 340 610" role="img" aria-label="Skill lineage: 26 repo-specific skills consolidated into 15 generalized skills, plus 2 from a personal library, 17 portable skills released. The skills study tested 8 of the 26. The effort lattice tested the released 17.">
+          <defs>
+            <marker id="lnA" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+            <marker id="lnT" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+          </defs>
+          <path class="edge dash" d="M40,79 V105"/>
+          <path class="edge key" d="M40,165 V254" marker-end="url(#lnT)"/>
+          <path class="edge" d="M300,165 V232 M293,232 H307"/>
+          <path class="edge key" d="M40,321 V434" marker-end="url(#lnT)"/>
+          <path class="edge" d="M120,379 H48" marker-end="url(#lnA)"/>
+          <path class="edge dash" d="M40,501 V529"/>
+          <text class="cap" x="58" y="190">19 MERGED DOWN TO 9</text>
+          <text class="cap" x="58" y="204">INCL. 2 ABSORBED INTO OTHER MERGES</text>
+          <text class="cap" x="58" y="226">6 CARRIED OVER 1:1</text>
+          <text class="cap" x="290" y="250" text-anchor="end">1 DROPPED &#183; PRODUCT-SPECIFIC</text>
 
-  <!-- connector 15 to 17 -->
-  <line x1="620" y1="148" x2="762" y2="148" class="flow"/>
-  <polygon points="762,144 770,148 762,152" class="arrow"/>
+          <rect class="frame" x="1" y="1" width="338" height="78"/>
+          <text class="h" x="16" y="25">The skills study</text>
+          <text class="cap" x="324" y="25" text-anchor="end">JUL 2026</text>
+          <text class="b" x="16" y="47">A/B tested 8 of the 26</text>
+          <text class="b" x="16" y="65">50 must-hits: 26/50 cold, 46/50 with skills</text>
 
-  <!-- node 17 -->
-  <rect x="770" y="72" width="158" height="132" class="node-ac"/>
-  <text x="849" y="140" class="num num-ac" font-size="46" text-anchor="middle">17</text>
-  <text x="849" y="170" class="lab" font-size="9" text-anchor="middle">PORTABLE SKILLS</text>
-  <text x="849" y="184" class="lab" font-size="9" text-anchor="middle">RELEASED</text>
+          <rect class="ctx" x="1" y="105" width="338" height="60"/>
+          <text class="num m" x="16" y="136" style="font-size:28px">26</text>
+          <text class="bi m" x="72" y="127">repo-specific skills</text>
+          <text class="b m" x="72" y="145">from 2 codebases</text>
 
-  <!-- study callouts -->
-  <line x1="107" y1="204" x2="107" y2="252" class="dlink"/>
-  <rect x="32" y="252" width="352" height="88" class="callout"/>
-  <text x="52" y="280" class="lab-ac" font-size="9">THE SKILLS STUDY &#183; JUL 2026</text>
-  <text x="52" y="302" class="lab" font-size="10">A/B TESTED 8 OF THE 26</text>
-  <text x="52" y="320" class="lab-f" font-size="8.5">50 MUST-HITS: 26/50 COLD, 46/50 WITH SKILLS</text>
+          <rect class="ctx" x="1" y="261" width="338" height="60"/>
+          <text class="num m" x="16" y="292" style="font-size:28px">15</text>
+          <text class="bi m" x="72" y="283">generalized skills</text>
+          <text class="b m" x="72" y="301">9 merged + 6 carried</text>
 
-  <line x1="849" y1="204" x2="849" y2="252" class="dlink"/>
-  <rect x="576" y="252" width="352" height="88" class="callout"/>
-  <text x="596" y="280" class="lab-ac" font-size="9">THE EFFORT LATTICE &#183; JUL 2026</text>
-  <text x="596" y="302" class="lab" font-size="10">TESTED THE RELEASED 17 AS SHIPPED</text>
-  <text x="596" y="320" class="lab-f" font-size="8.5">16 CONDITIONS &#183; 2,652 MARKS JUDGED BLIND</text>
-</svg>
+          <rect class="ctx" x="120" y="356" width="219" height="46"/>
+          <text class="num m" x="136" y="380" style="font-size:20px">+2</text>
+          <text class="b m" x="174" y="372">promoted from a</text>
+          <text class="b m" x="174" y="388">personal library</text>
 
-</div>
-      <p>That has a consequence worth saying outright. 5 of the 17 released skills trace to A/B-measured sources. The measured deltas attach to the source skills as tested in their home repos, and the released rewrites carry the lineage, not a fresh measurement.</p>
+          <rect class="ctx" x="1" y="441" width="338" height="60"/>
+          <text class="num key m" x="16" y="472" style="font-size:28px">17</text>
+          <text class="bi m" x="72" y="463">portable skills</text>
+          <text class="b m" x="72" y="481">released</text>
+
+          <rect class="frame" x="1" y="529" width="338" height="78"/>
+          <text class="h" x="16" y="553">The effort lattice</text>
+          <text class="cap" x="324" y="553" text-anchor="end">JUL 2026</text>
+          <text class="b" x="16" y="575">Tested the released 17 as shipped</text>
+          <text class="b" x="16" y="593">16 conditions &#183; 2,652 marks judged blind</text>
+        </svg>
+      </figure>
+
+      <div class="prose">
+        <p>5 of the 17 released skills trace to A/B-measured sources. The measured deltas attach to the source skills as tested in their home repos and the released rewrites carry the lineage without a fresh measurement of their own.</p>
+      </div>
     </div>
   </section>
 
   <!-- 05 · WHAT COMES NEXT -->
   <section id="next">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">05</span>What came next</div>
+    <div class="wrap">
       <h2>What came next</h2>
-      <p>That run has since happened: the effort lattice tested the released 17-skill library as shipped, judging outputs only, across three dialed Claude models and Haiku as a fixed baseline. It asked whether higher reasoning effort erases what the skills add, and its numbers live on its own page.</p>
+      <div class="prose">
+        <p>The effort lattice has since tested the released 17-skill library as shipped. It asked whether higher reasoning effort erases what the skills add, and its numbers are on its own page.</p>
+      </div>
+      <table class="cmp">
+        <thead><tr><th scope="col"></th><th scope="col">This study</th><th scope="col">The effort lattice</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Skills</th><td data-col="This study">8 of the 26 candidate skills, in their home repos</td><td data-col="The effort lattice">The released 17-skill library, exactly as shipped</td></tr>
+          <tr><th scope="row">Setup</th><td data-col="This study">A single configuration</td><td data-col="The effort lattice">3 Claude models at 5 reasoning-effort levels each, plus Haiku as a fixed baseline (16 conditions)</td></tr>
+          <tr><th scope="row">Runs</th><td data-col="This study">One cold run and one loaded run per task</td><td data-col="The effort lattice">Repeated runs</td></tr>
+          <tr><th scope="row">Judging</th><td data-col="This study">One order-blinded judge pass per pair, with the content not scrubbed</td><td data-col="The effort lattice">2 blinded judges with a third settling disagreements, judging outputs only, and a second vendor re-scoring a sample of the calls</td></tr>
+          <tr><th scope="row">Plan</th><td data-col="This study">Pre-registered at 07:52, before any skill file existed</td><td data-col="The effort lattice">Pre-registered, with the full plan hashed and posted publicly before any lattice run started, so the design could not drift toward the result I wanted</td></tr>
+          <tr><th scope="row">Scale</th><td data-col="This study">50 must-hits in 16 tasks</td><td data-col="The effort lattice">2,652 marks judged blind</td></tr>
+        </tbody>
+      </table>
       <!-- SLOT-RESULTS-EXPLORER: replace this paragraph's repo link with the explorer URL when it exists; do not invent the URL now -->
       <!-- SLOT-EFFORT-SWEEP-WORKBENCH: add the effort-sweep workbench link beside the results explorer when it exists; do not invent the URL now -->
-      <p>The method and the harness are in <a href="https://github.com/HamzaYM/reliable-ai-skills">the repo</a>; the sequel ships with its own per-cell explorer.</p>
-      <!-- HANDOFF-LATTICE: links ../lattice/ per instruction; that page carries the lattice results, now complete (all 15 cells adjudicated, opus-high and sonnet-xhigh landed). No numbers belong in this block. -->
-      <div class="handoff">
-        <div class="ct">The lattice</div>
-        <p>The study on this page ran in a single configuration. The follow-up tests the released skill library across three models and five reasoning-effort levels, plus Haiku as a fixed baseline, in a <span class="hot" tabindex="0" data-tt="Pre-registered" data-tip="The full plan was hashed and posted publicly before any lattice run started, so the design could not drift toward a wanted result.">pre-registered</span> lattice, now complete, on its own page.</p>
-        <a class="go" href="../lattice/">Read the lattice study &rarr;</a>
+      <div class="prose">
+        <p>The method and the harness are in <a href="https://github.com/HamzaYM/reliable-ai-skills">the repo</a> and the effort lattice ships with its own per-cell explorer.</p>
+        <!-- HANDOFF-LATTICE: links ../lattice/ per instruction; that page carries the lattice results, now complete (all 15 cells adjudicated, opus-high and sonnet-xhigh landed). No numbers belong in this block. -->
+        <p><a class="go" href="../lattice/">Read the effort lattice &rarr;</a></p>
+        <p>You can find the library the 17 skills went into, and the rest of the artifacts behind the lab, on <a href="../#proof">the proof page</a>.</p>
       </div>
-      <p style="margin-top:32px">The library the 17 skills landed in, and the rest of the artifacts behind the lab, are on <a href="../#proof">the proof page</a>.</p>
     </div>
   </section>
 
   <div class="final">
-    <div class="wrap rv">
-      <p class="pull">I never ask if it looks right, I go and gather evidence that it is right.</p>
+    <div class="wrap">
+      <p class="pull takeaway">I never ask if it looks right, I go and gather evidence that it is right.</p>
+      <div class="back">
+        <a href="../">&larr; the lab</a>
+      </div>
     </div>
   </div>
 
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="foot">
     <span>hamz.ai &middot; Hamza Malik &middot; The Lab</span>
     <span>
       <a href="https://github.com/HamzaYM">GitHub</a>
       <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="../../builder/">Builder</a>
       <a href="https://www.hamz.ai">hamz.ai &rarr;</a>
     </span>
   </div>
@@ -475,80 +628,60 @@
 
 <script>
 (function(){
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* theme toggle */
+  /* theme toggle, same as the lab */
   var root=document.documentElement;
-  var btns=Array.prototype.slice.call(document.querySelectorAll('.theme-toggle button'));
+  var btns=[].slice.call(document.querySelectorAll('.theme-toggle button'));
   function cur(){try{return localStorage.getItem('hamz-theme')||'system';}catch(e){return 'system';}}
-  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.themeSet===v?'true':'false');});}
-  function apply(v){
-    if(v==='light'||v==='dark'){root.setAttribute('data-theme',v);}
-    else{root.removeAttribute('data-theme');}
+  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===v?'true':'false');});}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.themeSet;
+    if(v==='light'||v==='dark')root.setAttribute('data-theme',v);else root.removeAttribute('data-theme');
     try{localStorage.setItem('hamz-theme',v);}catch(e){}
     paint(v);
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.themeSet);});});
+  });});
   paint(cur());
 
-  /* scroll progress */
-  var bar = document.getElementById('progress');
-  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
-    bar.style.width = max>0 ? (h.scrollTop/max*100)+'%' : '0%'; }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  /* reading progress */
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=max>0?(h.scrollTop/max*100)+'%':'0%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  /* reveal on scroll */
-  var rvs = document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window && !reduced){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:0});
-    rvs.forEach(function(e){ io.observe(e); });
-  } else { rvs.forEach(function(e){ e.classList.add('in'); }); }
-
-  /* A/B bars: rendered filled without JS (inline widths); JS only adds the animation */
-  var ab = document.getElementById('ab');
-  if(ab && !reduced && 'IntersectionObserver' in window){
-    var fills = ab.querySelectorAll('.ab-fill');
-    fills.forEach(function(f){ f.style.width='0%'; });
-    var io2 = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){
-        fills.forEach(function(f){ f.style.width = f.dataset.w + '%'; });
-        io2.unobserve(ab);
-      } });
-    },{threshold:.4});
-    io2.observe(ab);
+  /* A/B bars: drawn filled without JS (inline widths); JS only adds the grow-in */
+  var ab=document.getElementById('ab');
+  if(ab&&!reduced&&'IntersectionObserver' in window){
+    var r=ab.getBoundingClientRect();
+    if(r.top>innerHeight){
+      var fills=ab.querySelectorAll('.ab-fill');
+      fills.forEach(function(f){f.style.width='0%';});
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+        fills.forEach(function(f){f.style.width=f.dataset.w+'%';});io.unobserve(ab);
+      }});},{threshold:.4});
+      io.observe(ab);
+    }
   }
 
-  /* tooltip engine */
-  var tip = document.getElementById('tip');
-  var pinned = false;
-  function showTip(el, x, y){
-    var txt = el.getAttribute('data-tip'); if(!txt) return;
-    var tt = el.getAttribute('data-tt') || '';
-    tip.innerHTML = (tt ? '<span class="tt">'+tt+'</span>' : '') + txt;
+  /* one tooltip for everything with data-tip: hover, focus, or tap */
+  var tip=document.getElementById('tip'),pinned=null;
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function show(el,x,y){
+    var tt=el.getAttribute('data-tt');
+    tip.innerHTML=(tt?'<span class="tt">'+esc(tt)+'</span>':'')+esc(el.getAttribute('data-tip'));
     tip.classList.add('show');
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var r = tip.getBoundingClientRect();
-    var left = x + 14, top = y + 16;
-    if(left + r.width + 10 > vw) left = x - r.width - 14;
-    if(left < 8) left = 8;
-    if(top + r.height + 10 > vh) top = y - r.height - 14;
-    if(top < 8) top = 8;
-    tip.style.left = left + 'px';
-    tip.style.top  = top + 'px';
+    var r=tip.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,l=x+14,t=y+16;
+    if(l+r.width+10>vw)l=x-r.width-14; if(l<8)l=8;
+    if(t+r.height+10>vh)t=y-r.height-14; if(t<8)t=8;
+    tip.style.left=l+'px';tip.style.top=t+'px';
   }
-  function hideTip(){ tip.classList.remove('show'); pinned = false; }
-  document.querySelectorAll('.hot').forEach(function(el){
-    el.addEventListener('mouseenter', function(ev){ if(!pinned) showTip(el, ev.clientX, ev.clientY); });
-    el.addEventListener('mousemove',  function(ev){ if(!pinned) showTip(el, ev.clientX, ev.clientY); });
-    el.addEventListener('mouseleave', function(){ if(!pinned) tip.classList.remove('show'); });
-    el.addEventListener('focus', function(){ var b=el.getBoundingClientRect(); showTip(el, b.left+b.width/2, b.top+b.height-8); });
-    el.addEventListener('blur',  function(){ tip.classList.remove('show'); });
-    el.addEventListener('click', function(ev){ ev.stopPropagation(); pinned=false; showTip(el, ev.clientX, ev.clientY); pinned=true; });
-  });
-  document.addEventListener('click',  function(ev){ if(!ev.target.closest('.hot')) hideTip(); });
-  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') hideTip(); });
+  function hide(){tip.classList.remove('show');pinned=null;}
+  function target(e){return e.target.closest?e.target.closest('[data-tip]'):null;}
+  document.addEventListener('mousemove',function(e){if(pinned)return;var el=target(e);if(el)show(el,e.clientX,e.clientY);else tip.classList.remove('show');},{passive:true});
+  document.addEventListener('focusin',function(e){var el=target(e);if(!el)return;var b=el.getBoundingClientRect();show(el,b.left+b.width/2,b.bottom-6);});
+  document.addEventListener('focusout',function(){if(!pinned)tip.classList.remove('show');});
+  document.addEventListener('click',function(e){var el=target(e);if(el){pinned=null;show(el,e.clientX,e.clientY);pinned=el;}else hide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+  addEventListener('scroll',function(){if(!pinned)tip.classList.remove('show');},{passive:true});
 })();
 </script>
 </body>

@@ -2,431 +2,512 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trip-feasibility engine for a business-aviation operator - hamz.ai</title>
-<meta name="description" content="An anonymized case study. A dispatcher spent hours per trip checking feasibility across a dozen systems. I architected and led the delivery of a 17-check trip-feasibility engine over 10+ enterprise data sources, with human override as a first-class citizen.">
+<title>Trip-feasibility engine for a business-aviation operator · hamz.ai</title>
+<link rel="canonical" href="https://www.hamz.ai/work/aviation-operations/">
+<meta name="description" content="An anonymized case study. A dispatcher spent hours per trip checking feasibility across a dozen systems. I architected and led the delivery of a 17-check trip-feasibility engine over 10+ enterprise data sources, and a dispatcher can override any check.">
 <meta property="og:title" content="Trip-feasibility engine for a business-aviation operator">
-<meta property="og:description" content="An anonymized case study. 16 automated feasibility checks over 10+ enterprise data sources, built into production with a small dedicated team.">
+<meta property="og:description" content="An anonymized case study. 17 automated feasibility checks over 10+ enterprise data sources, built into production with a small dedicated team.">
 <meta property="og:type" content="article">
+<meta property="og:url" content="https://www.hamz.ai/work/aviation-operations/">
+<meta property="og:site_name" content="hamz.ai">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAMAAADU9GbKAAAAA1BMVEUq2K/E9YyxAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
 <style>
   :root{
     --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
     --line:#262626; --line-strong:#333333;
-    --ink:#F2F2F0; --dim:#9A9A94; --faint:#7C7C76;
-    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-tint:rgba(43,215,175,0.08);
-    --amber:#D9A441;
-    --display:"Space Grotesk", system-ui, sans-serif;
-    --sans:"Inter", system-ui, -apple-system, sans-serif;
-    --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
-    --max:1080px;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-loud:#2BD7AF;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    /* diagram roles: model / person and context / tools and software */
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --slide:#FAF9F5;
   }
-  :root{ --nav-bg:rgba(15,15,15,0.82); --teal-loud:#2BD7AF; }
   @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
-    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
-    --nav-bg:rgba(247,245,242,0.82);
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
   } }
-  :root[data-theme="light"]{
-    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
-    --nav-bg:rgba(247,245,242,0.82);
+  :root[data-theme="dark"]{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58;
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
   }
-  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
-  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:17px; line-height:1.6; letter-spacing:-0.01em; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  ::selection{ background:var(--teal); color:#0F0F0F; }
-  h1,h2,h3,h4{ font-family:var(--display); color:var(--ink); font-weight:500; letter-spacing:-0.02em; line-height:1.08; }
+  :root[data-theme="light"]{
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
+        -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2{ font-family:var(--display); }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
   a{ color:var(--teal); text-decoration:none; }
-  strong{ color:var(--ink); font-weight:500; }
-  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
-  .mono{ font-family:var(--mono); }
+  a:hover{ text-decoration:underline; }
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  code{ font-family:var(--mono); font-size:.88em; color:var(--ink); }
+  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; }
 
-  nav{ position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:20px; padding:15px 28px; background:var(--nav-bg); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-  nav .brand{ font-family:var(--mono); font-size:13px; color:var(--ink); }
-  nav .brand b{ color:var(--teal); font-weight:500; }
-  nav .nav-right{ margin-left:auto; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  nav .back{ font-family:var(--mono); font-size:12px; color:var(--dim); }
+  nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
+  nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
+  nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+  @media (max-width:640px){ nav.site-nav{ position:static; } }
+  .lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+  .lab-nav a:hover{ color:var(--teal); text-decoration:none; }
   .theme-toggle{ display:flex; border:1px solid var(--line); }
-  .theme-toggle button{ background:none; border:none; border-right:1px solid var(--line); color:var(--faint);
-       font-family:var(--sans); font-size:13px; line-height:1; padding:7px 10px; cursor:pointer; transition:color .15s,background .15s; }
-  .theme-toggle button:last-child{ border-right:none; }
-  .theme-toggle button:hover{ color:var(--dim); }
-  .theme-toggle button[aria-pressed="true"]{ background:var(--teal-loud); color:#0F0F0F; }
-  nav .back:hover{ color:var(--teal); }
-  .lessons{ list-style:none; counter-reset:l; margin-top:28px; }
-  .lessons li{ counter-increment:l; position:relative; padding:0 0 0 42px; margin-bottom:22px; color:var(--dim); }
-  .lessons li::before{ content:counter(l,decimal-leading-zero); position:absolute; left:0; top:2px; font-family:var(--mono); font-size:12px; color:var(--teal); }
-  .lessons b{ color:var(--ink); font-weight:500; }
-  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal); z-index:70; transition:width .1s linear; }
+  .theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+  .theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
 
-  .hero{ padding:88px 0 60px; border-bottom:1px solid var(--line); }
-  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:22px; }
-  .hero h1{ font-size:clamp(34px,6vw,62px); line-height:1.02; margin-bottom:26px; font-weight:600; max-width:18ch; }
-  .hero .lede{ font-size:clamp(18px,2.3vw,22px); color:var(--dim); line-height:1.5; }
-  .chips{ margin-top:38px; display:flex; flex-wrap:wrap; gap:10px; }
-  .chip{ font-family:var(--mono); font-size:11px; letter-spacing:0.04em; color:var(--dim); border:1px solid var(--line); padding:8px 12px; background:var(--raised); }
-  .chip b{ color:var(--teal); font-weight:500; }
+  header.hero{ padding:64px 0 8px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+  .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  main{ padding:36px 0 96px; }
+  main p{ margin-bottom:18px; color:var(--dim); }
+  main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
 
-  section{ padding:76px 0; border-bottom:1px solid var(--line); }
-  .sec-eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:16px; }
-  .sec-eyebrow .num{ color:var(--faint); margin-right:10px; }
-  section h2{ font-size:clamp(26px,4vw,40px); margin-bottom:24px; max-width:22ch; }
-  section h3{ font-size:20px; margin:0 0 12px; }
-  section p{ margin-bottom:20px; color:var(--ink); }
-  section p:last-child{ margin-bottom:0; }
-  .lead{ font-size:20px; color:var(--ink); }
+  /* figures */
+  figure{ margin:28px 0 30px; }
+  figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-size:14px; line-height:1.5; color:var(--dim); }
+  .takeaway{ border-left:3px solid var(--teal); padding:2px 0 2px 18px; color:var(--ink); }
+  .back{ margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+  footer{ border-top:1px solid var(--line); padding:24px 0; }
+  .foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+         font-family:var(--mono); font-size:12px; color:var(--faint); }
+  .foot a{ color:var(--faint); margin-left:14px; }
+  .foot a:hover{ color:var(--teal); }
+  @media (max-width:560px){ .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; } }
 
-  .pull{ margin:40px 0; padding:4px 0 4px 28px; border-left:2px solid var(--teal); font-family:var(--display); font-size:clamp(22px,3.2vw,30px); line-height:1.25; color:var(--ink); font-weight:500; letter-spacing:-0.02em; }
+  /* page-only tokens: status colours and the manual-review chip */
+  :root{ --raised-2:#1C1C1C; --warn:#D9A441; --fail:#E06C6C; }
+  @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){ --raised-2:#EFEAE3; --warn:#8A6414; --fail:#B03A3A; } }
+  :root[data-theme="light"]{ --raised-2:#EFEAE3; --warn:#8A6414; --fail:#B03A3A; }
 
-  /* problem: the manual pile-up */
-  .pile{ margin-top:36px; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .pile .p{ background:var(--raised); padding:16px 18px; font-family:var(--mono); font-size:12px; color:var(--dim); display:flex; align-items:center; gap:10px; }
-  .pile .p::before{ content:""; width:6px; height:6px; background:var(--faint); flex-shrink:0; }
-  .pile-note{ margin-top:18px; font-family:var(--mono); font-size:13px; color:var(--faint); }
+  strong{ font-weight:600; }
+  ::selection{ background:var(--teal-loud); color:#0F0F0F; }
+  [id]{ scroll-margin-top:80px; }
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  main h3{ font-family:var(--display); font-size:17px; font-weight:600; line-height:1.3; letter-spacing:-0.01em; color:var(--ink); }
 
-  /* module / checks explorer */
-  .engine{ margin-top:36px; border:1px solid var(--line); background:var(--raised); }
-  .engine-head{ display:flex; flex-wrap:wrap; }
-  .mtab{ flex:1 1 25%; min-width:160px; background:none; border:none; border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:18px 18px; text-align:left; cursor:pointer; color:var(--dim); font-family:inherit; transition:background .18s; position:relative; }
-  .mtab:last-child{ border-right:none; }
-  .mtab:hover{ background:var(--hover); }
-  .mtab .mn{ font-family:var(--mono); font-size:11px; color:var(--faint); display:block; margin-bottom:8px; letter-spacing:0.04em; }
-  .mtab .mt{ font-size:15px; color:var(--ink); font-weight:500; font-family:var(--display); line-height:1.2; }
-  .mtab[aria-selected="true"]{ background:var(--hover); }
-  .mtab[aria-selected="true"]::after{ content:""; position:absolute; left:0; bottom:-1px; height:2px; width:100%; background:var(--teal); }
-  .mtab[aria-selected="true"] .mn{ color:var(--teal); }
-  .checks{ padding:22px; display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); }
-  .check{ background:var(--raised); padding:14px 16px; display:flex; align-items:flex-start; gap:12px; }
-  .check .cid{ font-family:var(--mono); font-size:11px; color:var(--faint); flex-shrink:0; padding-top:2px; }
-  .check .cname{ font-size:15px; color:var(--ink); }
-  .check .ai{ display:inline-block; margin-left:8px; font-family:var(--mono); font-size:10px; letter-spacing:0.06em; text-transform:uppercase; color:var(--teal); border:1px solid var(--teal-dim); padding:1px 6px; vertical-align:middle; }
-  .check .cdesc{ font-size:13px; color:var(--faint); margin-top:4px; }
-  .engine-foot{ padding:16px 22px; border-top:1px solid var(--line); font-family:var(--mono); font-size:12px; color:var(--faint); display:flex; flex-wrap:wrap; gap:8px 20px; }
-  .engine-foot b{ color:var(--dim); font-weight:500; }
-  .engine-foot .legend{ color:var(--teal); }
-  @media (max-width:640px){ .checks{ grid-template-columns:1fr; } .mtab{ flex:1 1 50%; } }
+  /* tooltip */
+  #tip{position:fixed;z-index:300;max-width:300px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease;}
+  #tip.show{opacity:1;transform:none;}
+  #tip .tt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#05705B;display:block;margin-bottom:5px;}
+  @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #tip .tt{color:#2BD7AF;}}
+  :root[data-theme="light"] #tip .tt{color:#2BD7AF;}
+  .term{border-bottom:1px dotted var(--faint);cursor:help;outline:none;}
+  .term:hover,.term:focus{border-bottom-color:var(--teal);}
 
-  .callout{ margin-top:32px; border:1px solid var(--line); border-left:2px solid var(--teal); background:var(--raised); padding:24px 26px; }
-  .callout .ct{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); margin-bottom:12px; }
-  .callout p{ font-size:15px; margin-bottom:14px; }
-  .callout.warn{ border-left-color:var(--amber); }
-  .callout.warn .ct{ color:var(--amber); }
+  /* key numbers, a quiet row after the opening paragraph */
+  .stats{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px 24px; margin:28px 0 0; }
+  .stat .big{ font-family:var(--display); font-size:28px; font-weight:600; line-height:1.1; letter-spacing:-0.02em; color:var(--ink); }
+  .stat .cap{ font-size:14px; line-height:1.45; color:var(--dim); margin-top:6px; }
 
-  /* status chip demo */
-  .statuses{ margin-top:24px; display:flex; flex-wrap:wrap; gap:10px; }
-  .sc{ font-family:var(--mono); font-size:11px; letter-spacing:0.04em; padding:7px 12px; border:1px solid var(--line); background:#0D0D0D; color:var(--dim); }
-  .sc.pass{ color:var(--teal); border-color:var(--teal-dim); }
-  .sc.warnc{ color:var(--amber); border-color:#5a4415; }
-  .sc.fail{ color:#E06C6C; border-color:#5a2020; }
-  .sc.manual{ color:var(--ink); border-color:var(--line-strong); background:var(--hover); }
+  /* the 17 checks */
+  .engine{ margin:28px 0 30px; }
+  .mods{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 32px; }
+  .mod h3{ padding-bottom:10px; }
+  .mod ol{ list-style:none; border-top:1px solid var(--line); }
+  .mod li{ display:grid; grid-template-columns:26px minmax(0,1fr); gap:4px; padding:10px 0 11px; border-bottom:1px solid var(--line); }
+  .mod .cid{ font-family:var(--mono); font-size:11px; color:var(--faint); padding-top:3px; }
+  .mod .cname{ display:block; font-size:15px; font-weight:500; color:var(--ink); line-height:1.35; }
+  .mod .cdesc{ display:block; font-size:14px; color:var(--dim); line-height:1.45; margin-top:3px; }
+  .ai{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.06em;color:var(--teal);background:var(--mod-f);border:1px solid var(--mod-s);padding:0 5px;margin-left:8px;vertical-align:2px;line-height:1.5;}
+  .engine-foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px; padding-top:18px; }
+  .statuses{display:flex;flex-wrap:wrap;align-items:center;gap:8px;}
+  .fl{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-right:6px;}
+  .sc{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;color:var(--dim);border:1px solid var(--line-strong);}
+  .sc.pass{color:var(--teal);border-color:var(--teal);}
+  .sc.warnc{color:var(--warn);border-color:var(--warn);}
+  .sc.fail{color:var(--fail);border-color:var(--fail);}
+  .sc.manual{color:var(--ink);background:var(--raised-2);border:2px solid var(--ink);font-size:12.5px;padding:9px 14px;}
+  .ai-key{font-size:14px;color:var(--dim);}
+  .ai-key .ai{margin:0 8px 0 0;}
 
-  /* stat row */
-  .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:36px; }
-  .stat{ background:var(--raised); padding:24px 20px; }
-  .stat .sv{ font-family:var(--display); font-size:32px; color:var(--teal); font-weight:600; line-height:1; margin-bottom:10px; letter-spacing:-0.03em; }
-  .stat .sl{ font-family:var(--mono); font-size:11px; color:var(--faint); line-height:1.5; letter-spacing:0.02em; }
+  /* override */
+  .callout{ margin:28px 0 30px; }
+  .callout h3{ margin-bottom:10px; }
+  .callout .statuses{ margin:4px 0 22px; }
 
-  /* architecture layers */
-  .arch{ margin-top:36px; display:grid; grid-template-columns:1.4fr 1fr; gap:28px; align-items:start; }
-  .layers{ border:1px solid var(--line); }
-  .layer{ display:flex; align-items:baseline; gap:16px; padding:16px 20px; border-bottom:1px solid var(--line); background:var(--raised); }
-  .layer:last-child{ border-bottom:none; }
-  .layer .lk{ font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--faint); width:98px; flex-shrink:0; }
-  .layer .lv{ font-size:14px; color:var(--ink); }
-  .layer .lv span{ color:var(--faint); }
-  .arch-aside{ font-size:14px; }
-  .arch-aside .cap{ font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:0.04em; margin-bottom:14px; }
-  .arch-aside svg{ width:100%; height:auto; margin-bottom:16px; }
-  .arch-aside p{ font-size:14px; color:var(--dim); }
-  @media (max-width:820px){ .arch{ grid-template-columns:1fr; } }
+  /* architecture */
+  .g{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible;}
+  .g .zone rect{fill:none;stroke:var(--shell);stroke-dasharray:4 4;}
+  .g .zone text{font-family:var(--mono);font-weight:500;font-size:10.2px;letter-spacing:.08em;text-transform:uppercase;fill:var(--fig-dim);}
+  .g .edge{fill:none;stroke:var(--edge);stroke-width:1.5;}
+  .g .edge.key{stroke:var(--teal);}
+  .g .arrow{fill:var(--edge);}
+  .g .arrow.key{fill:var(--teal);}
+  .g .elabel{font-family:var(--mono);font-weight:500;font-size:10.2px;letter-spacing:.08em;text-transform:uppercase;fill:var(--fig-dim);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;}
+  .g .elabel.key{fill:var(--teal);}
+  .g .node rect{stroke-width:1.2;}
+  .g .node.model rect{fill:var(--mod-f);stroke:var(--mod-s);}
+  .g .node.ctx rect{fill:var(--ctx-f);stroke:var(--ctx-s);}
+  .g .node.tool rect{fill:var(--tool-f);stroke:var(--tool-s);}
+  .g .node text{font-family:var(--display);font-weight:600;font-size:calc(13.5px * var(--k,1));fill:var(--fig-ink);text-anchor:middle;dominant-baseline:central;}
+  .g .node .sub{font-family:var(--sans);font-weight:400;font-size:11px;fill:var(--fig-dim);}
+  .g.narrow{display:none;max-width:420px;}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:14px;line-height:1.5;color:var(--dim);}
+  .legend span{display:inline-flex;align-items:center;gap:8px;}
+  .legend i{width:10px;height:10px;display:inline-block;}
+  .legend .lm{background:var(--mod-f);border:1px solid var(--mod-s);}
+  .legend .lc{background:var(--ctx-f);border:1px solid var(--ctx-s);}
+  .legend .lt{background:var(--tool-f);border:1px solid var(--tool-s);}
+  .layers{ border-top:1px solid var(--line); margin:28px 0 30px; }
+  .layers>div{ display:grid; grid-template-columns:120px minmax(0,1fr); gap:4px 20px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .layers dt{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); padding-top:3px; }
+  .layers dd{ color:var(--ink); }
+  .layers dd span{ display:block; color:var(--dim); font-size:14px; }
 
   /* outcome */
-  .outcome-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:12px; }
-  .oc{ background:var(--raised); padding:28px 22px; }
-  .oc .ov{ font-family:var(--display); font-size:38px; color:var(--ink); font-weight:600; line-height:1; margin-bottom:12px; letter-spacing:-0.03em; }
-  .oc .ol{ font-family:var(--mono); font-size:11px; color:var(--faint); line-height:1.5; letter-spacing:0.02em; }
-  @media (max-width:640px){ .outcome-grid{ grid-template-columns:1fr; } }
+  .close{ border-left:3px solid var(--teal); padding:2px 0 2px 18px; margin-bottom:18px; }
+  main .close p{ color:var(--ink); margin:0; }
 
-  .final{ padding:88px 0; text-align:center; border-bottom:none; }
-  .final .fq{ font-family:var(--display); font-size:clamp(20px,3vw,28px); color:var(--ink); font-weight:500; max-width:30ch; margin:0 auto 36px; line-height:1.25; }
-  .cta{ display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:14px; color:#0F0F0F; background:var(--teal); padding:14px 24px; transition:opacity .15s; }
-  .cta:hover{ opacity:0.88; }
-  .cta.ghost{ background:none; border:1px solid var(--line-strong); color:var(--dim); margin-left:12px; }
-  .cta.ghost:hover{ border-color:var(--teal); color:var(--teal); opacity:1; }
-  footer{ padding:40px 0 64px; text-align:center; font-family:var(--mono); font-size:12px; color:var(--faint); }
-  footer a{ color:var(--dim); text-decoration:underline; text-underline-offset:2px; }
-  footer a:hover{ color:var(--teal); }
+  /* lessons */
+  .lessons{ list-style:none; border-top:1px solid var(--line); }
+  .lessons li{ padding:20px 0; border-bottom:1px solid var(--line); }
+  .lessons b{ display:block; font-family:var(--display); font-size:17px; font-weight:600; letter-spacing:-0.01em; line-height:1.3; color:var(--ink); margin-bottom:6px; }
+  main .lessons p{ margin:0; }
 
-  .rv{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
-  .rv.in{ opacity:1; transform:none; }
-  @media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } }
+  /* closing */
+  main p.fq{ color:var(--ink); }
+
+  @media (max-width:760px){ .g.wide{display:none;} .g.narrow{display:block;} }
+  @media (max-width:640px){ .mods{grid-template-columns:minmax(0,1fr);} }
+  @media (max-width:560px){ .stats{grid-template-columns:1fr 1fr;} .layers>div{grid-template-columns:minmax(0,1fr);} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} #tip{transition:none;} }
 </style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div id="progress"></div>
-<nav>
-  <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
-  <div class="nav-right">
-    <div class="theme-toggle" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="system" aria-pressed="true"  title="Match system" aria-label="System theme">◐</button>
-      <button type="button" data-theme-set="light"  aria-pressed="false" title="Light"        aria-label="Light theme">☀</button>
-      <button type="button" data-theme-set="dark"   aria-pressed="false" title="Dark"         aria-label="Dark theme">☾</button>
+
+<nav class="site-nav" aria-label="Lab">
+  <div class="nav-inner">
+    <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
+    <a class="brand-lab" href="../../lab/">/ lab</a>
+    <div class="nav-right">
+      <div class="lab-nav">
+        <a href="../../lab/lattice/">Lattice</a>
+        <a href="../../designing-agentic-ai/">Agent topologies</a>
+        <a href="../../lab/skills/">Skills</a>
+        <a href="../../lab/learn/">Learn</a>
+      </div>
+      <div class="theme-toggle" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="system" aria-pressed="true" title="Match system" aria-label="System theme">◐</button>
+        <button type="button" data-theme-set="light" aria-pressed="false" title="Light" aria-label="Light theme">☀</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" title="Dark" aria-label="Dark theme">☾</button>
+      </div>
     </div>
-    <a class="back" href="https://www.hamz.ai">← back to hamz.ai</a>
   </div>
 </nav>
 
-<div class="wrap">
+<div id="tip" role="status" aria-live="polite"></div>
 
-  <header class="hero">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;">
-      <div class="eyebrow" style="margin-bottom:0;">Anonymized case study / Business aviation</div>
-      <span class="chip">Details generalized</span>
-    </div>
+<header class="hero">
+  <div class="wrap">
     <h1>A trip-feasibility engine for a business-aviation operator</h1>
-    <p class="lede">A dispatcher used to spend hours per trip checking whether a flight was even possible, across a dozen disconnected systems. I architected and led the delivery of the engine that gathers that whole picture in one place, personally building its AI reasoning layer, and kept a human in charge of every call it cannot make cleanly.</p>
-    <div class="chips">
-      <span class="chip"><b>16</b> automated checks</span>
-      <span class="chip"><b>5</b> AI-assisted, confidence-scored</span>
-      <span class="chip"><b>10+</b> data sources unified</span>
-      <span class="chip">hired and led the team</span>
+    <p class="meta">Anonymized case study · Business aviation · Details generalized</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+    <p>A dispatcher used to spend hours per trip checking whether a flight was even possible, across a dozen disconnected systems. I architected and led the delivery of the engine that gathers that whole picture in one place, built its AI reasoning layer myself, and kept a human in charge of every call it can't make cleanly.</p>
+    <div class="stats">
+      <div class="stat"><div class="big">17</div><div class="cap">automated checks per flight leg</div></div>
+      <div class="stat"><div class="big">5</div><div class="cap">AI-assisted, confidence-scored</div></div>
+      <div class="stat"><div class="big">10+</div><div class="cap">data sources unified</div></div>
+      <div class="stat"><div class="big">5</div><div class="cap">people on the team I hired and led</div></div>
     </div>
-  </header>
-
-  <!-- PROBLEM -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">01</span>The problem</div>
-    <h2>Feasibility lived in a dozen places, and in one person's head</h2>
-    <p class="lead">Before anyone could quote a private or charter trip, someone on the operations team had to assemble the entire feasibility picture by hand. Is the runway long and strong enough for this aircraft, fully loaded, wet? Are there NOTAMs closing anything? Are customs and immigration open at those hours? Is the crew inside its duty limits? Do we have permits to overfly and land?</p>
-    <p>A single trip meant hopping between maintenance records, flight planning, NOTAM feeds, security advisories, passport and visa data, and noise rules, then holding all of it in your head long enough to make a call. It was slow, it did not scale past the people who knew it cold, and the knowledge walked out the door at the end of the day.</p>
-    <div class="pile rv">
-      <div class="p">Runway strength</div>
-      <div class="p">NOTAMs</div>
-      <div class="p">Customs hours</div>
-      <div class="p">Crew duty time</div>
-      <div class="p">Immigration and visas</div>
-      <div class="p">Overflight permits</div>
-      <div class="p">Aircraft performance</div>
-      <div class="p">Maintenance status</div>
-      <div class="p">Insurance coverage</div>
-      <div class="p">Destination security</div>
-      <div class="p">Noise abatement</div>
-      <div class="p">Parking and slots</div>
-    </div>
-    <p class="pile-note">A dozen systems, checked by hand, on every trip.</p>
-  </section>
-
-  <!-- APPROACH / WHAT WAS BUILT -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">02</span>What I built</div>
-    <h2>One engine that runs 17 feasibility checks per flight leg</h2>
-    <p>I architected and led the delivery of an operations portal around a single idea: the team builds a trip, and the system runs the whole feasibility check for them, per leg, against a unified copy of every source that used to be checked by hand. Each check returns a clear status, and the ones that call for interpretation carry a confidence score so the operator knows how much to trust them.</p>
-    <p>The checks are organized into four modules. Tap through them.</p>
-
-    <div class="engine rv" id="engine">
-      <div class="engine-head" role="tablist" aria-label="Check modules">
-        <button class="mtab" role="tab" aria-selected="true" data-m="0">
-          <span class="mn">MODULE 01</span><span class="mt">Resource &amp; pre-flight readiness</span>
-        </button>
-        <button class="mtab" role="tab" aria-selected="false" data-m="1">
-          <span class="mn">MODULE 02</span><span class="mt">Regulatory &amp; compliance</span>
-        </button>
-        <button class="mtab" role="tab" aria-selected="false" data-m="2">
-          <span class="mn">MODULE 03</span><span class="mt">Airport environment</span>
-        </button>
-        <button class="mtab" role="tab" aria-selected="false" data-m="3">
-          <span class="mn">MODULE 04</span><span class="mt">Logistics &amp; support</span>
-        </button>
-      </div>
-      <div class="checks" id="checks"></div>
-      <div class="engine-foot">
-        <span><b>Status per check:</b> pass, warning, fail, incomplete, or bypassed</span>
-        <span class="legend">AI-assisted checks carry a confidence score</span>
-      </div>
-    </div>
-
-    <div class="statuses rv">
-      <span class="sc pass">PASS</span>
-      <span class="sc warnc">WARNING</span>
-      <span class="sc fail">FAIL</span>
-      <span class="sc">INCOMPLETE</span>
-      <span class="sc">BYPASSED</span>
-      <span class="sc manual">MANUAL REVIEW REQUIRED · confidence 0</span>
-    </div>
-
-    <div class="pull rv">Not knowing must always be visible, never absorbed.</div>
-  </section>
-
-  <!-- HUMAN OVERRIDE -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">03</span>The design principle</div>
-    <h2>The human stays in command, and every override is on the record</h2>
-    <p>An automated feasibility check is only trustworthy if a person can overrule it and if the system is honest about what it does not know. Both were first-class from day one.</p>
-    <p>An operator can <strong>bypass</strong> a check or <strong>force-fail</strong> it, and every change is attributed and logged. A read-only workflow history shows every field that moved, old value to new, who changed it, and why. Operations, admin, and super-admin roles see different slices of that trail by design.</p>
-
-    <div class="callout warn rv">
-      <div class="ct">When an AI check fails, it gets louder, not quieter</div>
-      <p>If an AI-assisted check cannot complete, say a source times out, the system does not crash the trip and it does not quietly wave the check through. It converts the failure into <strong>Manual Review Required, confidence zero</strong>, and the interface renders that state more prominently than a pass.</p>
-      <p style="margin-bottom:0">That is the whole safety model in one rule: a failed check can never silently look like a passed one.</p>
-    </div>
-  </section>
-
-  <!-- DELIVERY STATS -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">04</span>How it shipped</div>
-    <h2>Architected, built, and delivered into production</h2>
-    <p>Architected the system and led its delivery on Azure, personally building the AI layer (including the agents, LLM-powered reasoning workflows, AI-assisted feasibility checks, and confidence-scoring logic) while hiring and leading a five-person team through ten discovery interviews and a 15-week agile build into production. The broader system used a Next.js front end, an ASP.NET Core back end, and Azure OpenAI. It went live across multiple teams and users, handed over with a developer guide, a user manual, and an operations runbook.</p>
-  </section>
-
-  <!-- ARCHITECTURE -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">05</span>Architecture</div>
-    <h2>A hub-and-spoke over a unified copy of every source</h2>
-    <p>The operations portal sits at the center. Around it, the four check modules run as spokes, each reading from a local store that a data-ingestion engine keeps in sync with the outside sources on an hourly job, so a trip is evaluated in one place instead of ten.</p>
-    <div class="arch rv">
-      <div class="layers">
-        <div class="layer"><span class="lk">Frontend</span><span class="lv">TypeScript and React, <span>component-based UI</span></span></div>
-        <div class="layer"><span class="lk">Backend</span><span class="lv">C# and .NET, <span>REST API</span></span></div>
-        <div class="layer"><span class="lk">Data</span><span class="lv">A managed cloud database, <span>schema-migrated</span></span></div>
-        <div class="layer"><span class="lk">AI</span><span class="lv">A hosted LLM layer, <span>confidence-scored assessments</span></span></div>
-        <div class="layer"><span class="lk">Cloud</span><span class="lv">A managed cloud, <span>managed secrets and CI/CD</span></span></div>
-        <div class="layer"><span class="lk">Ingestion</span><span class="lv">Scheduled sync of 10+ sources <span>into a unified store</span></span></div>
-      </div>
-      <aside class="arch-aside">
-        <div class="cap">Hub and spoke</div>
-        <svg viewBox="0 0 200 150" aria-label="A hub-and-spoke diagram: the operations portal at the center, four check modules around it, and external sources feeding in.">
-          <g fill="#0D0D0D" stroke="#333" stroke-width="1.2">
-            <line x1="100" y1="75" x2="45" y2="30" stroke="#262626"/>
-            <line x1="100" y1="75" x2="155" y2="30" stroke="#262626"/>
-            <line x1="100" y1="75" x2="45" y2="120" stroke="#262626"/>
-            <line x1="100" y1="75" x2="155" y2="120" stroke="#262626"/>
-            <circle cx="45" cy="30" r="14"/><circle cx="155" cy="30" r="14"/>
-            <circle cx="45" cy="120" r="14"/><circle cx="155" cy="120" r="14"/>
-          </g>
-          <circle cx="100" cy="75" r="20" fill="#0D0D0D" stroke="#2BD7AF" stroke-width="1.5"/>
-          <text x="100" y="79" text-anchor="middle" fill="var(--teal)" font-family="'JetBrains Mono',monospace" font-size="9">portal</text>
-          <g fill="#7C7C76" font-family="'JetBrains Mono',monospace" font-size="7" text-anchor="middle">
-            <text x="45" y="33">M1</text><text x="155" y="33">M2</text>
-            <text x="45" y="123">M3</text><text x="155" y="123">M4</text>
-          </g>
-        </svg>
-        <p>The design questions were which sources to trust fresh and which to cache on the hourly sync.</p>
-      </aside>
-    </div>
-  </section>
-
-  <!-- OUTCOME -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">06</span>Outcome</div>
-    <h2>What changed for the operator</h2>
-    <p>The engine collapsed a manual, hours-long, dozen-system feasibility check into a single reviewed screen, with the human firmly in the loop on anything the system flags. I'll publish headline results and nothing under them. A client's cost lines, their contract terms, and the numbers behind any single check aren't mine to put on a public page.</p>
-    <div class="callout rv">
-      <div class="ct">A note on outcomes</div>
-      <p style="margin-bottom:0">What's verifiable in the build is the scope: seventeen checks across four modules, five of them AI-assisted and confidence-scored, drawing from more than ten unified data sources. Decisions return in under 30 seconds where the manual process took more than two hours, with human override and a full audit trail.</p>
-    </div>
-  </section>
-
-  <!-- WHAT I TOOK AWAY -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">07</span>What I took away</div>
-    <h2>Four things I would carry into the next build</h2>
-    <ol class="lessons rv">
-      <li><b>Sit with the people before you design anything.</b> The dispatchers carried this whole checklist in their heads. Nobody had written it down, so there was nothing to read. The discovery interviews came before a line of production code, and that is the only reason the seventeen checks match the job instead of matching my idea of the job.</li>
-      <li><b>Put wireframes in front of them while the screens are still cheap.</b> Arguing with a picture costs an afternoon. Arguing with a built feature costs a sprint, and by then everyone is defending the thing rather than the job it was for.</li>
-      <li><b>You are building for a person, not a role.</b> An operations team is not a job title, it is a handful of people who each work the problem slightly differently. Design against the individual you watched, then check the shape holds for the others. It is a slower start and it saves the rebuild.</li>
-      <li><b>Decide out loud what the machine owns and what the person keeps.</b> The hard call was never which model to use. It was which of the checks a human keeps, and where the override sits when the system is confident and wrong. Naming that early is what let the system be handed over instead of babysat.</li>
-    </ol>
-  </section>
-
-  <section class="final">
-    <div class="fq">The judgment was in deciding which checks a machine should make, and which ones a person always signs.</div>
-    <a class="cta" href="https://www.hamz.ai/designing-agentic-ai/">How I design these systems →</a>
-    <a class="cta ghost" href="https://www.hamz.ai">Back to hamz.ai</a>
-  </section>
-
 </div>
 
+<section id="problem">
+  <div class="wrap">
+    <h2>Feasibility lived in a dozen places, and in one person's head</h2>
+    <div class="prose">
+      <p>Before anyone could quote a private or charter trip, someone on the operations team had to assemble the entire feasibility picture by hand. Is the runway long and strong enough for this aircraft, fully loaded, wet? Are there <span class="term" tabindex="0" data-tt="NOTAM" data-tip="An official notice to pilots and operators about runway closures, hazards, or airspace limits.">NOTAMs</span> closing anything? Are customs and immigration open at those hours? Is the crew inside its duty limits? Do we have permits to overfly and land? Is there parking, and a takeoff or landing slot?</p>
+      <p>A single trip meant hopping between maintenance records, flight planning, NOTAM feeds, security advisories, passport and visa data, and noise rules, then holding all of it in your head long enough to make a call. It was slow, it did not scale past the people who knew it cold, and the knowledge went home with them at the end of the day.</p>
+    </div>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <h2>One engine that runs 17 feasibility checks per flight leg</h2>
+    <div class="prose">
+      <p>I architected the operations portal around a single idea: the team builds a trip, and the system runs the whole feasibility check for them, per leg, against a unified copy of every source that used to be checked by hand. Each check returns a clear status, and the ones that call for interpretation carry a confidence score so the dispatcher knows how much to trust them.</p>
+    </div>
+
+    <div class="engine" id="engine">
+      <div class="mods" id="checks">
+        <div class="mod">
+          <h3>Resource &amp; pre-flight readiness</h3>
+          <ol>
+            <li><span class="cid">01</span><div><span class="cname">Crew availability</span><span class="cdesc">Is a qualified crew free for these legs?</span></div></li>
+            <li><span class="cid">02</span><div><span class="cname">Scheduling conflicts</span><span class="cdesc">Does this trip collide with another booking?</span></div></li>
+            <li><span class="cid">03</span><div><span class="cname">Aircraft maintenance</span><span class="cdesc">Is the aircraft airworthy and clear of open work orders?</span></div></li>
+            <li><span class="cid">04</span><div><span class="cname">Aircraft performance</span><span class="cdesc">Checks runway, takeoff, and landing performance at the aircraft's loaded weight, on wet and dry runways.</span></div></li>
+          </ol>
+        </div>
+        <div class="mod">
+          <h3>Regulatory &amp; compliance</h3>
+          <ol start="5">
+            <li><span class="cid">05</span><div><span class="cname">Crew duty time</span><span class="cdesc">Applies private or commercial duty and rest limits.</span></div></li>
+            <li><span class="cid">06</span><div><span class="cname">Insurance coverage</span><span class="cdesc">Is this trip inside the policy?</span></div></li>
+            <li><span class="cid">07</span><div><span class="cname">Overflight and landing permits</span><span class="cdesc">Checks the permits needed for every country the flight crosses or lands in.</span></div></li>
+            <li><span class="cid">08</span><div><span class="cname">Customs availability</span><span class="cdesc">Are customs open at these hours?</span></div></li>
+            <li><span class="cid">09</span><div><span class="cname">Immigration check</span><span class="cdesc">Checks passports and visas for everyone aboard.</span></div></li>
+            <li><span class="cid">10</span><div><span class="cname"><span class="term" tabindex="0" data-tt="Aerodrome" data-tip="The aviation word for an airport or airfield.">Aerodrome</span> status<span class="ai">AI<span class="sr">-assisted</span></span></span><span class="cdesc">Reads and classifies raw NOTAMs.</span></div></li>
+            <li><span class="cid">11</span><div><span class="cname">Noise abatement</span><span class="cdesc">Checks curfews and noise rules at the airport.</span></div></li>
+          </ol>
+        </div>
+        <div class="mod">
+          <h3>Airport environment</h3>
+          <ol start="10">
+            <li><span class="cid">10</span><div><span class="cname">Aerodrome status</span><span class="cdesc">Shared with the compliance module.</span></div></li>
+            <li><span class="cid">12</span><div><span class="cname">Aircraft parking<span class="ai">AI<span class="sr">-assisted</span></span></span><span class="cdesc">Is there a stand (a parking spot) for this aircraft?</span></div></li>
+            <li><span class="cid">13</span><div><span class="cname">Airport suitability<span class="ai">AI<span class="sr">-assisted</span></span></span><span class="cdesc">Compares runway strength with the aircraft, and checks closures.</span></div></li>
+          </ol>
+        </div>
+        <div class="mod">
+          <h3>Logistics &amp; support</h3>
+          <ol start="14">
+            <li><span class="cid">14</span><div><span class="cname">Destination security</span><span class="cdesc">Checks medical and travel-risk advisories.</span></div></li>
+            <li><span class="cid">15</span><div><span class="cname">Special events<span class="ai">AI<span class="sr">-assisted</span></span></span><span class="cdesc">Scans for disruptive events at the destination.</span></div></li>
+            <li><span class="cid">16</span><div><span class="cname">Nav charts<span class="ai">AI<span class="sr">-assisted</span></span></span><span class="cdesc">Pulls the right approach and navigation charts.</span></div></li>
+          </ol>
+        </div>
+      </div>
+      <div class="engine-foot">
+        <div class="statuses"><span class="fl">Status per check</span><span class="sc pass">Pass</span><span class="sc warnc">Warning</span><span class="sc fail">Fail</span><span class="sc">Incomplete</span><span class="sc">Bypassed</span></div>
+        <div class="ai-key"><span class="ai" aria-hidden="true">AI</span>AI-assisted check</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="override">
+  <div class="wrap">
+    <h2>The human stays in command, and every override is on the record</h2>
+    <div class="prose">
+      <p>Not knowing must always be visible and never absorbed into a result. An automated feasibility check is only trustworthy if a person can overrule it and if the system is honest about what it does not know. I designed both in from day one.</p>
+      <p>A dispatcher can <strong>bypass</strong> a check or <strong>force-fail</strong> it, and every change is attributed and logged. A read-only workflow history shows every field that moved, old value to new, who changed it, and why. Operations, admin, and super-admin roles see different slices of that trail by design.</p>
+    </div>
+    <div class="callout">
+      <h3>When an AI check fails, it gets more prominent instead of hidden</h3>
+      <p>If an AI-assisted check can't finish (say a source times out), the system doesn't crash the trip and it doesn't quietly wave the check through. It converts the failure into <strong>Manual review required</strong> with a confidence of 0, and the interface shows that state more prominently than a pass.</p>
+      <div class="statuses" aria-hidden="true"><span class="sc manual">Manual review required · confidence 0</span><span class="sc pass">Pass</span></div>
+      <p>That is the whole safety model in one rule: a failed check can never silently look like a passed one.</p>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="wrap">
+    <h2>Architected, built, and delivered into production</h2>
+    <div class="prose">
+      <p>I architected the system and led its delivery on Azure. I built the AI layer myself (including the agents, LLM-powered reasoning workflows, AI-assisted feasibility checks, and confidence-scoring logic). At the same time I hired and led a 5-person team through 10 discovery interviews and a 15-week agile build into production. The broader system used a Next.js front end, an ASP.NET Core back end, and Azure OpenAI. The system went live across multiple teams and users, and we handed it over with a developer guide, a user manual, and an operations runbook.</p>
+    </div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="wrap">
+    <h2>A hub-and-spoke over a unified copy of every source</h2>
+    <div class="prose">
+      <p>The operations portal sits at the center. Around it, the 4 check modules run as spokes, each reading from a local store that a data-ingestion engine keeps in sync with the outside sources on an hourly job, so a trip is evaluated in one place instead of 10.</p>
+    </div>
+    <figure>
+      <svg class="g wide" viewBox="0 0 720 466" role="img" aria-label="How the engine is built. 10 or more outside sources, such as maintenance records, flight planning, NOTAMs, and visa data, feed an ingestion engine on an hourly job, and it keeps a unified local store in sync with one copy of every source. Each of the 4 check modules, which hold the 17 checks, reads from that store, and the AI-assisted checks call an LLM layer that returns confidence scores. The modules report to the operations portal at the center, where the trip is built and each leg is checked. The portal sends a status per check to the dispatcher, who reviews every trip and can override any check, and every override is logged.">
+        <defs>
+          <marker id="aw" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="arrow" d="M0,1 L9,5 L0,9 Z"/></marker>
+          <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="arrow key" d="M0,1 L9,5 L0,9 Z"/></marker>
+        </defs>
+        <g class="node ctx"><rect x="230.5" y="8.5" width="259" height="54"/><text x="360" y="27">Dispatcher</text><text class="sub" x="360" y="46">reviews every trip</text></g>
+        <path class="edge key" d="M320,120 L320,64" marker-end="url(#ak)"/>
+        <text class="elabel key" x="312" y="95" text-anchor="end">STATUS PER CHECK</text>
+        <path class="edge" d="M400,63 L400,119" marker-end="url(#aw)"/>
+        <text class="elabel" x="408" y="95">OVERRIDE, LOGGED</text>
+        <g class="node tool"><rect x="230.5" y="120.5" width="259" height="54"/><text x="360" y="140">Operations portal</text><text class="sub" x="360" y="159">builds the trip, checks each leg</text></g>
+        <path class="edge" d="M93.5,258 L300,176" marker-end="url(#aw)"/>
+        <path class="edge" d="M270.5,258 L340,176" marker-end="url(#aw)"/>
+        <path class="edge" d="M447.5,258 L380,176" marker-end="url(#aw)"/>
+        <path class="edge" d="M624.5,258 L420,176" marker-end="url(#aw)"/>
+        <g class="zone"><rect x="0.5" y="236.5" width="719" height="110"/><text x="0" y="228">4 MODULES · 17 CHECKS</text></g>
+        <g class="node tool" style="--k:.92"><rect x="10.5" y="258.5" width="166" height="68"/><text x="93.5" y="277">Resource &amp; pre-flight</text><text x="93.5" y="293">readiness</text><text class="sub" x="93.5" y="312">4 checks</text></g>
+        <g class="node tool" style="--k:.92"><rect x="187.5" y="258.5" width="166" height="68"/><text x="270.5" y="277">Regulatory &amp;</text><text x="270.5" y="293">compliance</text><text class="sub" x="270.5" y="312">7 checks</text></g>
+        <g class="node tool" style="--k:.92"><rect x="364.5" y="258.5" width="166" height="68"/><text x="447.5" y="284">Airport environment</text><text class="sub" x="447.5" y="304">3 checks</text></g>
+        <g class="node tool" style="--k:.92"><rect x="541.5" y="258.5" width="166" height="68"/><text x="624.5" y="284">Logistics &amp; support</text><text class="sub" x="624.5" y="304">3 checks</text></g>
+        <path class="edge" d="M655,347 L655,396" marker-end="url(#aw)"/>
+        <text class="elabel" x="647" y="376" text-anchor="end">AI CHECKS</text>
+        <g class="node model"><rect x="590.5" y="396.5" width="129" height="58"/><text x="655" y="416">LLM layer</text><text class="sub" x="655" y="435">confidence scores</text></g>
+        <g class="node tool"><rect x="0.5" y="388.5" width="170" height="74"/><text x="85.5" y="408">10+ outside sources</text><text class="sub" x="85.5" y="428">maintenance, flight planning,</text><text class="sub" x="85.5" y="443">NOTAMs, visas, and more</text></g>
+        <path class="edge" d="M171,425.5 L246,425.5" marker-end="url(#aw)"/>
+        <text class="elabel" x="208.5" y="415" text-anchor="middle">HOURLY JOB</text>
+        <g class="node tool"><rect x="246.5" y="396.5" width="140" height="58"/><text x="316.5" y="416">Ingestion engine</text><text class="sub" x="316.5" y="435">keeps the store in sync</text></g>
+        <path class="edge" d="M387,425.5 L410,425.5" marker-end="url(#aw)"/>
+        <g class="node tool"><rect x="410.5" y="396.5" width="160" height="58"/><text x="490.5" y="416">Unified local store</text><text class="sub" x="490.5" y="435">one copy of every source</text></g>
+        <path class="edge" d="M490.5,396 L490.5,348" marker-end="url(#aw)"/>
+        <text class="elabel" x="482" y="376" text-anchor="end">EVERY MODULE READS HERE</text>
+      </svg>
+      <svg class="g narrow" viewBox="0 0 340 728" role="img" aria-label="How the engine is built, from the top. The dispatcher gets a status per check from the operations portal and can override any check, and every override is logged. The portal gets its results from the 4 check modules, which hold the 17 checks. Every module reads from a unified local store, and the AI-assisted checks call an LLM layer that returns confidence scores. An ingestion engine keeps the store in sync with 10 or more outside sources on an hourly job.">
+        <defs>
+          <marker id="nw" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="arrow" d="M0,1 L9,5 L0,9 Z"/></marker>
+          <marker id="nk" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path class="arrow key" d="M0,1 L9,5 L0,9 Z"/></marker>
+        </defs>
+        <g class="node ctx"><rect x="40.5" y="0.5" width="259" height="54"/><text x="170" y="19">Dispatcher</text><text class="sub" x="170" y="38">reviews every trip</text></g>
+        <path class="edge key" d="M130,114 L130,56" marker-end="url(#nk)"/>
+        <text class="elabel key" x="122" y="89" text-anchor="end">STATUS PER CHECK</text>
+        <path class="edge" d="M210,55 L210,113" marker-end="url(#nw)"/>
+        <text class="elabel" x="218" y="89">OVERRIDE, LOGGED</text>
+        <g class="node tool"><rect x="40.5" y="114.5" width="259" height="54"/><text x="170" y="133">Operations portal</text><text class="sub" x="170" y="152">builds the trip, checks each leg</text></g>
+        <path class="edge" d="M170,226 L170,170" marker-end="url(#nw)"/>
+        <g class="zone"><rect x="0.5" y="226.5" width="339" height="176"/><text x="0" y="218">4 MODULES · 17 CHECKS</text></g>
+        <g class="node tool" style="--k:.88"><rect x="10.5" y="240.5" width="154" height="70"/><text x="87.5" y="261">Resource &amp;</text><text x="87.5" y="276">pre-flight readiness</text><text class="sub" x="87.5" y="295">4 checks</text></g>
+        <g class="node tool" style="--k:.88"><rect x="175.5" y="240.5" width="154" height="70"/><text x="252.5" y="261">Regulatory &amp;</text><text x="252.5" y="276">compliance</text><text class="sub" x="252.5" y="295">7 checks</text></g>
+        <g class="node tool" style="--k:.88"><rect x="10.5" y="320.5" width="154" height="70"/><text x="87.5" y="341">Airport</text><text x="87.5" y="356">environment</text><text class="sub" x="87.5" y="375">3 checks</text></g>
+        <g class="node tool" style="--k:.88"><rect x="175.5" y="320.5" width="154" height="70"/><text x="252.5" y="341">Logistics &amp;</text><text x="252.5" y="356">support</text><text class="sub" x="252.5" y="375">3 checks</text></g>
+        <path class="edge" d="M60,450 L60,404" marker-end="url(#nw)"/>
+        <text class="elabel" x="68" y="430">MODULES READ</text>
+        <path class="edge" d="M280,403 L280,450" marker-end="url(#nw)"/>
+        <text class="elabel" x="272" y="430" text-anchor="end">AI CHECKS</text>
+        <g class="node tool"><rect x="0.5" y="450.5" width="200" height="58"/><text x="100.5" y="470">Unified local store</text><text class="sub" x="100.5" y="489">one copy of every source</text></g>
+        <g class="node model"><rect x="220.5" y="450.5" width="119" height="58"/><text x="280" y="470">LLM layer</text><text class="sub" x="280" y="489">confidence scores</text></g>
+        <path class="edge" d="M100.5,560 L100.5,510" marker-end="url(#nw)"/>
+        <g class="node tool"><rect x="0.5" y="560.5" width="339" height="54"/><text x="170" y="579">Ingestion engine</text><text class="sub" x="170" y="598">keeps the store in sync</text></g>
+        <path class="edge" d="M170,668 L170,616" marker-end="url(#nw)"/>
+        <text class="elabel" x="178" y="646">HOURLY JOB</text>
+        <g class="node tool"><rect x="0.5" y="668.5" width="339" height="58"/><text x="170" y="688">10+ outside sources</text><text class="sub" x="170" y="707">maintenance, flight planning, NOTAMs, visas, and more</text></g>
+      </svg>
+      <div class="legend" aria-hidden="true"><span><i class="lc"></i>Person</span><span><i class="lm"></i>Model</span><span><i class="lt"></i>Tool or system</span></div>
+      <figcaption>The design questions were which sources to trust fresh and which to cache on the hourly sync.</figcaption>
+    </figure>
+    <dl class="layers">
+      <div><dt>Frontend</dt><dd>TypeScript and React<span>component-based UI</span></dd></div>
+      <div><dt>Backend</dt><dd>C# and .NET<span>REST API</span></dd></div>
+      <div><dt>Data</dt><dd>A managed cloud database<span>schema-migrated</span></dd></div>
+      <div><dt>AI</dt><dd>A hosted LLM layer<span>confidence-scored assessments</span></dd></div>
+      <div><dt>Cloud</dt><dd>A managed cloud<span>managed secrets and CI/CD</span></dd></div>
+      <div><dt>Ingestion</dt><dd>Scheduled sync of 10+ sources<span>into a unified store</span></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="outcome">
+  <div class="wrap">
+    <h2>What changed for the operator</h2>
+    <div class="prose">
+      <p>The engine collapsed a manual, hours-long, dozen-system feasibility check into a single reviewed screen, with the human firmly in the loop on anything the system flags. I'll publish the headline results only, because a client's cost lines, their contract terms, and the numbers behind any single check aren't mine to put on a public page.</p>
+    </div>
+    <div class="close">
+      <p>What I can verify from the build is the scope: 17 checks across 4 modules, 5 of them AI-assisted and confidence-scored, drawing from more than 10 unified data sources. Decisions come back in under 30 seconds where the manual process took more than 2 hours, with human override and a full audit trail.</p>
+    </div>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <h2>Four things I would carry into the next build</h2>
+    <ol class="lessons">
+      <li><div><b>Sit with the people before you design anything.</b><p>The dispatchers carried this whole checklist in their heads. Nobody had written it down, so there was nothing to read. The discovery interviews came before a line of production code, and that is the only reason the 17 checks match the job instead of matching my idea of the job.</p></div></li>
+      <li><div><b>Put wireframes in front of them while the screens are still cheap.</b><p>Arguing with a picture costs an afternoon. Arguing with a built feature costs a sprint, and by then everyone is defending the thing and has lost sight of the job it was for.</p></div></li>
+      <li><div><b>You are building for a person.</b><p>An operations team is a handful of people who each work the problem slightly differently, even when they share a job title. Design against the individual you watched, then check the shape holds for the others. It is a slower start but it saves the rebuild.</p></div></li>
+      <li><div><b>Decide out loud what the machine owns and what the person keeps.</b><p>The hard call was never which model to use. It was which of the checks a human keeps, and where the override sits when the system is confident and wrong. Naming that early is what let the system be handed over instead of babysat.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="close">
+  <div class="wrap">
+    <p class="fq">The judgment was in deciding which checks a machine should make and which ones a person always signs.</p>
+    <div class="back">
+      <a href="https://www.hamz.ai/designing-agentic-ai/">How I design these systems &rarr;</a> &nbsp;&middot;&nbsp; <a href="../../lab/#note-feasibility-engine">The lab note on this engine &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://www.hamz.ai">&larr; Back to hamz.ai</a>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
-  <p>hamz.ai · Hamza Malik · anonymized case study · <a href="https://www.hamz.ai">www.hamz.ai</a></p>
+  <div class="foot">
+    <span>hamz.ai · Hamza Malik · Anonymized case study</span>
+    <span>
+      <a href="https://github.com/HamzaYM">GitHub</a>
+      <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="../../builder/">Builder</a>
+      <a href="https://www.hamz.ai">hamz.ai &rarr;</a>
+    </span>
+  </div>
 </footer>
 
 <script>
 (function(){
-  "use strict";
-  var bar = document.getElementById('progress');
-  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; bar.style.width = max>0 ? (h.scrollTop/max*100)+'%' : '0%'; }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  var rvs = document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:0.12});
-    rvs.forEach(function(e){ io.observe(e); });
-  } else { rvs.forEach(function(e){ e.classList.add('in'); }); }
-
-  var MODULES = [
-    [
-      {id:'01', name:'Crew availability', desc:'Is a qualified crew free for these legs?'},
-      {id:'02', name:'Scheduling conflicts', desc:'Does this trip collide with another booking?'},
-      {id:'03', name:'Aircraft maintenance', desc:'Is the tail airworthy and clear of open work orders?'},
-      {id:'04', name:'Aircraft performance', desc:'Runway, takeoff and landing, wet and dry, at weight.'}
-    ],
-    [
-      {id:'05', name:'Crew duty time', desc:'Private versus commercial duty and rest limits.'},
-      {id:'06', name:'Insurance coverage', desc:'Is this trip inside the policy?'},
-      {id:'07', name:'Overflight and landing permits', desc:'Every transit country, mapped.'},
-      {id:'08', name:'Customs availability', desc:'Are customs open at these hours?'},
-      {id:'09', name:'Immigration check', desc:'Passports and visas for everyone aboard.'},
-      {id:'10', name:'Aerodrome status', ai:true, desc:'Reads and classifies raw NOTAMs.'},
-      {id:'11', name:'Noise abatement', desc:'Curfews and noise rules at the airport.'}
-    ],
-    [
-      {id:'10', name:'Aerodrome status', ai:true, desc:'Shared with the compliance module.'},
-      {id:'12', name:'Aircraft parking', ai:true, desc:'Is there a stand for this aircraft?'},
-      {id:'13', name:'Airport suitability', ai:true, desc:'Runway strength versus the aircraft, plus closures.'}
-    ],
-    [
-      {id:'14', name:'Destination security', desc:'Medical and travel-risk advisories.'},
-      {id:'15', name:'Special events', ai:true, desc:'Scans for disruptive events at the destination.'},
-      {id:'16', name:'Nav charts', ai:true, desc:'Pulls the right approach and navigation charts.'}
-    ]
-  ];
-  var checksEl = document.getElementById('checks');
-  function renderModule(i){
-    checksEl.innerHTML = MODULES[i].map(function(c){
-      return '<div class="check"><span class="cid">'+c.id+'</span><div><span class="cname">'+c.name+(c.ai?'<span class="ai">AI</span>':'')+'</span><div class="cdesc">'+c.desc+'</div></div></div>';
-    }).join('');
-  }
-  var mtabs = Array.prototype.slice.call(document.querySelectorAll('.mtab'));
-  mtabs.forEach(function(b){
-    function sel(){ mtabs.forEach(function(o){ o.setAttribute('aria-selected', o===b?'true':'false'); }); renderModule(parseInt(b.dataset.m,10)); }
-    b.addEventListener('click', sel);
-    b.addEventListener('mouseenter', sel);
-  });
-  renderModule(0);
-})();
-(function(){
+  /* theme toggle, same as the lab */
   var root=document.documentElement;
-  var btns=Array.prototype.slice.call(document.querySelectorAll('.theme-toggle button'));
+  var btns=[].slice.call(document.querySelectorAll('.theme-toggle button'));
   function cur(){try{return localStorage.getItem('hamz-theme')||'system';}catch(e){return 'system';}}
-  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.themeSet===v?'true':'false');});}
-  function apply(v){
-    if(v==='light'||v==='dark'){root.setAttribute('data-theme',v);}
-    else{root.removeAttribute('data-theme');}
+  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===v?'true':'false');});}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.themeSet;
+    if(v==='light'||v==='dark')root.setAttribute('data-theme',v);else root.removeAttribute('data-theme');
     try{localStorage.setItem('hamz-theme',v);}catch(e){}
     paint(v);
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.themeSet);});});
+  });});
   paint(cur());
+
+  /* reading progress */
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* one tooltip for everything with data-tip: hover, focus, or tap */
+  var tip=document.getElementById('tip'),pinned=null;
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function show(el,x,y){
+    var tt=el.getAttribute('data-tt');
+    tip.innerHTML=(tt?'<span class="tt">'+esc(tt)+'</span>':'')+esc(el.getAttribute('data-tip'));
+    tip.classList.add('show');
+    var r=tip.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,l=x+14,t=y+16;
+    if(l+r.width+10>vw)l=x-r.width-14; if(l<8)l=8;
+    if(t+r.height+10>vh)t=y-r.height-14; if(t<8)t=8;
+    tip.style.left=l+'px';tip.style.top=t+'px';
+  }
+  function hide(){tip.classList.remove('show');pinned=null;}
+  function target(e){return e.target.closest?e.target.closest('[data-tip]'):null;}
+  document.addEventListener('mousemove',function(e){if(pinned)return;var el=target(e);if(el)show(el,e.clientX,e.clientY);else tip.classList.remove('show');},{passive:true});
+  document.addEventListener('focusin',function(e){var el=target(e);if(!el)return;var b=el.getBoundingClientRect();show(el,b.left+b.width/2,b.bottom-6);});
+  document.addEventListener('focusout',function(){if(!pinned)tip.classList.remove('show');});
+  document.addEventListener('click',function(e){var el=target(e);if(el){pinned=null;show(el,e.clientX,e.clientY);pinned=el;}else hide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+  addEventListener('scroll',function(){if(!pinned)tip.classList.remove('show');},{passive:true});
 })();
 </script>
 </body>

@@ -2,384 +2,446 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A CRM that stopped being a database and started acting - hamz.ai</title>
-<meta name="description" content="An anonymized case study. A capital-markets advisory firm tracked roughly 7,000 companies in a Dynamics 365 environment that stored everything and acted on nothing. I built company-event automation where triggers cannot silently expire, and AI-drafted outreach behind explicit human approval.">
+<script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
+<title>A CRM that stopped being a database and started acting · hamz.ai</title>
+<link rel="canonical" href="https://www.hamz.ai/work/advisory-overnight/">
+<meta name="description" content="An anonymized case study. A capital-markets advisory firm tracked roughly 7,000 companies in a Dynamics 365 environment that stored everything and acted on nothing. I built company-event automation where triggers cannot silently expire, and AI-drafted outreach that waits behind explicit human approval.">
+<meta property="og:type" content="article">
 <meta property="og:title" content="A CRM that stopped being a database and started acting">
 <meta property="og:description" content="An anonymized case study. Company events get owners and deadlines that cannot silently expire, and AI-drafted outreach waits behind explicit human approval.">
-<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.hamz.ai/work/advisory-overnight/">
+<meta property="og:site_name" content="hamz.ai">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAMAAADU9GbKAAAAA1BMVEUq2K/E9YyxAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
     --line:#262626; --line-strong:#333333;
-    --ink:#F2F2F0; --dim:#9A9A94; --faint:#7C7C76;
-    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-tint:rgba(43,215,175,0.08); --teal-loud:#2BD7AF;
-    --nav-bg:rgba(15,15,15,0.82);
-    --display:"Space Grotesk", system-ui, sans-serif;
-    --sans:"Inter", system-ui, -apple-system, sans-serif;
-    --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
-    --max:1080px;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-loud:#2BD7AF;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    /* diagram roles: model / person and context / tools and software */
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --slide:#FAF9F5;
   }
   @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
-    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
-    --nav-bg:rgba(247,245,242,0.82);
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
   } }
+  :root[data-theme="dark"]{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58;
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+  }
   :root[data-theme="light"]{
-    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
-    --nav-bg:rgba(247,245,242,0.82);
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
   }
-  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-  html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
-  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:17px; line-height:1.6; letter-spacing:-0.01em; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  ::selection{ background:var(--teal-loud); color:#0F0F0F; }
-  h1,h2,h3,h4{ font-family:var(--display); color:var(--ink); font-weight:500; letter-spacing:-0.02em; line-height:1.08; }
+  *{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
+        -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2{ font-family:var(--display); }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
   a{ color:var(--teal); text-decoration:none; }
-  strong{ color:var(--ink); font-weight:500; }
-  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
-  .mono{ font-family:var(--mono); }
+  a:hover{ text-decoration:underline; }
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  code{ font-family:var(--mono); font-size:.88em; color:var(--ink); }
+  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; }
 
-  nav{ position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding:15px 28px; background:var(--nav-bg); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-  nav .brand{ font-family:var(--mono); font-size:13px; color:var(--ink); }
-  nav .brand b{ color:var(--teal); font-weight:500; }
-  nav .nav-right{ margin-left:auto; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  nav .back{ font-family:var(--mono); font-size:12px; color:var(--dim); }
-  nav .back:hover{ color:var(--teal); }
+  nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
+  nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
+  nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+  @media (max-width:640px){ nav.site-nav{ position:static; } }
+  .lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+  .lab-nav a:hover{ color:var(--teal); text-decoration:none; }
   .theme-toggle{ display:flex; border:1px solid var(--line); }
-  .theme-toggle button{ background:none; border:none; border-right:1px solid var(--line); color:var(--faint);
-       font-family:var(--sans); font-size:13px; line-height:1; padding:7px 10px; cursor:pointer; transition:color .15s,background .15s; }
-  .theme-toggle button:last-child{ border-right:none; }
-  .theme-toggle button:hover{ color:var(--dim); }
-  .theme-toggle button[aria-pressed="true"]{ background:var(--teal-loud); color:#0F0F0F; }
-  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; transition:width .1s linear; }
+  .theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+  .theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
 
-  .hero{ padding:88px 0 60px; border-bottom:1px solid var(--line); }
-  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:22px; }
-  .hero h1{ font-size:clamp(34px,6vw,62px); line-height:1.02; margin-bottom:26px; font-weight:600; max-width:18ch; }
-  .hero .lede{ font-size:clamp(18px,2.3vw,22px); color:var(--dim); line-height:1.5; }
-  .chips{ margin-top:38px; display:flex; flex-wrap:wrap; gap:10px; }
-  .chip{ font-family:var(--mono); font-size:11px; letter-spacing:0.04em; color:var(--dim); border:1px solid var(--line); padding:8px 12px; background:var(--raised); }
-  .chip b{ color:var(--teal); font-weight:500; }
+  header.hero{ padding:64px 0 8px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+  .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  main{ padding:36px 0 96px; }
+  main p{ margin-bottom:18px; color:var(--dim); }
+  main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
 
-  section{ padding:76px 0; border-bottom:1px solid var(--line); }
-  .sec-eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:16px; }
-  .sec-eyebrow .num{ color:var(--faint); margin-right:10px; }
-  section h2{ font-size:clamp(26px,4vw,40px); margin-bottom:24px; max-width:22ch; }
-  section h3{ font-size:20px; margin:0 0 12px; }
-  section p{ margin-bottom:20px; color:var(--ink); }
-  section p:last-child{ margin-bottom:0; }
-  .lead{ font-size:20px; color:var(--ink); }
+  /* figures */
+  figure{ margin:28px 0 30px; }
+  figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-size:14px; line-height:1.5; color:var(--dim); }
+  .takeaway{ border-left:3px solid var(--teal); padding:2px 0 2px 18px; color:var(--ink); }
+  .back{ margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+  footer{ border-top:1px solid var(--line); padding:24px 0; }
+  .foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+         font-family:var(--mono); font-size:12px; color:var(--faint); }
+  .foot a{ color:var(--faint); margin-left:14px; }
+  .foot a:hover{ color:var(--teal); }
+  @media (max-width:560px){ .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; } }
 
-  .pull{ margin:40px 0; padding:4px 0 4px 28px; border-left:2px solid var(--teal); font-family:var(--display); font-size:clamp(22px,3.2vw,30px); line-height:1.25; color:var(--ink); font-weight:500; letter-spacing:-0.02em; }
+  strong{ font-weight:600; }
+  ::selection{ background:var(--teal-loud); color:#0F0F0F; }
+  [id]{ scroll-margin-top:80px; }
+  main h3{ font-family:var(--display); font-size:17px; font-weight:600; line-height:1.3; letter-spacing:-0.01em; color:var(--ink); }
 
-  /* scattered-sources problem */
-  .pile{ margin-top:36px; display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
-  .pile .p{ background:var(--raised); padding:16px 18px; font-family:var(--mono); font-size:12px; color:var(--dim); display:flex; align-items:center; gap:10px; }
-  .pile .p::before{ content:""; width:6px; height:6px; background:var(--faint); flex-shrink:0; }
-  .pile-note{ margin-top:18px; font-family:var(--mono); font-size:13px; color:var(--faint); }
+  /* tooltip */
+  #tip{position:fixed;z-index:300;max-width:300px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease;}
+  #tip.show{opacity:1;transform:none;}
+  #tip .tt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#05705B;display:block;margin-bottom:5px;}
+  @media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #tip .tt{color:#2BD7AF;}}
+  :root[data-theme="light"] #tip .tt{color:#2BD7AF;}
 
-  /* pipeline */
-  .pipe{ margin-top:36px; }
-  .pipe-flow{ display:grid; grid-template-columns:0.8fr auto 1.4fr auto 0.9fr; align-items:stretch; gap:0; border:1px solid var(--line); background:var(--raised); }
-  .pipe-stage{ padding:22px 20px; }
-  .pipe-stage .pn{ font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:0.06em; margin-bottom:10px; }
-  .pipe-stage .ph{ font-size:16px; color:var(--ink); font-family:var(--display); font-weight:500; margin-bottom:6px; line-height:1.2; }
-  .pipe-stage .pd{ font-size:13px; color:var(--faint); }
-  .pipe-arrow{ display:flex; align-items:center; justify-content:center; color:var(--teal); font-family:var(--mono); background:var(--bg); padding:0 10px; }
-  .pipe-outs{ display:flex; flex-direction:column; gap:1px; background:var(--line); }
-  .pipe-out{ background:var(--raised); padding:10px 12px; font-size:13px; color:var(--dim); display:flex; align-items:center; gap:10px; }
-  .pipe-out .oi{ font-family:var(--mono); font-size:10px; color:var(--teal); }
-  .pipe-gate{ background:var(--teal-tint); }
-  .pipe-gate .ph{ color:var(--teal); }
-  @media (max-width:820px){
-    .pipe-flow{ grid-template-columns:1fr; }
-    .pipe-arrow{ padding:8px 0; transform:rotate(90deg); }
-  }
+  /* key numbers, a quiet row after the opening paragraph */
+  .stats{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px 24px; margin:28px 0 0; }
+  .stat .big{ font-family:var(--display); font-size:28px; font-weight:600; line-height:1.1; letter-spacing:-0.02em; color:var(--ink); }
+  .stat .cap{ font-size:14px; line-height:1.45; color:var(--dim); margin-top:6px; }
 
-  /* business chain */
-  .chain-strip{ display:inline-block; margin:0 0 26px; padding:9px 14px; border:1px solid var(--line); background:var(--raised);
-    font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:var(--dim); line-height:1.7; }
-  .chain-strip b{ color:var(--teal); font-weight:400; }
-  .step-kicker{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); margin-bottom:8px; }
+  /* hairline rows: principles, phases, stack */
+  .rows{ list-style:none; border-top:1px solid var(--line); margin:28px 0 30px; }
+  .rows>li{ display:grid; gap:4px 20px; padding:12px 0; border-bottom:1px solid var(--line); }
+  main .rows p{ margin:0; }
+  .rules h3{ margin-bottom:2px; }
+  .phases>li{ grid-template-columns:minmax(0,240px) minmax(0,1fr); }
+  .layers>li{ grid-template-columns:120px minmax(0,1fr); }
+  .layers .lk{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); padding-top:3px; }
+  .layers b{ font-weight:500; color:var(--ink); }
 
-  .callout{ margin-top:32px; border:1px solid var(--line); border-left:2px solid var(--teal); background:var(--raised); padding:24px 26px; }
-  .callout .ct{ font-family:var(--mono); font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); margin-bottom:12px; }
-  .callout p{ font-size:15px; margin-bottom:14px; }
-  .callout p:last-child{ margin-bottom:0; }
+  /* the figure: same colour roles as the lab */
+  .g{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible;}
+  .g .zone rect{fill:none;stroke:var(--shell);stroke-dasharray:4 4;}
+  .g .zone text{font-family:var(--mono);font-weight:500;font-size:10.2px;letter-spacing:.08em;text-transform:uppercase;fill:var(--fig-dim);}
+  .g .edge{fill:none;stroke:var(--edge);stroke-width:1.5;}
+  .g .edge.key{stroke:var(--teal);}
+  .g .mk{fill:var(--edge);}
+  .g .mk.key{fill:var(--teal);}
+  .g .pulse{fill:var(--fig-dim);}
+  .g .pulse.key{fill:var(--teal);}
+  .g .node rect{stroke-width:1.2;}
+  .g .node.model rect{fill:var(--mod-f);stroke:var(--mod-s);}
+  .g .node.ctx rect{fill:var(--ctx-f);stroke:var(--ctx-s);}
+  .g .node.tool rect{fill:var(--tool-f);stroke:var(--tool-s);}
+  .g .node.frame rect{fill:var(--bg);stroke:var(--shell);}
+  .g .node text{font-family:var(--display);font-weight:600;font-size:13.5px;fill:var(--fig-ink);text-anchor:middle;dominant-baseline:central;}
+  .g .node .sub{font-family:var(--sans);font-weight:400;font-size:11px;fill:var(--fig-dim);}
+  .g.wide .node .sub{font-size:10.5px;}
+  .g [data-tip]{cursor:help;outline:none;}
+  .g .node[data-tip]:hover rect,.g .node[data-tip]:focus rect{stroke-width:2.4;}
+  .g.narrow{display:none;max-width:420px;}
+  .legend{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:14px;line-height:1.5;color:var(--dim);}
+  .legend span{display:inline-flex;align-items:center;gap:8px;}
+  .legend i{width:10px;height:10px;display:inline-block;}
+  .legend .lm{background:var(--mod-f);border:1px solid var(--mod-s);}
+  .legend .lc{background:var(--ctx-f);border:1px solid var(--ctx-s);}
+  .legend .lt{background:var(--tool-f);border:1px solid var(--tool-s);}
 
-  /* invariants */
-  .invariants{ margin-top:36px; border:1px solid var(--line); }
-  .inv{ display:flex; gap:18px; padding:20px 22px; border-bottom:1px solid var(--line); background:var(--raised); transition:background .18s; }
-  .inv:last-child{ border-bottom:none; }
-  .inv:hover{ background:var(--hover); }
-  .inv .ii{ font-family:var(--mono); font-size:12px; color:var(--teal); flex-shrink:0; padding-top:3px; width:28px; }
-  .inv .it{ font-size:16px; color:var(--ink); font-family:var(--display); font-weight:500; margin-bottom:5px; }
-  .inv .id{ font-size:14px; color:var(--dim); }
-
-  /* stat row */
-  .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:36px; }
-  .stat{ background:var(--raised); padding:24px 20px; }
-  .stat .sv{ font-family:var(--display); font-size:32px; color:var(--teal); font-weight:600; line-height:1; margin-bottom:10px; letter-spacing:-0.03em; }
-  .stat .sl{ font-family:var(--mono); font-size:11px; color:var(--faint); line-height:1.5; letter-spacing:0.02em; }
-
-  /* architecture layers */
-  .layers{ margin-top:36px; border:1px solid var(--line); }
-  .layer{ display:flex; align-items:baseline; gap:16px; padding:16px 20px; border-bottom:1px solid var(--line); background:var(--raised); }
-  .layer:last-child{ border-bottom:none; }
-  .layer .lk{ font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--faint); width:110px; flex-shrink:0; }
-  .layer .lv{ font-size:14px; color:var(--ink); }
-  .layer .lv span{ color:var(--faint); }
-
-  /* outcome */
-  .outcome-hero{ margin-top:12px; border:1px solid var(--line); background:var(--raised); padding:36px 30px; display:flex; flex-wrap:wrap; align-items:center; gap:30px; }
-  .outcome-hero .big{ font-family:var(--display); font-size:clamp(48px,9vw,84px); color:var(--teal); font-weight:600; line-height:0.9; letter-spacing:-0.04em; }
-  .outcome-hero .oc-text{ flex:1; min-width:240px; }
-  .outcome-hero .oc-text .l{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; text-transform:uppercase; color:var(--faint); margin-bottom:10px; }
-  .outcome-hero .oc-text p{ font-size:15px; color:var(--dim); margin:0; }
-  .mult{ margin-top:20px; }
-  .tbar{ margin:32px 0 0; }
-  .tbar figcaption{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--faint); margin-bottom:12px; }
-  .tbar svg{ display:block; width:100%; height:auto; max-width:640px; }
-  .lessons{ list-style:none; counter-reset:l; margin-top:28px; }
-  .lessons li{ counter-increment:l; position:relative; padding:0 0 0 42px; margin-bottom:22px; color:var(--dim); }
-  .lessons li::before{ content:counter(l,decimal-leading-zero); position:absolute; left:0; top:2px; font-family:var(--mono); font-size:12px; color:var(--teal); }
-  .lessons b{ color:var(--ink); font-weight:500; }
-  .basis{ margin-top:24px; font-family:var(--mono); font-size:12px; line-height:1.7; color:var(--faint); border-left:1px solid var(--line-strong); padding-left:16px; }
-  .basis b{ color:var(--dim); font-weight:500; }
-
-  .final{ padding:88px 0; text-align:center; border-bottom:none; }
-  .final .fq{ font-family:var(--display); font-size:clamp(20px,3vw,28px); color:var(--ink); font-weight:500; max-width:30ch; margin:0 auto 36px; line-height:1.25; }
-  .cta{ display:inline-flex; align-items:center; gap:10px; font-family:var(--mono); font-size:14px; color:#0F0F0F; background:var(--teal-loud); padding:14px 24px; transition:opacity .15s; }
-  .cta:hover{ opacity:0.88; }
-  .cta.ghost{ background:none; border:1px solid var(--line-strong); color:var(--dim); margin-left:12px; }
-  .cta.ghost:hover{ border-color:var(--teal); color:var(--teal); opacity:1; }
-  footer{ padding:40px 0 64px; text-align:center; font-family:var(--mono); font-size:12px; color:var(--faint); }
-  footer a{ color:var(--dim); }
-  footer a:hover{ color:var(--teal); }
-
-  .rv{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
-  .rv.in{ opacity:1; transform:none; }
-  @media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } }
+  @media (max-width:760px){ .g.wide{display:none;} .g.narrow{display:block;} .phases>li{grid-template-columns:minmax(0,1fr);} }
+  @media (max-width:560px){ .stats{grid-template-columns:1fr 1fr;} .layers>li{grid-template-columns:minmax(0,1fr);} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} #tip{transition:none;} .g .pulse{display:none;} }
 </style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 <div id="progress"></div>
-<nav>
-  <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
-  <div class="nav-right">
-    <div class="theme-toggle" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="system" aria-pressed="true"  title="Match system" aria-label="System theme">◐</button>
-      <button type="button" data-theme-set="light"  aria-pressed="false" title="Light"        aria-label="Light theme">☀</button>
-      <button type="button" data-theme-set="dark"   aria-pressed="false" title="Dark"         aria-label="Dark theme">☾</button>
+
+<nav class="site-nav" aria-label="Lab">
+  <div class="nav-inner">
+    <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
+    <a class="brand-lab" href="../../lab/">/ lab</a>
+    <div class="nav-right">
+      <div class="lab-nav">
+        <a href="../../lab/lattice/">Lattice</a>
+        <a href="../../designing-agentic-ai/">Agent topologies</a>
+        <a href="../../lab/skills/">Skills</a>
+        <a href="../../lab/learn/">Learn</a>
+      </div>
+      <div class="theme-toggle" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="system" aria-pressed="true" title="Match system" aria-label="System theme">◐</button>
+        <button type="button" data-theme-set="light" aria-pressed="false" title="Light" aria-label="Light theme">☀</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" title="Dark" aria-label="Dark theme">☾</button>
+      </div>
     </div>
-    <a class="back" href="https://www.hamz.ai">← back to hamz.ai</a>
   </div>
 </nav>
 
-<div class="wrap">
+<div id="tip" role="status" aria-live="polite"></div>
 
-  <header class="hero">
-    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;">
-      <div class="eyebrow" style="margin-bottom:0;">Anonymized case study / Capital markets</div>
-      <span class="chip">Details generalized</span>
-    </div>
+<header class="hero">
+  <div class="wrap">
     <h1>The CRM stopped being a database and started acting</h1>
-    <p class="lede">An independent capital-markets advisory firm helps public companies increase their market valuation. Its business-development team tracks roughly 7,000 companies in Dynamics 365, and the moments that matter, an acquisition, an earnings event, kept surfacing weeks after the best pitch window had closed. I made the CRM act on those moments: every event gets an owner and a deadline that cannot silently expire, and AI-drafted outreach waits behind explicit human approval.</p>
-    <div class="chips">
-      <span class="chip"><b>~7,000</b> tracked companies</span>
-      <span class="chip"><b>3</b>-person BD team, plus the CEO and partners</span>
-      <span class="chip">events <b>cannot silently expire</b></span>
-      <span class="chip">AI drafts, <b>humans approve</b></span>
-      <span class="chip"><b>7</b> phases delivered</span>
+    <p class="meta">Anonymized case study · Capital markets · Details generalized</p>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+    <p>An independent capital-markets advisory firm helps public companies increase their market valuation. Its business-development (BD) team tracks roughly 7,000 companies in Dynamics 365 (Microsoft's CRM). The moments that matter, like an acquisition or an earnings event, kept surfacing weeks after the best pitch window had closed. I made the CRM act on those moments: every event gets an owner and a deadline that cannot silently expire, and AI-drafted outreach waits behind explicit human approval.</p>
+    <div class="stats">
+      <div class="stat"><div class="big">~7,000</div><div class="cap">companies tracked in one Dynamics 365 environment</div></div>
+      <div class="stat"><div class="big">3</div><div class="cap">full-time BD people, plus the CEO and partners who pitch</div></div>
+      <div class="stat"><div class="big">0</div><div class="cap">automation in the environment before the engagement</div></div>
+      <div class="stat"><div class="big">7 / 7</div><div class="cap">phases on the roadmap, delivered</div></div>
     </div>
-  </header>
-
-  <!-- PROBLEM -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">01</span>The problem</div>
-    <h2>A CRM that stored everything and acted on nothing</h2>
-    <p class="lead">Three full-time BD people, plus a CEO and partners who actively pitch, track roughly 7,000 companies in a Dynamics 365 Sales Hub environment. It had been heavily customized over several years by one person, with no formal documentation and zero automation. The data went in. Nothing ever came back out at the right moment.</p>
-    <p>The cost showed up as missed triggers. A prospect makes an acquisition or reports earnings, and the team hears about it weeks later, after the moment when a pitch would have landed. Around that sat manual everything: emails logged by hand, meeting notes typed up by hand, market data uploaded by hand with the columns matched one at a time. People ran consumer AI chatbots on the side and pasted the results into emails, where nothing was stored and nothing could be reused.</p>
-    <div class="pile rv">
-      <div class="p">Triggers heard about weeks late</div>
-      <div class="p">Emails logged by hand</div>
-      <div class="p">Meeting notes typed by hand</div>
-      <div class="p">Market data uploaded by hand</div>
-      <div class="p">Columns matched one at a time</div>
-      <div class="p">Chatbot output pasted into email</div>
-    </div>
-    <p class="pile-note">One person's undocumented customizations, zero automation, and a team working around all of it.</p>
-  </section>
-
-  <!-- APPROACH + PRINCIPLES -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">02</span>The approach</div>
-    <h2>Discovery first: know the environment before automating it</h2>
-    <p class="lead">You cannot safely automate a system nobody has mapped. Before building anything, I inventoried every custom table, field, workflow, Power Automate flow, plugin, and integration in the environment, and shadowed the BD team through their real day-to-day rather than the workflow as anyone described it from memory.</p>
-    <p>From that came the ground rules: data-freshness standards, clear ownership of each record type, and baseline follow-up metrics captured before any automation existed, so later improvement claims would have something real to stand on. The client and I also agreed on the design principles up front, and every later decision was checked against them.</p>
-    <div class="invariants rv">
-      <div class="inv"><div class="ii">01</div><div><div class="it">Automation reduces friction, never adds administrative burden</div><div class="id">If a change makes the team do more admin than before, it does not ship.</div></div></div>
-      <div class="inv"><div class="ii">02</div><div><div class="it">AI drafts and synthesizes, humans keep final judgment</div><div class="id">The AI assists with drafting and synthesis. Approval, and the decision to send, stays with a person.</div></div></div>
-      <div class="inv"><div class="ii">03</div><div><div class="it">Data freshness matters more than data completeness</div><div class="id">A current record the team trusts beats a full record nobody believes. Staleness is treated as a defect.</div></div></div>
-      <div class="inv"><div class="ii">04</div><div><div class="it">The right action, obvious at the right time</div><div class="id">The system's job is to put the next step in front of the right person while the moment is still open.</div></div></div>
-      <div class="inv"><div class="ii">05</div><div><div class="it">Incremental, with value early</div><div class="id">Each phase had to be useful on its own before the next one started.</div></div></div>
-    </div>
-  </section>
-
-  <!-- WHAT WAS BUILT: PIPELINE -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">03</span>What I built</div>
-    <h2>Events get owners, owners get drafts, nothing expires quietly</h2>
-    <div class="chain-strip">event <b>&rarr;</b> accountable owner <b>&rarr;</b> fresh context <b>&rarr;</b> drafted action <b>&rarr;</b> human approval</div>
-    <div class="step-kicker">accountable owner</div>
-    <p>The core of the build is a standardized Company Event table: earnings releases, investor days, and management changes, populated by FactSet imports and manual inputs. When an event lands, automation assigns an owner, sets a status, and notifies on upcoming and overdue events. An event cannot silently expire. It is either acted on or explicitly closed, and the record shows which.</p>
-
-    <div class="pipe rv">
-      <div class="pipe-flow">
-        <div class="pipe-stage">
-          <div class="pn">INPUT</div>
-          <div class="ph">A company event lands</div>
-          <div class="pd">Earnings release, investor day, or management change, from FactSet imports or manual entry.</div>
-        </div>
-        <div class="pipe-arrow">→</div>
-        <div class="pipe-stage">
-          <div class="pn">AUTOMATION</div>
-          <div class="ph">The system acts</div>
-          <div class="pipe-outs" style="margin-top:12px">
-            <div class="pipe-out"><span class="oi">A</span> Assigns an owner, sets a status</div>
-            <div class="pipe-out"><span class="oi">B</span> Notifies on upcoming and overdue events</div>
-            <div class="pipe-out"><span class="oi">C</span> Files documents in SharePoint, extracts usable text</div>
-            <div class="pipe-out"><span class="oi">D</span> Pulls the latest structured meeting insight</div>
-            <div class="pipe-out"><span class="oi">E</span> Drafts outreach for the trigger type</div>
-          </div>
-        </div>
-        <div class="pipe-arrow">→</div>
-        <div class="pipe-stage pipe-gate">
-          <div class="pn">THE GATE</div>
-          <div class="ph">Human review</div>
-          <div class="pd">Nothing sends without explicit approval. The event closes with an action or an explicit decision, never by timing out.</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="step-kicker" style="margin-top:28px">fresh context &rarr; drafted action</div>
-    <p>Around the event flow sit the pieces that make the drafts worth reading. Meetings produce a structured Meeting Insight record, linked to the appointment and its tasks: a summary, key themes, personalization cues, and next steps, with automated prompts to refresh insights that have gone stale. Introductory meetings generate follow-up tasks automatically, with service-level expectations, escalation rules, and tracked completion and outcomes. The outreach drafts are assembled from those insights, the extracted document text, and selected marketing modules, with different templates and prompting logic per trigger type.</p>
-
-    <div class="pull rv">The event gets an owner. The owner gets a draft. Nothing sends itself.</div>
-  </section>
-
-  <!-- ROADMAP -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">04</span>The roadmap</div>
-    <h2>Seven phases, each useful before the next started</h2>
-    <p>The work was scoped as seven phases, ordered so that every phase delivered something the team used before the next one began. All seven shipped.</p>
-    <ol class="lessons rv">
-      <li><b>Discovery and foundation.</b> Full environment inventory, the BD workflow documented end to end from real examples, data-freshness standards, and baseline follow-up metrics.</li>
-      <li><b>Company-event and trigger automation.</b> The standardized Company Event table, fed by FactSet imports and manual inputs, with owners, statuses, notifications, and no silent expiry.</li>
-      <li><b>Document management and content automation.</b> Standardized SharePoint storage linked to accounts and events, required metadata at upload, and automated extraction of usable text from earnings releases for downstream AI and reporting.</li>
-      <li><b>Meeting-insight structuring.</b> A structured Meeting Insight record linked to appointments and tasks: summaries, key themes, personalization cues, next steps, with automated prompts to refresh stale insights.</li>
-      <li><b>Follow-up automation.</b> Automatic follow-up tasks after introductory meetings, service-level expectations, escalation rules, and tracked completion and outcomes.</li>
-      <li><b>AI-drafted outreach.</b> Follow-up emails drafted from structured meeting insights, extracted document content, and selected marketing modules, with different templates and prompting logic per trigger type, behind human review and approval.</li>
-      <li><b>Measurement and continuous improvement.</b> Automation adoption, follow-up timing, draft usage and edit rates, and conversion outcomes tracked, with rules, templates, and prompts refined against observed performance.</li>
-    </ol>
-  </section>
-
-  <!-- THE STACK -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">05</span>The stack</div>
-    <h2>Built inside the client's own environment</h2>
-    <p>Nothing here is a separate app the team has to remember to open. The build lives where the work already happens: the tables, flows, and documents the BD team touches every day.</p>
-    <div class="stats rv">
-      <div class="stat"><div class="sv">~7,000</div><div class="sl">companies tracked in one Dynamics 365 environment</div></div>
-      <div class="stat"><div class="sv">3</div><div class="sl">full-time BD people, plus the CEO and partners who pitch</div></div>
-      <div class="stat"><div class="sv">7</div><div class="sl">phases scoped, seven delivered</div></div>
-      <div class="stat"><div class="sv">0</div><div class="sl">automation in the environment before the engagement</div></div>
-    </div>
-    <div class="layers rv">
-      <div class="layer"><span class="lk">Platform</span><span class="lv">Dynamics 365 Sales Hub, <span>custom tables, fields, workflows, plugins</span></span></div>
-      <div class="layer"><span class="lk">Automation</span><span class="lv">Power Automate, <span>ownership, statuses, notifications, escalation</span></span></div>
-      <div class="layer"><span class="lk">Market data</span><span class="lv">FactSet imports, <span>into the standardized Company Event table</span></span></div>
-      <div class="layer"><span class="lk">Documents</span><span class="lv">SharePoint, <span>linked to accounts and events, metadata required at upload</span></span></div>
-      <div class="layer"><span class="lk">AI drafting</span><span class="lv">per-trigger templates and prompts, <span>human approval before anything sends</span></span></div>
-    </div>
-  </section>
-
-  <!-- OUTCOME -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">06</span>Outcome</div>
-    <h2>The roadmap shipped, and the measurement shipped with it</h2>
-    <p>Every phase on the roadmap was delivered, along with work beyond it. Triggers that previously surfaced weeks late are now captured as records with an owner and a deadline. Outreach that used to start from a blank page, or from a chatbot window nobody could audit, now starts from a reviewed draft built on stored, structured records.</p>
-    <div class="outcome-hero rv">
-      <div class="big">7 / 7</div>
-      <div class="oc-text">
-        <div class="l">phases on the roadmap, delivered</div>
-        <p>The last phase matters most: the system tracks automation adoption, follow-up timing, draft usage and edit rates, and conversion outcomes, so the rules, templates, and prompts get refined against observed performance rather than opinion.</p>
-      </div>
-    </div>
-    <p class="mult rv">I am not quoting time-saved or conversion numbers here. Those are the client's numbers to watch, on the instrumentation this build put in place. The claim I can stand behind is the mechanism: an event cannot silently expire, and nothing sends without a human saying send.</p>
-  </section>
-
-  <!-- BOUNDARY -->
-  <section>
-    <div class="sec-eyebrow"><span class="num">07</span>The honest boundary</div>
-    <h2>Why there is no repo or demo link</h2>
-    <p class="lead">The build lives inside the client's Dynamics 365 environment, on their tenant, against their data. There is no public repo to point at and no demo to click through.</p>
-    <p>What I can show is the shape of the work: the discovery-first approach, the design principles, the event model, and the approval gate. The details on this page are generalized and the client is anonymized.</p>
-    <div class="basis rv">
-      <b>Basis:</b> the engagement facts on this page, with identifying details removed. Where a specific could not be stated without identifying the client, it was generalized rather than invented.
-    </div>
-  </section>
-
-  <section class="final">
-    <div class="fq">The CRM already knew about the event. The work was making it act: assign the owner, draft the outreach, and wait for a human to say send.</div>
-    <a class="cta" href="https://www.hamz.ai/designing-agentic-ai/">How I design these systems →</a>
-    <a class="cta ghost" href="https://www.hamz.ai">Back to hamz.ai</a>
-  </section>
-
 </div>
 
+<section id="problem">
+  <div class="wrap">
+    <h2>A CRM that stored everything and acted on nothing</h2>
+    <div class="prose">
+      <p>The firm has 3 full-time BD people, plus a CEO and partners who actively pitch, and together they track roughly 7,000 companies in a Dynamics 365 Sales Hub environment. One person had customized it heavily over several years, with no formal documentation and zero automation. The data went in but nothing ever came back out at the right moment.</p>
+      <p>The cost showed up as missed triggers. A prospect makes an acquisition or reports earnings, and the team hears about it weeks later, after the moment when a pitch would have worked. Everything around those triggers was manual too: emails logged by hand, meeting notes typed up by hand, and market data uploaded by hand with the columns matched one at a time. People ran consumer AI chatbots on the side and pasted the results into emails, where nothing was stored and nothing could be reused.</p>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>Discovery first: know the environment before automating it</h2>
+    <div class="prose">
+      <p>You can't safely automate a system nobody has mapped. Before building anything, I inventoried every custom table, field, workflow, Power Automate flow (Microsoft's automation tool), plugin (custom code that runs inside Dynamics), and integration in the environment. I also shadowed the BD team through their real day-to-day, because the workflow anyone describes from memory can differ from the one they actually run.</p>
+      <p>From that discovery, we set the ground rules: data-freshness standards, clear ownership of each record type, and baseline follow-up metrics captured before any automation existed, so later improvement claims would have something real to stand on. The client and I also agreed on the design principles up front, and we checked every later decision against them.</p>
+    </div>
+    <ol class="rows rules">
+      <li><div><h3>Automation reduces friction</h3><p>If a change makes the team do more admin than before, it doesn't ship.</p></div></li>
+      <li><div><h3>AI drafts and synthesizes, humans keep final judgment</h3><p>Approval, and the decision to send, stays with a person.</p></div></li>
+      <li><div><h3>Data freshness matters more than data completeness</h3><p>A current record the team trusts beats a full record nobody believes, so staleness counts as a defect.</p></div></li>
+      <li><div><h3>The right action is obvious at the right time</h3><p>The system's job is to put the next step in front of the right person while the moment is still open.</p></div></li>
+      <li><div><h3>The work is incremental, with value early</h3><p>Each phase had to be useful on its own before the next one started.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="build">
+  <div class="wrap">
+    <h2>Events get owners, owners get drafts, and nothing expires quietly</h2>
+    <div class="prose">
+      <p>The core of the build is a standardized Company Event table for earnings releases, investor days, and management changes, populated by imports from FactSet (a market data provider) and by manual inputs. When a new event comes in, automation assigns an owner, sets a status, and notifies on upcoming and overdue events. An event cannot silently expire. It is either acted on or explicitly closed, and the record shows which.</p>
+    </div>
+
+    <figure>
+      <svg class="g wide" data-flow viewBox="0 0 720 236" role="group" aria-label="A company event, from FactSet or manual entry, gets an accountable owner, then fresh context, then a drafted action from the AI, then human approval. The event stays open until it is acted on or closed with a decision.">
+        <defs>
+          <marker id="aw-e" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="mk" d="M0,0 L7,3 L0,6Z"/></marker>
+          <marker id="aw-k" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="mk key" d="M0,0 L7,3 L0,6Z"/></marker>
+        </defs>
+        <g class="zone"><rect x="122.5" y="34.5" width="597" height="114"/><text x="134" y="52">Open until acted on or closed</text></g>
+        <path class="edge" data-d="0" d="M115 100 L127 100" marker-end="url(#aw-e)"/>
+        <path class="edge" data-d=".16" d="M273 100 L285 100" marker-end="url(#aw-e)"/>
+        <path class="edge" data-d=".32" d="M426 100 L438 100" marker-end="url(#aw-e)"/>
+        <path class="edge key" data-d=".48" d="M556 100 L568 100" marker-end="url(#aw-k)"/>
+        <path class="edge key" data-d=".66" data-w=".22" d="M641.5 124 L641.5 186" marker-end="url(#aw-k)"/>
+        <path class="edge" data-d=".66" data-w=".22" d="M604 124 L545 187" marker-end="url(#aw-e)"/>
+        <g class="pulses"></g>
+        <g class="node tool" transform="translate(57.5,100)" tabindex="0" data-tt="Company event" data-tip="Earnings releases, investor days, and management changes, in a standardized Company Event table populated by FactSet imports and manual inputs." aria-label="Company event. Earnings releases, investor days, and management changes, populated by FactSet imports and manual inputs."><rect x="-57" y="-23" width="114" height="46"/><text y="-8">Company event</text><text class="sub" y="10">FactSet or manual</text></g>
+        <g class="node ctx" transform="translate(202.5,100)" tabindex="0" data-tt="Accountable owner" data-tip="Automation assigns an owner, sets a status, and notifies on upcoming and overdue events." aria-label="Accountable owner. Automation assigns an owner, sets a status, and notifies on upcoming and overdue events."><rect x="-70" y="-23" width="140" height="46"/><text y="-8">Accountable owner</text><text class="sub" y="10">assigned and alerted</text></g>
+        <g class="node ctx" transform="translate(358,100)" tabindex="0" data-tt="Fresh context" data-tip="The latest structured Meeting Insight, the usable text extracted from documents filed in SharePoint, and selected marketing modules." aria-label="Fresh context. The latest structured Meeting Insight, text extracted from documents in SharePoint, and selected marketing modules."><rect x="-67.5" y="-23" width="135" height="46"/><text y="-8">Fresh context</text><text class="sub" y="10">insights and documents</text></g>
+        <g class="node model" transform="translate(499.5,100)" tabindex="0" data-tt="Drafted action" data-tip="The AI drafts outreach for the trigger type, with a different template and prompting logic for each one." aria-label="Drafted action. The AI drafts outreach for the trigger type, with a different template and prompting logic for each one."><rect x="-56" y="-23" width="112" height="46"/><text y="-8">Drafted action</text><text class="sub" y="10">AI, per trigger type</text></g>
+        <g class="node ctx" transform="translate(641.5,100)" tabindex="0" data-tt="Human approval" data-tip="Nothing sends without explicit approval from a person." aria-label="Human approval. Nothing sends without explicit approval from a person."><rect x="-68" y="-23" width="136" height="46"/><text y="-8">Human approval</text><text class="sub" y="10">nothing sends without it</text></g>
+        <g class="node frame" transform="translate(473.5,210)" tabindex="0" data-tt="Closed" data-tip="The event is explicitly closed with a decision, and the record shows it. An event never closes by timing out." aria-label="Closed with a decision. The event is explicitly closed with a decision, and the record shows it. An event never closes by timing out."><rect x="-93" y="-18" width="186" height="36"/><text y="1">Closed with a decision</text></g>
+        <g class="node frame" transform="translate(641.5,210)" tabindex="0" data-tt="Acted on" data-tip="The owner followed up on the event, and the record shows it." aria-label="Acted on. The owner followed up on the event, and the record shows it."><rect x="-55" y="-18" width="110" height="36"/><text y="1">Acted on</text></g>
+      </svg>
+      <svg class="g narrow" data-flow viewBox="0 0 360 534" role="group" aria-label="A company event, from FactSet or manual entry, gets an accountable owner, then fresh context, then a drafted action from the AI, then human approval. The event stays open until it is acted on or closed with a decision.">
+        <defs>
+          <marker id="an-e" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="mk" d="M0,0 L7,3 L0,6Z"/></marker>
+          <marker id="an-k" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="mk key" d="M0,0 L7,3 L0,6Z"/></marker>
+        </defs>
+        <g class="zone"><rect x="8" y="72" width="344" height="392"/><text x="20" y="89"><tspan x="20">Open until acted on </tspan><tspan x="20" dy="13">or closed</tspan></text></g>
+        <path class="edge" data-d="0" d="M180 58 L180 102" marker-end="url(#an-e)"/>
+        <path class="edge" data-d=".16" d="M180 158 L180 198" marker-end="url(#an-e)"/>
+        <path class="edge" data-d=".32" d="M180 254 L180 294" marker-end="url(#an-e)"/>
+        <path class="edge key" data-d=".48" d="M180 350 L180 390" marker-end="url(#an-k)"/>
+        <path class="edge key" data-d=".66" data-w=".22" d="M215 446 L261 483" marker-end="url(#an-k)"/>
+        <path class="edge" data-d=".66" data-w=".22" d="M145 446 L125 483" marker-end="url(#an-e)"/>
+        <g class="pulses"></g>
+        <g class="node tool" transform="translate(180,30)" tabindex="0" data-tt="Company event" data-tip="Earnings releases, investor days, and management changes, in a standardized Company Event table populated by FactSet imports and manual inputs." aria-label="Company event. Earnings releases, investor days, and management changes, populated by FactSet imports and manual inputs."><rect x="-75" y="-23" width="150" height="46"/><text y="-8">Company event</text><text class="sub" y="10">FactSet or manual</text></g>
+        <g class="node ctx" transform="translate(180,130)" tabindex="0" data-tt="Accountable owner" data-tip="Automation assigns an owner, sets a status, and notifies on upcoming and overdue events." aria-label="Accountable owner. Automation assigns an owner, sets a status, and notifies on upcoming and overdue events."><rect x="-86" y="-23" width="172" height="46"/><text y="-8">Accountable owner</text><text class="sub" y="10">assigned and alerted</text></g>
+        <g class="node ctx" transform="translate(180,226)" tabindex="0" data-tt="Fresh context" data-tip="The latest structured Meeting Insight, the usable text extracted from documents filed in SharePoint, and selected marketing modules." aria-label="Fresh context. The latest structured Meeting Insight, text extracted from documents in SharePoint, and selected marketing modules."><rect x="-86" y="-23" width="172" height="46"/><text y="-8">Fresh context</text><text class="sub" y="10">insights and documents</text></g>
+        <g class="node model" transform="translate(180,322)" tabindex="0" data-tt="Drafted action" data-tip="The AI drafts outreach for the trigger type, with a different template and prompting logic for each one." aria-label="Drafted action. The AI drafts outreach for the trigger type, with a different template and prompting logic for each one."><rect x="-80" y="-23" width="160" height="46"/><text y="-8">Drafted action</text><text class="sub" y="10">AI, per trigger type</text></g>
+        <g class="node ctx" transform="translate(180,418)" tabindex="0" data-tt="Human approval" data-tip="Nothing sends without explicit approval from a person." aria-label="Human approval. Nothing sends without explicit approval from a person."><rect x="-90" y="-23" width="180" height="46"/><text y="-8">Human approval</text><text class="sub" y="10">nothing sends without it</text></g>
+        <g class="node frame" transform="translate(106,506)" tabindex="0" data-tt="Closed" data-tip="The event is explicitly closed with a decision, and the record shows it. An event never closes by timing out." aria-label="Closed with a decision. The event is explicitly closed with a decision, and the record shows it. An event never closes by timing out."><rect x="-98" y="-18" width="196" height="36"/><text y="1">Closed with a decision</text></g>
+        <g class="node frame" transform="translate(290,506)" tabindex="0" data-tt="Acted on" data-tip="The owner followed up on the event, and the record shows it." aria-label="Acted on. The owner followed up on the event, and the record shows it."><rect x="-55" y="-18" width="110" height="36"/><text y="1">Acted on</text></g>
+      </svg>
+      <div class="legend" aria-hidden="true"><span><i class="lt"></i>Records and systems</span><span><i class="lc"></i>People and context</span><span><i class="lm"></i>The AI draft</span></div>
+    </figure>
+
+    <div class="prose">
+      <p>The rest of the build makes the drafts worth reading. Meetings produce a structured Meeting Insight record, linked to the appointment and its tasks, with a summary, key themes, personalization cues, and next steps, plus automated reminders to refresh insights that have gone stale. Introductory meetings generate follow-up tasks automatically, with service-level expectations (how soon each follow-up is due), escalation rules, and tracked completion and outcomes. The system also files documents in SharePoint and extracts their usable text. The outreach drafts are assembled from the latest meeting insight, that extracted text, and selected marketing modules, with different templates and prompting logic per trigger type.</p>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap">
+  <div class="wrap">
+    <h2>Seven phases, each useful before the next started</h2>
+    <div class="prose">
+      <p>The work was scoped as 7 phases, ordered so every phase delivered something the team used before the next one began.</p>
+    </div>
+    <ol class="rows phases">
+      <li><h3>Discovery and foundation</h3><p>Full environment inventory, the BD workflow documented end to end from real examples, and the ground rules</p></li>
+      <li><h3>Company-event and trigger automation</h3><p>The Company Event table, with owners, statuses, notifications, and no silent expiry</p></li>
+      <li><h3>Document management and content automation</h3><p>Standardized SharePoint storage linked to accounts and events, required metadata at upload, and automated extraction of usable text from earnings releases for downstream AI and reporting</p></li>
+      <li><h3>Meeting-insight structuring</h3><p>The Meeting Insight record, with reminders to refresh stale insights</p></li>
+      <li><h3>Follow-up automation</h3><p>Follow-up tasks after introductory meetings, with service-level expectations and escalation rules</p></li>
+      <li><h3>AI-drafted outreach</h3><p>Follow-up emails drafted per trigger type, behind human review and approval</p></li>
+      <li><h3>Measurement and continuous improvement</h3><p>Usage and outcome tracking, with the rules, templates, and prompts refined against observed performance</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <h2>Built inside the client's own environment</h2>
+    <div class="prose">
+      <p>The build lives where the work already happens, in the tables, flows, and documents the BD team touches every day, so there's no separate app for anyone to remember to open.</p>
+    </div>
+    <ul class="rows layers">
+      <li><span class="lk">Platform</span><span class="lv"><b>Dynamics 365 Sales Hub</b>, custom tables, fields, workflows, and plugins</span></li>
+      <li><span class="lk">Automation</span><span class="lv"><b>Power Automate</b>, ownership, statuses, notifications, and escalation</span></li>
+      <li><span class="lk">Market data</span><span class="lv"><b>FactSet imports</b>, into the standardized Company Event table</span></li>
+      <li><span class="lk">Documents</span><span class="lv"><b>SharePoint</b>, linked to accounts and events, with metadata required at upload</span></li>
+      <li><span class="lk">AI drafting</span><span class="lv"><b>Per-trigger templates and prompts</b>, with human approval before anything sends</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="outcome">
+  <div class="wrap">
+    <h2>The roadmap shipped, and the measurement shipped with it</h2>
+    <div class="prose">
+      <p>I delivered every phase on the roadmap, along with work beyond it. Triggers that previously surfaced weeks late are now captured as records with an owner and a deadline. Outreach that used to start from a blank page, or from a chatbot window nobody could audit, now starts from a reviewed draft built on stored, structured records.</p>
+      <p>The last phase matters most: the system tracks automation adoption, follow-up timing, draft usage and edit rates, and conversion outcomes, so the rules, templates, and prompts get refined against observed performance.</p>
+      <p>I'm not quoting time-saved or conversion numbers here. Those are the client's numbers to watch, on the instrumentation this build put in place. The claim I can stand behind is the mechanism: an event cannot silently expire, and nothing sends without a human saying send.</p>
+    </div>
+  </div>
+</section>
+
+<section id="boundary">
+  <div class="wrap">
+    <h2>Why there is no repo or demo link</h2>
+    <div class="prose">
+      <p>The build lives inside the client's Dynamics 365 environment, on their tenant, against their data, so there's no public repo to point at and no demo to click through.</p>
+      <p>What I can show is the shape of the work: the discovery-first approach, the design principles, the event model, and the approval gate. I anonymized the client, and where a detail would identify them I kept it general and didn't invent a replacement.</p>
+    </div>
+    <p class="takeaway">The CRM already knew about the event. The work was making it act: assign the owner, draft the outreach, and wait for a human to say send.</p>
+    <div class="back">
+      <a href="https://www.hamz.ai/designing-agentic-ai/">How I design these systems &rarr;</a> &nbsp;&middot;&nbsp; <a href="https://www.hamz.ai">&larr; Back to hamz.ai</a>
+    </div>
+  </div>
+</section>
+</main>
+
 <footer>
-  <p>hamz.ai · Hamza Malik · anonymized case study · <a href="https://www.hamz.ai">www.hamz.ai</a></p>
+  <div class="foot">
+    <span>hamz.ai · Hamza Malik · Anonymized case study</span>
+    <span>
+      <a href="https://github.com/HamzaYM">GitHub</a>
+      <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="../../builder/">Builder</a>
+      <a href="https://www.hamz.ai">hamz.ai &rarr;</a>
+    </span>
+  </div>
 </footer>
 
 <script>
 (function(){
-  "use strict";
-  var bar = document.getElementById('progress');
-  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; bar.style.width = max>0 ? (h.scrollTop/max*100)+'%' : '0%'; }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  var rvs = document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:0.12});
-    rvs.forEach(function(e){ io.observe(e); });
-  } else { rvs.forEach(function(e){ e.classList.add('in'); }); }
-})();
-</script>
-<script>
-(function(){
+  /* theme toggle, same as the lab */
   var root=document.documentElement;
-  var btns=Array.prototype.slice.call(document.querySelectorAll('.theme-toggle button'));
+  var btns=[].slice.call(document.querySelectorAll('.theme-toggle button'));
   function cur(){try{return localStorage.getItem('hamz-theme')||'system';}catch(e){return 'system';}}
-  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.themeSet===v?'true':'false');});}
-  function apply(v){
-    if(v==='light'||v==='dark'){root.setAttribute('data-theme',v);}
-    else{root.removeAttribute('data-theme');}
+  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===v?'true':'false');});}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.themeSet;
+    if(v==='light'||v==='dark')root.setAttribute('data-theme',v);else root.removeAttribute('data-theme');
     try{localStorage.setItem('hamz-theme',v);}catch(e){}
     paint(v);
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.themeSet);});});
+  });});
   paint(cur());
+
+  /* reading progress */
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=max>0?(h.scrollTop/max*100)+'%':'0%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* one tooltip for everything with data-tip: hover, focus, or tap */
+  var tip=document.getElementById('tip'),pinned=null;
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function show(el,x,y){
+    var tt=el.getAttribute('data-tt');
+    tip.innerHTML=(tt?'<span class="tt">'+esc(tt)+'</span>':'')+esc(el.getAttribute('data-tip'));
+    tip.classList.add('show');
+    var r=tip.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,l=x+14,t=y+16;
+    if(l+r.width+10>vw)l=x-r.width-14; if(l<8)l=8;
+    if(t+r.height+10>vh)t=y-r.height-14; if(t<8)t=8;
+    tip.style.left=l+'px';tip.style.top=t+'px';
+  }
+  function hide(){tip.classList.remove('show');pinned=null;}
+  function target(e){return e.target.closest?e.target.closest('[data-tip]'):null;}
+  document.addEventListener('mousemove',function(e){if(pinned)return;var el=target(e);if(el)show(el,e.clientX,e.clientY);else tip.classList.remove('show');},{passive:true});
+  document.addEventListener('focusin',function(e){var el=target(e);if(!el)return;var b=el.getBoundingClientRect();show(el,b.left+b.width/2,b.bottom-6);});
+  document.addEventListener('focusout',function(){if(!pinned)tip.classList.remove('show');});
+  document.addEventListener('click',function(e){var el=target(e);if(el){pinned=null;show(el,e.clientX,e.clientY);pinned=el;}else hide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+  addEventListener('scroll',function(){if(!pinned)tip.classList.remove('show');},{passive:true});
+
+  /* a dot travels each edge in turn, only while the figure is on screen and motion is allowed */
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var NS='http://www.w3.org/2000/svg',CYCLE=3600,figs=[];
+  [].forEach.call(document.querySelectorAll('svg[data-flow]'),function(svg){
+    var layer=svg.querySelector('.pulses'),edges=[];
+    [].forEach.call(svg.querySelectorAll('path.edge[data-d]'),function(p){
+      var c=document.createElementNS(NS,'circle');
+      c.setAttribute('class','pulse'+(p.classList.contains('key')?' key':''));
+      c.setAttribute('r','3.4');c.setAttribute('opacity','0');layer.appendChild(c);
+      edges.push({p:p,d:+p.getAttribute('data-d'),win:+(p.getAttribute('data-w')||.16),dot:c,L:0});
+    });
+    figs.push({svg:svg,edges:edges,on:false});
+  });
+  function frame(now){
+    var c=(now%CYCLE)/CYCLE;
+    figs.forEach(function(f){if(!f.on)return;
+      f.edges.forEach(function(e){
+        if(!e.L)e.L=e.p.getTotalLength();
+        var u=c-e.d;if(u<0)u+=1;
+        if(u>e.win){e.dot.setAttribute('opacity',0);return;}
+        var t=u/e.win,pt=e.p.getPointAtLength(t*e.L);
+        e.dot.setAttribute('cx',pt.x);e.dot.setAttribute('cy',pt.y);
+        e.dot.setAttribute('opacity',Math.min(1,Math.sin(t*Math.PI)*2.2));
+      });
+    });
+    requestAnimationFrame(frame);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){figs.forEach(function(f){if(f.svg===en.target)f.on=en.isIntersecting;});});});
+    figs.forEach(function(f){io.observe(f.svg);});
+  } else figs.forEach(function(f){f.on=true;});
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>

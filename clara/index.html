@@ -4,186 +4,387 @@
 <meta charset="UTF-8">
 <script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Clara - hamz.ai</title>
+<title>Clara · hamz.ai</title>
 <meta name="description" content="Clara: a prototype that reads hard mail, classifies it, and explains it back in plain language with audio and deadline reminders.">
 <link rel="canonical" href="https://www.hamz.ai/clara/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Clara reads the hard mail and explains it back">
+<meta property="og:description" content="A prototype I built that reads dense government, health, and financial letters, rewrites them in plain language, reads the summary aloud, and pulls out the deadlines.">
+<meta property="og:url" content="https://www.hamz.ai/clara/">
+<meta property="og:site_name" content="hamz.ai">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "Clara",
+  "url": "https://www.hamz.ai/clara/",
+  "codeRepository": "https://github.com/HamzaYM/clara",
+  "programmingLanguage": "TypeScript",
+  "dateCreated": "2026-05",
+  "author": {
+    "@type": "Person",
+    "name": "Hamza Malik",
+    "url": "https://www.hamz.ai",
+    "sameAs": ["https://linkedin.com/in/hamzaymalik", "https://github.com/HamzaYM"]
+  },
+  "description": "A prototype that reads hard mail, classifies it, and explains it back in plain language with audio and deadline reminders."
+}
+</script>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAMAAADU9GbKAAAAA1BMVEUq2K/E9YyxAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#0F0F0F; --bg-raised:#161616; --ink:#F2F2F0; --ink-body:rgba(242,242,240,0.92);
-    --ink-dim:rgba(242,242,240,0.40); --accent:#2BD7AF; --accent-loud:#2BD7AF; --line:rgba(255,255,255,0.10);
-    --nav-bg:rgba(15,15,15,0.86);
-    --mono:"JetBrains Mono",ui-monospace,Menlo,monospace; --sans:"Inter",system-ui,-apple-system,sans-serif; --max:1000px;
-  }
-  @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
-    --bg:#F7F5F2; --bg-raised:#FFFFFF; --ink:#14140F; --ink-body:rgba(20,20,15,0.92);
-    --ink-dim:#555C58; --accent:#05705B; --accent-loud:#2BD7AF; --line:#E7E3DC;
-    --nav-bg:rgba(247,245,242,0.86);
-  } }
-  :root[data-theme="light"]{
-    --bg:#F7F5F2; --bg-raised:#FFFFFF; --ink:#14140F; --ink-body:rgba(20,20,15,0.92);
-    --ink-dim:#555C58; --accent:#05705B; --accent-loud:#2BD7AF; --line:#E7E3DC;
-    --nav-bg:rgba(247,245,242,0.86);
-  }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--bg);color:var(--ink-body);font-family:var(--sans);font-size:16px;line-height:1.6;letter-spacing:-0.2px;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
-  ::selection{background:var(--accent);color:#0F0F0F;}
-  a{color:inherit;text-decoration:none;}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
-  h1,h2{font-family:var(--sans);color:var(--ink);font-weight:600;letter-spacing:-0.02em;}
-  h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;}
-  h2{font-size:1.05rem;font-weight:600;}
-  .label{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);}
-  .label.dim{color:var(--ink-dim);}
-  nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--nav-bg);backdrop-filter:blur(10px);z-index:10;}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
-  nav .brand{font-family:var(--mono);color:var(--ink);font-size:14px;letter-spacing:0.02em;}
-  nav .nav-right{display:flex;align-items:center;gap:16px;}
-  nav .back{font-family:var(--mono);font-size:13px;color:var(--ink-dim);}
-  nav .back:hover{color:var(--accent);}
-  .theme-toggle{ display:flex; border:1px solid var(--line); }
-  .theme-toggle button{ background:none; border:none; border-right:1px solid var(--line); color:var(--ink-dim);
-       font-family:var(--sans); font-size:13px; line-height:1; padding:7px 10px; cursor:pointer; transition:color .15s,background .15s; }
-  .theme-toggle button:last-child{ border-right:none; }
-  .theme-toggle button:hover{ color:var(--ink-body); }
-  .theme-toggle button[aria-pressed="true"]{ background:var(--accent-loud); color:#0F0F0F; }
-  header{padding:clamp(56px,10vw,110px) 0 clamp(32px,5vw,54px);}
-  header .label{display:block;margin-bottom:22px;}
-  header h1{max-width:16ch;margin-bottom:24px;}
-  .lede{font-size:clamp(1.05rem,2vw,1.28rem);color:var(--ink-body);line-height:1.55;}
-  .meta{margin-top:34px;display:flex;flex-wrap:wrap;gap:10px;}
-  .pill{font-family:var(--mono);font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink-dim);border:1px solid var(--line);border-radius:2px;padding:6px 11px;}
-  section{padding:clamp(20px,4vw,40px) 0 clamp(48px,7vw,80px);}
-  .shot{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--bg-raised);margin-top:14px;}
-  .shot img{display:block;width:100%;height:auto;}
-  .caption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:34px;}
-  .caption p{color:var(--ink-body);font-size:0.98rem;margin-top:6px;}
-  .note{border-top:1px solid var(--line);margin-top:20px;padding-top:26px;color:var(--ink-body);font-size:0.98rem;}
-  .note strong{color:var(--ink);font-weight:600;}
-  .note p + p{margin-top:14px;}
-  .who{margin-top:26px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));}
-  .who div{border:1px solid var(--line);border-radius:6px;background:var(--bg-raised);padding:20px;}
-  .who strong{display:block;color:var(--ink);font-weight:600;margin-bottom:8px;}
-  .who p{font-size:0.95rem;color:var(--ink-body);}
-  .steps{list-style:none;margin-top:26px;border-top:1px solid var(--line);}
-  .steps li{display:flex;gap:18px;align-items:baseline;border-bottom:1px solid var(--line);padding:18px 0;}
-  .steps .n{font-family:var(--mono);font-size:12px;letter-spacing:0.14em;color:var(--accent);flex:0 0 auto;}
-  .steps strong{display:block;color:var(--ink);font-weight:600;}
-  .steps p{font-size:0.98rem;color:var(--ink-body);}
-  footer{border-top:1px solid var(--line);padding:34px 0 60px;}
-  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12px;color:var(--ink-dim);letter-spacing:0.04em;}
-  footer a:hover{color:var(--accent);}
+:root{
+  --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+  --line:#262626; --line-strong:#333333;
+  --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+  --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-loud:#2BD7AF;
+  --display:"Space Grotesk",system-ui,sans-serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  /* diagram roles: model / person and context / tools and software */
+  --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+  --mod-f:#122B26; --mod-s:#2BD7AF;
+  --ctx-f:#261F17; --ctx-s:#D49B54;
+  --tool-f:#1B1E2E; --tool-s:#8B98D6;
+  --slide:#FAF9F5;
+}
+@media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
+  --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+  --line:#E4E0D9; --line-strong:#D2CCC2;
+  --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+  --teal:#05705B; --teal-dim:#9CCFC4;
+  --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+  --mod-f:#E2F2EE; --mod-s:#05705B;
+  --ctx-f:#F4ECE1; --ctx-s:#96692E;
+  --tool-f:#EAEBF4; --tool-s:#4F5B93;
+} }
+:root[data-theme="dark"]{
+  --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+  --line:#262626; --line-strong:#333333;
+  --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+  --teal:#2BD7AF; --teal-dim:#1A6B58;
+  --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+  --mod-f:#122B26; --mod-s:#2BD7AF;
+  --ctx-f:#261F17; --ctx-s:#D49B54;
+  --tool-f:#1B1E2E; --tool-s:#8B98D6;
+}
+:root[data-theme="light"]{
+  --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+  --line:#E4E0D9; --line-strong:#D2CCC2;
+  --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+  --teal:#05705B; --teal-dim:#9CCFC4;
+  --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+  --mod-f:#E2F2EE; --mod-s:#05705B;
+  --ctx-f:#F4ECE1; --ctx-s:#96692E;
+  --tool-f:#EAEBF4; --tool-s:#4F5B93;
+}
+*{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
+html{ scroll-behavior:smooth; }
+body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
+      -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+h1,h2,h3{ font-family:var(--display); }
+.wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
+a{ color:var(--teal); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+[id]{ scroll-margin-top:72px; }
+#progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; }
+
+nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
+nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
+nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
+nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
+.nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+.lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+@media (max-width:640px){ nav.site-nav{ position:static; } }
+.lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+.lab-nav a:hover{ color:var(--teal); text-decoration:none; }
+.theme-toggle{ display:flex; border:1px solid var(--line); }
+.theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+.theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
+
+header.hero{ padding:64px 0 8px; }
+h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+.meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+main{ padding:0 0 96px; }
+main p{ margin-bottom:18px; color:var(--dim); }
+main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
+main h3{ font-size:17px; line-height:1.35; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin-bottom:6px; }
+.hero .lede{ margin-top:44px; }
+
+figure{ margin:28px 0 30px; }
+figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-size:14px; line-height:1.5; color:var(--dim); }
+.shot img{ display:block; width:100%; height:auto; border:1px solid var(--line); background:var(--slide); }
+
+.back{ margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+footer{ border-top:1px solid var(--line); padding:24px 0; }
+.foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+       font-family:var(--mono); font-size:12px; color:var(--faint); }
+.foot a{ color:var(--faint); margin-left:14px; }
+.foot a:hover{ color:var(--teal); }
+@media (max-width:560px){ .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; } }
+
+::selection{ background:var(--teal-loud); color:#0F0F0F; }
+
+/* point lists: hairline rows on the column edge */
+.grid{ list-style:none; border-top:1px solid var(--line); margin:24px 0 30px; }
+.grid>div,.grid>li{ padding:16px 0 14px; border-bottom:1px solid var(--line); }
+.grid p{ margin:0; }
+
+/* diagram: same colour roles as the lab */
+figure.diagram{ --fig-bg:var(--bg); }
+.fig{ width:100%; height:auto; display:block; font-family:var(--sans); overflow:visible; }
+.fig .zone{ fill:none; stroke:var(--shell); stroke-dasharray:4 4; }
+.fig .zl{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--fig-dim); }
+.fig .ctx{ fill:var(--ctx-f); stroke:var(--ctx-s); stroke-width:1.2; }
+.fig .model{ fill:var(--mod-f); stroke:var(--mod-s); stroke-width:1.2; }
+.fig .tool{ fill:var(--tool-f); stroke:var(--tool-s); stroke-width:1.2; }
+.fig .h{ font-family:var(--display); font-weight:600; font-size:13.5px; fill:var(--fig-ink); text-anchor:middle; }
+.fig .b{ font-size:11px; fill:var(--fig-dim); text-anchor:middle; }
+.fig .edge{ fill:none; stroke:var(--edge); stroke-width:1.5; }
+.fig .edge.key{ stroke:var(--teal); }
+.fig .el{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.06em; fill:var(--fig-dim); paint-order:stroke; stroke:var(--fig-bg,var(--bg)); stroke-width:5px; stroke-linejoin:round; }
+.fig .el.key{ fill:var(--teal); }
+.narrow{ display:none; }
+@media (max-width:760px){ .fig.wide{ display:none; } .fig.narrow{ display:block; max-width:420px; } }
+
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+@media print{ nav.site-nav{ position:static; } .theme-toggle, #progress{ display:none !important; } }
 </style>
 </head>
 <body>
-<nav><div class="wrap"><span class="brand">Clara</span>
-  <div class="nav-right">
-    <div class="theme-toggle" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="system" aria-pressed="true"  title="Match system" aria-label="System theme">◐</button>
-      <button type="button" data-theme-set="light"  aria-pressed="false" title="Light"        aria-label="Light theme">☀</button>
-      <button type="button" data-theme-set="dark"   aria-pressed="false" title="Dark"         aria-label="Dark theme">☾</button>
+<div id="progress"></div>
+
+<nav class="site-nav" aria-label="Lab">
+  <div class="nav-inner">
+    <a class="brand" href="https://www.hamz.ai/"><b>hamz</b>.ai</a>
+    <a class="brand-lab" href="../lab/">/ lab</a>
+    <div class="nav-right">
+      <div class="lab-nav">
+        <a href="../lab/lattice/">Lattice</a>
+        <a href="../designing-agentic-ai/">Agent topologies</a>
+        <a href="../lab/skills/">Skills</a>
+        <a href="../lab/learn/">Learn</a>
+      </div>
+      <div class="theme-toggle" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="system" aria-pressed="true" title="Match system" aria-label="System theme">◐</button>
+        <button type="button" data-theme-set="light" aria-pressed="false" title="Light" aria-label="Light theme">☀</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" title="Dark" aria-label="Dark theme">☾</button>
+      </div>
     </div>
-    <a class="back" href="https://www.hamz.ai/">← hamz.ai</a>
   </div>
-</div></nav>
+</nav>
 
-<header><div class="wrap">
-  <span class="label">Prototype / Document understanding</span>
-  <h1>Clara reads the hard mail, and explains it back.</h1>
-  <p class="lede">Clara is a prototype I built to make dense official mail readable. Government, health, and financial letters go in as a photo; Claude classifies each one, rewrites it in plain language, reads it aloud, and pulls out the deadlines and the exact steps to take. It is built for caregivers handling mail for someone else, so every screen stays calm, large, and in the reader's own language.</p>
-  <div class="meta">
-    <span class="pill">Claude classification</span>
-    <span class="pill">Plain-language rewrite</span>
-    <span class="pill">Audio playback</span>
-    <span class="pill">Deadline reminders</span>
+<main>
+<header class="hero">
+  <div class="wrap">
+    <h1>Clara reads the hard mail and explains it back</h1>
+    <p class="meta">By Hamza Malik · May 2026 · <a href="https://github.com/HamzaYM/clara">Source on GitHub</a></p>
+    <p class="lede">Clara is a prototype I built to make dense official mail readable. Government, health, and financial letters go in as a photo. Claude classifies each one, rewrites it in plain language, and pulls out the deadlines and the exact steps to take. Clara then reads the summary aloud. I designed it for caregivers handling mail for someone else, so every screen stays calm, large, and in the reader's own language.</p>
   </div>
-</div></header>
+</header>
 
-<section><div class="wrap">
-  <div class="caption">
-    <div><span class="label dim">01 / The idea</span><p>Official mail is written for the institution that sends it, not the person who has to act on it.</p></div>
+<section id="idea">
+  <div class="wrap">
+    <h2>The idea</h2>
+    <div class="prose">
+      <p>Official mail is written for the institution that sends it but the reader is the one who has to act on it. A benefits renewal, an insurance statement, or a bank notice uses the sender's language and hides the 2 things the reader actually needs: &ldquo;what does this mean?&rdquo; and &ldquo;what happens if I do nothing?&rdquo; Miss the date buried in the third paragraph and you lose a benefit or pay a penalty.</p>
+      <p>You take a photo of the letter and Clara answers those 2 questions first. The letter stays available underneath if you want it but you no longer have to start there.</p>
+    </div>
   </div>
-  <div class="note">
-    <p>A benefits renewal, an insurance statement, a bank notice. Each one is written in the language of the organization that sent it, and each one hides the two things the reader actually needs: what this means, and what happens if I do nothing. Miss the date buried in the third paragraph and you lose a benefit or pay a penalty.</p>
-    <p>Clara takes a photo of the letter and answers those two questions first. Claude classifies it, rewrites it in plain language, reads it aloud, and pulls the deadlines out into a list you can act on. The letter stays available underneath if you want it, but you no longer have to start there.</p>
-  </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <div class="caption">
-    <div><span class="label dim">02 / Who it's for</span><p>Two readers, one screen. The person the mail is addressed to, and whoever helps them open it.</p></div>
+<section id="who">
+  <div class="wrap">
+    <h2>Who it's for</h2>
+    <div class="prose">
+      <p>Each screen is built for 2 readers: the person the mail is addressed to and whoever helps them open it.</p>
+    </div>
+    <div class="grid who">
+      <div><h3>Older adults</h3><p>They're the people most likely to be handed dense government, health, and financial mail. Clara reads it out in their own language, at a size they can see.</p></div>
+      <div><h3>The family member who helps</h3><p>A caregiver can photograph a parent's mail and know within seconds whether it needs attention today, next week, or not at all. That's the whole job most of the time.</p></div>
+      <div><h3>Anyone facing a deadline they can't find</h3><p>The deadline is the part that costs you. Clara extracts it, says what happens if it passes, and can turn it into a reminder.</p></div>
+    </div>
   </div>
-  <div class="who">
-    <div><strong>Older adults</strong><p>The people most likely to be handed dense government, health, and financial mail, and least well served by how it is written. Clara reads it out in their own language, at a size they can see.</p></div>
-    <div><strong>The family member who helps</strong><p>A caregiver can photograph a parent's mail and know within seconds whether it needs attention today, next week, or not at all. That is the whole job most of the time.</p></div>
-    <div><strong>Anyone facing a deadline they cannot find</strong><p>The deadline is the part that costs you. Clara extracts it, says what happens if it passes, and can turn it into a reminder.</p></div>
-  </div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <div class="caption">
-    <div><span class="label dim">03 / The letter view</span><p>The core screen: a scanned notice becomes a spoken summary, a plain-language explanation, and a numbered list of what to do next.</p></div>
+<section id="letter-view">
+  <div class="wrap">
+    <h2>The letter view</h2>
+    <div class="prose">
+      <p>The letter view is the core screen: Clara turns a scanned notice into a spoken summary, a plain-language explanation, and a numbered list of what to do next.</p>
+    </div>
+    <figure class="shot">
+      <img src="clara-letter.png" width="1280" height="800" loading="lazy" alt="Clara letter view: a Medicaid Renewal Notice with an audio player, a plain-language summary, and a numbered list of steps">
+    </figure>
   </div>
-  <div class="shot"><img src="clara-letter.png" alt="Clara letter view: a Medicaid Renewal Notice with an audio player, a plain-language summary, and a numbered list of steps"></div>
-</div></section>
+</section>
 
-<section><div class="wrap">
-  <div class="caption">
-    <div><span class="label dim">04 / How it works</span><p>Four steps from a photograph to a decision.</p></div>
-  </div>
-  <ol class="steps">
-    <li><span class="n">01</span><div><strong>Photograph the letter</strong><p>A photo or a PDF. Nothing to type in.</p></div></li>
-    <li><span class="n">02</span><div><strong>Claude reads and sorts it</strong><p>It decides whether the letter is government, health, or financial, then pulls out the sender, the amounts, and any case or claim numbers.</p></div></li>
-    <li><span class="n">03</span><div><strong>It gets rewritten and read aloud</strong><p>A plain-language summary of what the letter actually says, spoken back through ElevenLabs in the reader's own language.</p></div></li>
-    <li><span class="n">04</span><div><strong>The deadlines come out</strong><p>Each date, what it is for, and what happens if it passes. They collect on a reminders screen instead of staying buried in the page.</p></div></li>
-  </ol>
-</div></section>
+<section id="how-it-works">
+  <div class="wrap">
+    <h2>Four steps from a photograph to a decision</h2>
+    <ol class="grid steps">
+      <li><h3>Photograph the letter</h3><p>You can upload a photo or a PDF, and there's nothing to type in.</p></li>
+      <li><h3>Claude reads and sorts it</h3><p>It decides whether the letter is government, health, or financial, then pulls out the sender, the amounts, and any case or claim numbers.</p></li>
+      <li><h3>It gets rewritten and read aloud</h3><p>Claude writes a plain-language summary of what the letter actually says, and ElevenLabs (a text-to-speech service) speaks the summary back in the reader's own language.</p></li>
+      <li><h3>The deadlines come out</h3><p>Clara lists each date, what it's for, and what happens if it passes. Clara puts those dates on a reminders screen so they don't stay buried in the letter.</p></li>
+    </ol>
 
-<section><div class="wrap">
-  <div class="caption">
-    <div><span class="label dim">05 / Seven screens, one shared state</span><p>Profile picker, setup, upload, the letter, a filing cabinet of past mail, reminders, and account. The layout, accent, and language switches follow you across every page.</p></div>
-  </div>
-  <div class="shot"><img src="clara-overview.png" alt="Clara screen overview: profile picker, setup, upload, letter view, my letters, account, and reminders"></div>
-  <p class="note"><strong>Under the hood.</strong> Next.js and React with TypeScript. Claude does the classification and the plain-language rewrite, ElevenLabs speaks the summary out loud, and everything is kept in a local SQLite file, so it runs on one machine as it stands.</p>
-</div></section>
+    <figure class="diagram">
+      <svg class="fig wide" viewBox="0 0 720 312" role="img" aria-label="Where a letter goes. You give Clara a photo or a PDF. Clara is a Next.js app that runs on one machine with a local SQLite file that keeps everything. Clara sends the letter to Claude, an outside service, which sorts it, rewrites it, and finds the dates, and sends back the summary and the dates. Clara sends the summary to ElevenLabs, another outside service, which sends back audio.">
+        <defs>
+          <marker id="wa" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto-start-reverse"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="wt" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <rect class="zone" x="150.5" y="8.5" width="240" height="295"/>
+        <text class="zl" x="166" y="30">ONE MACHINE</text>
+        <rect class="zone" x="480.5" y="8.5" width="239" height="211"/>
+        <text class="zl" x="496" y="30">OUTSIDE SERVICES</text>
 
-<section><div class="wrap">
-  <div class="caption">
-    <div><span class="label dim">06 / The boundary</span><p>Clara is a prototype, not a production system.</p></div>
-  </div>
-  <div class="note">
-    <p>Letters you upload are sent to Claude to be read/synthesized and to ElevenLabs to be spoken. None of the hardening a production system needs, audit trails, retention rules, regulated-data handling, exists here yet. Treat it as a demo (there is a real pipeline, real design, but should not yet be treated as a home for anyone's real mail).</p>
-  </div>
-</div></section>
+        <path class="edge" d="M111,120.5 H173" marker-end="url(#wa)"/>
+        <path class="edge" d="M275.5,199 V237.5" marker-start="url(#wa)" marker-end="url(#wa)"/>
+        <path class="edge key" d="M375,61.5 H493.5" marker-end="url(#wt)"/>
+        <path class="edge key" d="M496.5,80.5 H378" marker-end="url(#wt)"/>
+        <path class="edge" d="M375,161.5 H493.5" marker-end="url(#wa)"/>
+        <path class="edge" d="M496.5,180.5 H378" marker-end="url(#wa)"/>
+        <text class="el key" x="435.5" y="53" text-anchor="middle">THE LETTER</text>
+        <text class="el key" x="430" y="97" text-anchor="middle">SUMMARY, DATES</text>
+        <text class="el" x="435.5" y="153" text-anchor="middle">SUMMARY</text>
+        <text class="el" x="435.5" y="197" text-anchor="middle">AUDIO</text>
 
-<section><div class="wrap">
-  <div class="caption">
-    <div><span class="label dim">07 / Build log</span><p>An MIT hackathon, one sitting, under two hours. Still being taken further from there.</p></div>
-  </div>
-  <div class="note">
-    <p>Clara started at an MIT hackathon run by the Claude Builders Club, sponsored by Anthropic and Jane Street. The idea came from a simple observation: the people who most need help with dense official mail are the least served by how that mail is written.</p>
-    <p>The whole thing went in inside two hours, in one sitting. It is useful today, but there is lots of work to be done: it keeps everything in a local SQLite file, so as it stands it runs on one machine. Expect rough edges. The source is on <a href="https://github.com/HamzaYM/clara" style="color:var(--accent)">GitHub</a>.</p>
-  </div>
-</div></section>
+        <rect class="ctx" x="0.5" y="94.5" width="110" height="52"/>
+        <text class="h" x="55.5" y="116">You</text>
+        <text class="b" x="55.5" y="134">a photo or a PDF</text>
 
-<footer><div class="wrap"><span>Clara · a hamz.ai prototype</span><a href="https://www.hamz.ai/">www.hamz.ai →</a></div></footer>
+        <rect class="tool" x="176.5" y="44.5" width="198" height="152"/>
+        <text class="h" x="275.5" y="116">Clara</text>
+        <text class="b" x="275.5" y="134">Next.js app</text>
+
+        <rect class="tool" x="176.5" y="240.5" width="198" height="52"/>
+        <text class="h" x="275.5" y="262">SQLite file</text>
+        <text class="b" x="275.5" y="280">keeps everything</text>
+
+        <rect class="model" x="496.5" y="44.5" width="198" height="52"/>
+        <text class="h" x="595.5" y="66">Claude</text>
+        <text class="b" x="595.5" y="84">sorts, rewrites, finds the dates</text>
+
+        <rect class="tool" x="496.5" y="144.5" width="198" height="52"/>
+        <text class="h" x="595.5" y="166">ElevenLabs</text>
+        <text class="b" x="595.5" y="184">speaks the summary aloud</text>
+      </svg>
+      <svg class="fig narrow" viewBox="0 0 340 372" role="img" aria-label="Where a letter goes. You give Clara a photo or a PDF. Clara is a Next.js app that runs on one machine with a local SQLite file that keeps everything. Clara sends the letter to Claude, an outside service, which sorts it, rewrites it, and finds the dates, and sends back the summary and the dates. Clara sends the summary to ElevenLabs, another outside service, which sends back audio.">
+        <defs>
+          <marker id="na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto-start-reverse"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
+          <marker id="nt" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--teal)"/></marker>
+        </defs>
+        <rect class="zone" x="0.5" y="66.5" width="339" height="124"/>
+        <text class="zl" x="12" y="84">ONE MACHINE</text>
+        <rect class="zone" x="0.5" y="250.5" width="339" height="120"/>
+        <text class="zl" x="290" y="268" text-anchor="end">OUTSIDE SERVICES</text>
+
+        <path class="edge" d="M125.5,49 V91.5" marker-end="url(#na)"/>
+        <path class="edge" d="M163,134.5 H187.5" marker-start="url(#na)" marker-end="url(#na)"/>
+        <path class="edge key" d="M56.5,176 V275.5" marker-end="url(#nt)"/>
+        <path class="edge key" d="M96.5,277.5 V178" marker-end="url(#nt)"/>
+        <path class="edge" d="M140.5,177 V222.5 H300.5 V275.5" marker-start="url(#na)" marker-end="url(#na)"/>
+        <text class="el key" x="50" y="241" text-anchor="end">LETTER</text>
+        <text class="el key" x="103" y="241">SUMMARY, DATES</text>
+        <text class="el" x="220" y="214" text-anchor="middle">SUMMARY, AUDIO</text>
+
+        <rect class="ctx" x="90.5" y="0.5" width="160" height="48"/>
+        <text class="h" x="170.5" y="20">You</text>
+        <text class="b" x="170.5" y="37">a photo or a PDF</text>
+
+        <rect class="tool" x="12.5" y="94.5" width="148" height="80"/>
+        <text class="h" x="86.5" y="130">Clara</text>
+        <text class="b" x="86.5" y="148">Next.js app</text>
+
+        <rect class="tool" x="190.5" y="94.5" width="136" height="80"/>
+        <text class="h" x="258.5" y="130">SQLite file</text>
+        <text class="b" x="258.5" y="148">keeps everything</text>
+
+        <rect class="model" x="12.5" y="278.5" width="148" height="80"/>
+        <text class="h" x="86.5" y="305">Claude</text>
+        <text class="b" x="86.5" y="323">sorts, rewrites,</text>
+        <text class="b" x="86.5" y="338">finds the dates</text>
+
+        <rect class="tool" x="190.5" y="278.5" width="136" height="80"/>
+        <text class="h" x="258.5" y="305">ElevenLabs</text>
+        <text class="b" x="258.5" y="323">speaks the</text>
+        <text class="b" x="258.5" y="338">summary aloud</text>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2>The screens</h2>
+    <div class="prose">
+      <p>Clara has 7 screens: a profile picker, setup, upload, the letter, a filing cabinet of past mail, reminders, and account. When you change the layout, accent, or language, that setting stays with you across every screen.</p>
+    </div>
+    <figure class="shot tall">
+      <img src="clara-overview.png" width="1265" height="1550" loading="lazy" alt="Clara screen overview: profile picker, setup, upload, letter view, my letters, account, and reminders">
+    </figure>
+  </div>
+</section>
+
+<section id="boundary">
+  <div class="wrap">
+    <h2>The boundary</h2>
+    <div class="prose">
+      <p>Clara sends the letters you upload to Claude to read and summarize, and to ElevenLabs to read aloud. None of the hardening a production system needs (audit trails, retention rules, and regulated-data handling) exists here yet. Treat it as a demo. The pipeline and the design are real but Clara isn't ready to be a home for anyone's real mail yet.</p>
+    </div>
+  </div>
+</section>
+
+<section id="build-log">
+  <div class="wrap">
+    <h2>Build log</h2>
+    <div class="prose">
+      <p>I started Clara in May 2026 at an MIT hackathon run by the Claude Builders Club, sponsored by Anthropic and Jane Street. The idea came from a simple observation: the people who most need help with dense official mail are the least served by how that mail is written.</p>
+      <p>I built Clara with Next.js and React in TypeScript. It keeps everything in a local SQLite file (a database stored as one file), so as it stands it runs on one machine.</p>
+      <p>I built the whole thing in one sitting in under 2 hours and I'm still taking it further from there. It's useful today but there's lots of work to be done, so expect rough edges. The source is on <a href="https://github.com/HamzaYM/clara">GitHub</a>.</p>
+    </div>
+    <div class="back"><a href="../lab/">&larr; the lab</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>hamz.ai · Hamza Malik · The Lab</span>
+    <span>
+      <a href="https://github.com/HamzaYM">GitHub</a>
+      <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="../builder/">Builder</a>
+      <a href="https://www.hamz.ai">hamz.ai →</a>
+    </span>
+  </div>
+</footer>
+
 <script>
 (function(){
+  /* theme toggle, same as the lab */
   var root=document.documentElement;
-  var btns=Array.prototype.slice.call(document.querySelectorAll('.theme-toggle button'));
+  var btns=[].slice.call(document.querySelectorAll('.theme-toggle button'));
   function cur(){try{return localStorage.getItem('hamz-theme')||'system';}catch(e){return 'system';}}
-  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.themeSet===v?'true':'false');});}
-  function apply(v){
-    if(v==='light'||v==='dark'){root.setAttribute('data-theme',v);}
-    else{root.removeAttribute('data-theme');}
+  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===v?'true':'false');});}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.themeSet;
+    if(v==='light'||v==='dark')root.setAttribute('data-theme',v);else root.removeAttribute('data-theme');
     try{localStorage.setItem('hamz-theme',v);}catch(e){}
     paint(v);
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.themeSet);});});
+  });});
   paint(cur());
+
+  /* reading progress */
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>

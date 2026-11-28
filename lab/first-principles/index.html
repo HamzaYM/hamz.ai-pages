@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
+<!--
+  hamz.ai/lab/first-principles · Field note as its own page (Oct 2026).
+  Second of three posts from the lunch-and-learn talks on agents: looking at a
+  real estate agent's work from first principles (Alex the buyer, Maya the
+  agent, both fictional). Serve statically so crawlers and AI fetchers read
+  full text. Covers slides 32-40; diagrams are inline SVG redrawn from slides 34-38.
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work from first principles &middot; hamz.ai / lab</title>
+<meta name="description" content="A field note from my lunch-and-learn talks on agents: mapping a real estate agent's work as it is done today, why her wishlist leaves the hold-ups where they are, and starting from the objective for the client and for her.">
+<link rel="canonical" href="https://www.hamz.ai/lab/first-principles/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rebuilding the work from what it has to achieve">
+<meta property="og:description" content="Mapping a real estate agent's work as it is done today, why her wishlist leaves the hold-ups where they are, and starting from the objective for the client and for her.">
+<meta property="og:url" content="https://www.hamz.ai/lab/first-principles/">
+<meta property="og:site_name" content="hamz.ai">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Rebuilding the work from what it has to achieve",
+  "name": "Work from first principles",
+  "url": "https://www.hamz.ai/lab/first-principles/",
+  "dateModified": "2026-10",
+  "about": "Redesigning work with AI agents from first principles: map the work as it is today, then start from the outcome",
+  "author": {
+    "@type": "Person",
+    "name": "Hamza Malik",
+    "url": "https://www.hamz.ai",
+    "sameAs": ["https://linkedin.com/in/hamzaymalik", "https://github.com/HamzaYM"]
+  },
+  "description": "Mapping a real estate agent's work as it is done today, why her wishlist leaves the hold-ups where they are, and starting from the objective for the client and for her."
+}
+</script>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAMAAADU9GbKAAAAA1BMVEUq2K/E9YyxAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg==">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-loud:#2BD7AF;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    /* diagram roles: model / person and context / tools and software */
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --risk-s:#E07A6E;
+    --slide:#FAF9F5;
+  }
+  @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#757C77;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+    --risk-s:#B0342A;
+  } }
+  :root[data-theme="dark"]{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58;
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --risk-s:#E07A6E;
+  }
+  :root[data-theme="light"]{
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#757C77;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+    --risk-s:#B0342A;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
+        -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2{ font-family:var(--display); }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
+  a{ color:var(--teal); text-decoration:none; }
+  a:hover{ text-decoration:underline; }
+  :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  code{ font-family:var(--mono); font-size:.88em; color:var(--ink); }
+  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; }
+
+  nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
+  nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+  nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
+  nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
+  nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+  @media (max-width:640px){ nav.site-nav{ position:static; } }
+  .lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+  .lab-nav a:hover{ color:var(--teal); text-decoration:none; }
+  .theme-toggle{ display:flex; border:1px solid var(--line); }
+  .theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+  .theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
+
+  header.hero{ padding:64px 0 8px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+  .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  main{ padding:36px 0 96px; }
+  main p{ margin-bottom:18px; color:var(--dim); }
+  main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
+
+  /* figures */
+  figure{ margin:28px 0 30px; }
+  figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-size:14px; line-height:1.5; color:var(--dim); }
+  .replay{ font-family:var(--mono); font-size:11px; color:var(--dim); background:none; border:0; padding:0; cursor:pointer; white-space:nowrap; }
+  .replay:hover,.replay:focus-visible{ color:var(--teal); }
+  .fig{ width:100%; height:auto; display:block; font-family:var(--sans); overflow:visible; }
+  .fig .ctx{ fill:var(--ctx-f); stroke:var(--ctx-s); }
+  .fig .tool{ fill:var(--tool-f); stroke:var(--tool-s); }
+  .fig .pain{ fill:var(--raised); stroke:var(--risk-s); }
+  .fig .wish{ fill:none; stroke:var(--tool-s); stroke-width:2; }
+  .fig .block{ fill:none; stroke:var(--risk-s); stroke-width:2; }
+  .fig .h{ font-family:var(--display); font-weight:600; font-size:15px; fill:var(--fig-ink); }
+  .fig .hs{ font-family:var(--display); font-weight:600; font-size:13px; fill:var(--fig-ink); }
+  .fig .b{ font-size:11.5px; fill:var(--fig-dim); }
+  .fig .bi{ font-size:11.5px; fill:var(--fig-ink); }
+  .fig .bi.big{ font-size:14px; }
+  .fig .bs{ font-size:11px; fill:var(--fig-ink); }
+  .fig .tl{ font-size:11.5px; fill:var(--tool-s); }
+  .fig .cx{ font-size:11.5px; fill:var(--fig-ink); }
+  .fig .rd{ font-size:11px; fill:var(--risk-s); }
+  .fig .narrow .rd, .fig.narrow .rd{ font-size:11.5px; }
+  .fig .cap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--fig-dim); }
+  .fig .redcap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--risk-s); }
+  .fig .act{ font-family:var(--mono); font-weight:500; font-size:10.3px; letter-spacing:.04em; fill:var(--fig-dim); }
+  .fig .edge{ stroke:var(--edge); stroke-width:1.5; fill:none; }
+  .fig .drop{ stroke:var(--risk-s); stroke-width:1.2; stroke-dasharray:3 3; fill:none; }
+  .fig .st{ transition:opacity .45s ease; }
+  figure.pre .st{ opacity:0; }
+  .narrow{ display:none; }
+  @media (max-width:760px){ .fig.wide{ display:none; } .fig.narrow{ display:block; max-width:420px; } }
+
+  /* quote, step rows, objective */
+  blockquote.said{ border-left:3px solid var(--ctx-s); padding:2px 0 2px 18px; margin:0 0 22px; color:var(--ink); font-size:18px; line-height:1.55; }
+  .rows{ border-top:1px solid var(--line); }
+  .rows .r{ display:grid; grid-template-columns:36px 1fr; gap:4px 16px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .rows .k{ font-family:var(--mono); font-size:12px; color:var(--ink); padding-top:2px; }
+  .rows .v{ color:var(--dim); }
+  .rows .v strong{ display:block; color:var(--ink); font-weight:600; }
+  .objective{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; }
+  .objective p{ font-family:var(--display); font-size:21px; line-height:1.35; font-weight:500; color:var(--ink); margin:0; text-wrap:balance; }
+  .objective p + p{ margin-top:14px; }
+
+  .takeaway{ border-left:3px solid var(--teal); padding:2px 0 2px 18px; color:var(--ink); }
+  .back{ margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+  footer{ border-top:1px solid var(--line); padding:24px 0; }
+  .foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+         font-family:var(--mono); font-size:12px; color:var(--faint); }
+  .foot a{ color:var(--faint); margin-left:14px; }
+  .foot a:hover{ color:var(--teal); }
+  @media (max-width:560px){ .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; } .objective p{ font-size:19px; } }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .fig .st{ transition:none; } figure.pre .st{ opacity:1; } }
+  @media print{ nav.site-nav{ position:static; } .theme-toggle, #progress, .replay{ display:none !important; } figure.pre .st{ opacity:1 !important; } }
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="site-nav" aria-label="Lab">
+  <div class="nav-inner">
+  <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
+  <a class="brand-lab" href="../">/ lab</a>
+  <div class="nav-right">
+    <div class="lab-nav">
+      <a href="../lattice/">Lattice</a>
+      <a href="../../designing-agentic-ai/">Agent topologies</a>
+      <a href="../skills/">Skills</a>
+      <a href="../learn/">Learn</a>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="system" aria-pressed="true"  title="Match system" aria-label="System theme">&#9680;</button>
+      <button type="button" data-theme-set="light"  aria-pressed="false" title="Light"        aria-label="Light theme">&#9728;</button>
+      <button type="button" data-theme-set="dark"   aria-pressed="false" title="Dark"         aria-label="Dark theme">&#9790;</button>
+    </div>
+  </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">The lab / field note</div>
+    <h1>Rebuilding the work from what it has to achieve</h1>
+    <p class="meta">Field note &middot; October 2026</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <p>Alex is looking for a home and gives Maya, a real estate agent, a brief in 2 sentences.</p>
+    <blockquote class="said">&ldquo;I'm looking in Harbour District, under 5 million, with at least four bedrooms and a pool. I'd love somewhere quiet to read outside.&rdquo;</blockquote>
+    <p>Alex, Maya, and the listings are made up. In my lunch-and-learn talks on AI agents, I ask everyone to put themselves in a real estate agent's shoes, and Maya's work is the example I use to redesign a job.</p>
+    <p>Of the 5 things Alex asks for, 4 are things software can check. A home is in Harbour District or it isn't, and the same goes for the price, the bedrooms, and the pool. No listing says whether a garden is quiet enough to read in, so in Maya's shoes the fifth needs your experience of the area, and a visit.</p>
+
+    <!-- F1 · slide 34 · redraw, static -->
+    <figure>
+      <svg class="fig wide" viewBox="0 0 720 166" role="img" aria-label="Alex&#x27;s brief split in two. Four criteria that software can check: Harbour District, under 5 million US dollars, 4 or more bedrooms, and a pool. One criterion, a quiet place to read outside, needs the agent&#x27;s experience and a visit."><defs><marker id="f1a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs><text class="cap" x="0" y="12">4 THINGS SOFTWARE CAN CHECK</text><rect class="tool" x="0.5" y="24.5" width="170.0" height="48"/><text class="h" x="85.5" y="54" text-anchor="middle">Harbour District</text><rect class="tool" x="183.5" y="24.5" width="170.0" height="48"/><text class="h" x="268.5" y="54" text-anchor="middle">Under USD 5 million</text><rect class="tool" x="366.5" y="24.5" width="170.0" height="48"/><text class="h" x="451.5" y="54" text-anchor="middle">4+ bedrooms</text><rect class="tool" x="549.5" y="24.5" width="170.0" height="48"/><text class="h" x="634.5" y="54" text-anchor="middle">A pool</text><text class="cap" x="0" y="104">1 THING THAT NEEDS A PERSON</text><rect class="ctx" x=".5" y="116.5" width="353.0" height="48"/><text class="h" x="16" y="146">A quiet place to read outside</text><path class="edge" d="M356.0,140.5 L388.0,140.5" marker-end="url(#f1a)"/><text class="bi big" x="398.0" y="145">Needs your experience, and a visit</text></svg>
+      <svg class="fig narrow" viewBox="0 0 340 236" role="img" aria-label="Alex&#x27;s brief split in two. Four criteria that software can check: Harbour District, under 5 million US dollars, 4 or more bedrooms, and a pool. One criterion, a quiet place to read outside, needs the agent&#x27;s experience and a visit."><defs><marker id="f1na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs><text class="cap" x="0" y="12">4 THINGS SOFTWARE CAN CHECK</text><rect class="tool" x="0.5" y="22.5" width="165.0" height="40"/><text class="hs" x="83.0" y="47" text-anchor="middle">Harbour District</text><rect class="tool" x="174.5" y="22.5" width="165.0" height="40"/><text class="hs" x="257.0" y="47" text-anchor="middle">Under USD 5 million</text><rect class="tool" x="0.5" y="70.5" width="165.0" height="40"/><text class="hs" x="83.0" y="95" text-anchor="middle">4+ bedrooms</text><rect class="tool" x="174.5" y="70.5" width="165.0" height="40"/><text class="hs" x="257.0" y="95" text-anchor="middle">A pool</text><text class="cap" x="0" y="138">1 THING THAT NEEDS A PERSON</text><rect class="ctx" x=".5" y="148.5" width="339" height="40"/><text class="hs" x="12" y="173">A quiet place to read outside</text><path class="edge" d="M30,189 L30,207" marker-end="url(#f1na)"/><text class="bi big" x="30" y="230">Needs your experience, and a visit</text></svg>
+    </figure>
+
+    <p>I redesign a job in 3 stages: understand the work (interviews and a map of how it's done today), redesign it from the outcome (the workflow and who does what, together), and then implement it.</p>
+
+    <h2 id="listen">Start with interviews</h2>
+    <p>The first stage is interviewing the people who do the work. I can't interview Maya, but in my own interviews, the least-liked work is often moving information from one place to another, and the favorite is helping people.</p>
+    <p>That tells me where to look but it doesn't tell me what to build. For that I need to see the work itself, step by step, including the work that never shows up as a step.</p>
+
+    <h2 id="today">Map the work as it's done today</h2>
+    <p>Arranging a visit for Alex takes 7 steps, from the brief to the visit itself.</p>
+
+    <!-- F2 · slide 36 · redraw, builds on scroll -->
+    <figure class="build" data-step="420">
+      <svg class="fig wide" viewBox="0 0 720 340" role="img" aria-label="How Maya, a real estate agent, arranges a visit today, in 7 steps: the buyer brief is received by Alex and Maya, Maya searches multiple sites (the longest step), Maya compares and gathers details, Maya writes and sends the options, Alex chooses a home to visit, Maya, Alex, and the listing rep agree a visit time, and Maya and Alex attend the visit. Between the steps Maya works by hand: she types the brief into Marketplace North, types it again into Marketplace South, copies prices, details, and pictures, rebuilds the email by hand, trades times by text, and remembers her other showings and the drive. If Alex wants different options, Maya clarifies the brief with Alex and the process goes back to the start."><defs><marker id="f2a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs><text class="redcap" x="149.3" y="22" text-anchor="middle">LONGEST STEP</text><text class="act" x="44.0" y="63" text-anchor="middle">ALEX AND MAYA</text><rect class="ctx" x="0.5" y="72.5" width="87" height="68"/><text class="bi" x="44.0" y="103.0" text-anchor="middle">Buyer brief</text><text class="bi" x="44.0" y="117.0" text-anchor="middle">received</text><path class="edge" d="M89.0,106.5 L100.3,106.5" marker-end="url(#f2a)"/><text class="act" x="149.3" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="105.8" y="72.5" width="87" height="68"/><text class="bi" x="149.3" y="103.0" text-anchor="middle">Search</text><text class="bi" x="149.3" y="117.0" text-anchor="middle">multiple sites</text><path class="edge" d="M194.3,106.5 L205.7,106.5" marker-end="url(#f2a)"/><text class="act" x="254.7" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="211.2" y="72.5" width="87" height="68"/><text class="bi" x="254.7" y="103.0" text-anchor="middle">Compare and</text><text class="bi" x="254.7" y="117.0" text-anchor="middle">gather details</text><path class="edge" d="M299.7,106.5 L311.0,106.5" marker-end="url(#f2a)"/><text class="act" x="360.0" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="316.5" y="72.5" width="87" height="68"/><text class="bi" x="360.0" y="96.0" text-anchor="middle">Write and</text><text class="bi" x="360.0" y="110.0" text-anchor="middle">send the</text><text class="bi" x="360.0" y="124.0" text-anchor="middle">options</text><path class="edge" d="M405.0,106.5 L416.3,106.5" marker-end="url(#f2a)"/><text class="act" x="465.3" y="63" text-anchor="middle">ALEX</text><rect class="ctx" x="421.8" y="72.5" width="87" height="68"/><text class="bi" x="465.3" y="103.0" text-anchor="middle">Choose a</text><text class="bi" x="465.3" y="117.0" text-anchor="middle">home to visit</text><path class="edge" d="M510.3,106.5 L521.7,106.5" marker-end="url(#f2a)"/><text class="act" x="570.7" y="51" text-anchor="middle">MAYA, ALEX, AND</text><text class="act" x="570.7" y="63" text-anchor="middle">THE LISTING REP</text><rect class="ctx" x="527.2" y="72.5" width="87" height="68"/><text class="bi" x="570.7" y="103.0" text-anchor="middle">Agree a</text><text class="bi" x="570.7" y="117.0" text-anchor="middle">visit time</text><path class="edge" d="M615.7,106.5 L627.0,106.5" marker-end="url(#f2a)"/><text class="act" x="676.0" y="63" text-anchor="middle">MAYA AND ALEX</text><rect class="ctx" x="632.5" y="72.5" width="87" height="68"/><text class="bi" x="676.0" y="103.0" text-anchor="middle">Attend the</text><text class="bi" x="676.0" y="117.0" text-anchor="middle">visit</text><g class="st" data-s="1"><text class="redcap" x="0" y="188">BY HAND</text><text class="redcap" x="0" y="201">BETWEEN</text><text class="redcap" x="0" y="214">STEPS</text></g><g class="st" data-s="1"><path class="drop" d="M149.3,141 L149.3,172"/><rect class="pain" x="99.8" y="172.5" width="99" height="57"/><text class="bi" x="149.3" y="191.5" text-anchor="middle">Types the brief</text><text class="bi" x="149.3" y="205.0" text-anchor="middle">into Marketplace</text><text class="bi" x="149.3" y="218.5" text-anchor="middle">North</text></g><g class="st" data-s="2"><rect class="pain" x="99.8" y="238.5" width="99" height="57"/><text class="bi" x="149.3" y="257.5" text-anchor="middle">Types it again</text><text class="bi" x="149.3" y="271.0" text-anchor="middle">into Marketplace</text><text class="bi" x="149.3" y="284.5" text-anchor="middle">South</text></g><g class="st" data-s="3"><path class="drop" d="M254.7,141 L254.7,172"/><rect class="pain" x="205.2" y="172.5" width="99" height="57"/><text class="bi" x="254.7" y="191.5" text-anchor="middle">Copies prices,</text><text class="bi" x="254.7" y="205.0" text-anchor="middle">details, and</text><text class="bi" x="254.7" y="218.5" text-anchor="middle">pictures</text></g><g class="st" data-s="4"><path class="drop" d="M360.0,141 L360.0,172"/><rect class="pain" x="310.5" y="172.5" width="99" height="57"/><text class="bi" x="360.0" y="198.2" text-anchor="middle">Rebuilds the</text><text class="bi" x="360.0" y="211.8" text-anchor="middle">email by hand</text></g><g class="st" data-s="5"><path class="drop" d="M570.7,141 L570.7,172"/><rect class="pain" x="521.2" y="172.5" width="99" height="57"/><text class="bi" x="570.7" y="198.2" text-anchor="middle">Trades times</text><text class="bi" x="570.7" y="211.8" text-anchor="middle">by text</text></g><g class="st" data-s="6"><rect class="pain" x="521.2" y="238.5" width="99" height="57"/><text class="bi" x="570.7" y="257.5" text-anchor="middle">Remembers her</text><text class="bi" x="570.7" y="271.0" text-anchor="middle">other showings</text><text class="bi" x="570.7" y="284.5" text-anchor="middle">and the drive</text></g><g class="st" data-s="7"><path class="edge" d="M465.3,141 L465.3,314 L76,314 L76,147" marker-end="url(#f2a)"/><text class="cap" x="270.7" y="332" text-anchor="middle">DIFFERENT OPTIONS: MAYA CLARIFIES THE BRIEF WITH ALEX</text></g></svg>
+      <svg class="fig narrow" viewBox="0 20 340 620" role="img" aria-label="How Maya, a real estate agent, arranges a visit today, in 7 steps: the buyer brief is received by Alex and Maya, Maya searches multiple sites (the longest step), Maya compares and gathers details, Maya writes and sends the options, Alex chooses a home to visit, Maya, Alex, and the listing rep agree a visit time, and Maya and Alex attend the visit. Between the steps Maya works by hand: she types the brief into Marketplace North, types it again into Marketplace South, copies prices, details, and pictures, rebuilds the email by hand, trades times by text, and remembers her other showings and the drive. If Alex wants different options, Maya clarifies the brief with Alex and the process goes back to the start."><defs><marker id="f2na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs><rect class="ctx" x=".5" y="24.5" width="300" height="44"/><text class="act" x="10" y="41">ALEX AND MAYA</text><text class="bi" x="10" y="59">Buyer brief received</text><rect class="ctx" x=".5" y="84.5" width="300" height="44"/><text class="act" x="10" y="101">MAYA</text><text class="bi" x="10" y="119">Search multiple sites</text><text class="redcap" x="292" y="101" text-anchor="end">LONGEST STEP</text><g class="st" data-s="1"><path class="drop" d="M50,129 L50,136"/><rect class="pain" x="36.5" y="136.5" width="264" height="26"/><text class="bi" x="46" y="153">Types the brief into Marketplace North</text></g><g class="st" data-s="2"><rect class="pain" x="36.5" y="166.5" width="264" height="26"/><text class="bi" x="46" y="183">Types it again into Marketplace South</text></g><rect class="ctx" x=".5" y="204.5" width="300" height="44"/><text class="act" x="10" y="221">MAYA</text><text class="bi" x="10" y="239">Compare and gather details</text><g class="st" data-s="3"><path class="drop" d="M50,249 L50,256"/><rect class="pain" x="36.5" y="256.5" width="264" height="26"/><text class="bi" x="46" y="273">Copies prices, details, and pictures</text></g><rect class="ctx" x=".5" y="294.5" width="300" height="44"/><text class="act" x="10" y="311">MAYA</text><text class="bi" x="10" y="329">Write and send the options</text><g class="st" data-s="4"><path class="drop" d="M50,339 L50,346"/><rect class="pain" x="36.5" y="346.5" width="264" height="26"/><text class="bi" x="46" y="363">Rebuilds the email by hand</text></g><rect class="ctx" x=".5" y="384.5" width="300" height="44"/><text class="act" x="10" y="401">ALEX</text><text class="bi" x="10" y="419">Choose a home to visit</text><rect class="ctx" x=".5" y="472.5" width="300" height="44"/><text class="act" x="10" y="489">MAYA, ALEX, AND THE LISTING REP</text><text class="bi" x="10" y="507">Agree a visit time</text><g class="st" data-s="5"><path class="drop" d="M50,517 L50,524"/><rect class="pain" x="36.5" y="524.5" width="264" height="26"/><text class="bi" x="46" y="541">Trades times by text</text></g><g class="st" data-s="6"><rect class="pain" x="36.5" y="554.5" width="264" height="26"/><text class="bi" x="46" y="571">Remembers her other showings and the drive</text></g><rect class="ctx" x=".5" y="592.5" width="300" height="44"/><text class="act" x="10" y="609">MAYA AND ALEX</text><text class="bi" x="10" y="627">Attend the visit</text><path class="edge" d="M14,69 L14,79" marker-end="url(#f2na)"/><path class="edge" d="M14,129 L14,199" marker-end="url(#f2na)"/><path class="edge" d="M14,249 L14,289" marker-end="url(#f2na)"/><path class="edge" d="M14,339 L14,379" marker-end="url(#f2na)"/><path class="edge" d="M14,429 L14,467" marker-end="url(#f2na)"/><path class="edge" d="M14,517 L14,587" marker-end="url(#f2na)"/><g class="st" data-s="7"><path class="edge" d="M301,406.0 L324,406.0 L324,46.0 L307,46.0" marker-end="url(#f2na)"/><text class="cap" x="296" y="444" text-anchor="end">DIFFERENT OPTIONS: MAYA</text><text class="cap" x="296" y="457" text-anchor="end">CLARIFIES THE BRIEF WITH ALEX</text></g></svg>
+      <figcaption><span>The by-hand work happens between the steps.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
+    </figure>
+
+    <p>Maya is in 6 of the 7 steps and does 3 of them on her own. The search is the longest step, and it's where she types the same brief into 2 sites. None of the by-hand work shows up as a step of its own, because it's the work of moving information from one step to the next. If none of the options fit, Maya goes back to Alex to clarify the brief and the whole thing starts again.</p>
+
+    <h2 id="wishlist">Maya's wishlist</h2>
+    <p>When you ask Maya what would help, she gives a wishlist: &ldquo;All sites in one place&rdquo; for the search, &ldquo;Copy details faster&rdquo; for comparing and gathering, and &ldquo;Help drafting emails&rdquo; for writing the options. Each item is a faster version of a step she already does, which is what people usually describe when you ask them what they want.</p>
+    <p>If Maya gets her wishlist, what could still hold it up?</p>
+
+    <!-- F3 · slides 37 and 38 · redraw, builds on scroll -->
+    <figure class="build" data-step="600">
+      <svg class="fig wide" viewBox="0 0 720 340" role="img" aria-label="The same map with Maya&#x27;s wishlist laid over it. All sites in one place means less re-entering at the search step, copy details faster means less copying at the compare step, and help drafting emails gives a faster first draft. Maya still judges fit and checks details, then reviews and sends. Three steps still hold the process up: Alex&#x27;s choice, availability, and the visit itself. Trading times by text and remembering her other showings and the drive stay by hand."><defs><marker id="f3a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs><text class="act" x="44.0" y="63" text-anchor="middle">ALEX AND MAYA</text><rect class="ctx" x="0.5" y="72.5" width="87" height="68"/><text class="bi" x="44.0" y="103.0" text-anchor="middle">Buyer brief</text><text class="bi" x="44.0" y="117.0" text-anchor="middle">received</text><path class="edge" d="M89.0,106.5 L100.3,106.5" marker-end="url(#f3a)"/><text class="act" x="149.3" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="105.8" y="72.5" width="87" height="68"/><text class="bi" x="149.3" y="103.0" text-anchor="middle">Search</text><text class="bi" x="149.3" y="117.0" text-anchor="middle">multiple sites</text><path class="edge" d="M194.3,106.5 L205.7,106.5" marker-end="url(#f3a)"/><text class="act" x="254.7" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="211.2" y="72.5" width="87" height="68"/><text class="bi" x="254.7" y="103.0" text-anchor="middle">Compare and</text><text class="bi" x="254.7" y="117.0" text-anchor="middle">gather details</text><path class="edge" d="M299.7,106.5 L311.0,106.5" marker-end="url(#f3a)"/><text class="act" x="360.0" y="63" text-anchor="middle">MAYA</text><rect class="ctx" x="316.5" y="72.5" width="87" height="68"/><text class="bi" x="360.0" y="96.0" text-anchor="middle">Write and</text><text class="bi" x="360.0" y="110.0" text-anchor="middle">send the</text><text class="bi" x="360.0" y="124.0" text-anchor="middle">options</text><path class="edge" d="M405.0,106.5 L416.3,106.5" marker-end="url(#f3a)"/><text class="act" x="465.3" y="63" text-anchor="middle">ALEX</text><rect class="ctx" x="421.8" y="72.5" width="87" height="68"/><text class="bi" x="465.3" y="103.0" text-anchor="middle">Choose a</text><text class="bi" x="465.3" y="117.0" text-anchor="middle">home to visit</text><path class="edge" d="M510.3,106.5 L521.7,106.5" marker-end="url(#f3a)"/><text class="act" x="570.7" y="51" text-anchor="middle">MAYA, ALEX, AND</text><text class="act" x="570.7" y="63" text-anchor="middle">THE LISTING REP</text><rect class="ctx" x="527.2" y="72.5" width="87" height="68"/><text class="bi" x="570.7" y="103.0" text-anchor="middle">Agree a</text><text class="bi" x="570.7" y="117.0" text-anchor="middle">visit time</text><path class="edge" d="M615.7,106.5 L627.0,106.5" marker-end="url(#f3a)"/><text class="act" x="676.0" y="63" text-anchor="middle">MAYA AND ALEX</text><rect class="ctx" x="632.5" y="72.5" width="87" height="68"/><text class="bi" x="676.0" y="103.0" text-anchor="middle">Attend the</text><text class="bi" x="676.0" y="117.0" text-anchor="middle">visit</text><text class="redcap" x="0" y="188">BY HAND</text><text class="redcap" x="0" y="201">BETWEEN</text><text class="redcap" x="0" y="214">STEPS</text><path class="drop" d="M149.3,141 L149.3,172"/><rect class="pain" x="99.8" y="172.5" width="99" height="57"/><text class="bi" x="149.3" y="191.5" text-anchor="middle">Types the brief</text><text class="bi" x="149.3" y="205.0" text-anchor="middle">into Marketplace</text><text class="bi" x="149.3" y="218.5" text-anchor="middle">North</text><rect class="pain" x="99.8" y="238.5" width="99" height="57"/><text class="bi" x="149.3" y="257.5" text-anchor="middle">Types it again</text><text class="bi" x="149.3" y="271.0" text-anchor="middle">into Marketplace</text><text class="bi" x="149.3" y="284.5" text-anchor="middle">South</text><path class="drop" d="M254.7,141 L254.7,172"/><rect class="pain" x="205.2" y="172.5" width="99" height="57"/><text class="bi" x="254.7" y="191.5" text-anchor="middle">Copies prices,</text><text class="bi" x="254.7" y="205.0" text-anchor="middle">details, and</text><text class="bi" x="254.7" y="218.5" text-anchor="middle">pictures</text><path class="drop" d="M360.0,141 L360.0,172"/><rect class="pain" x="310.5" y="172.5" width="99" height="57"/><text class="bi" x="360.0" y="198.2" text-anchor="middle">Rebuilds the</text><text class="bi" x="360.0" y="211.8" text-anchor="middle">email by hand</text><path class="drop" d="M570.7,141 L570.7,172"/><rect class="pain" x="521.2" y="172.5" width="99" height="57"/><text class="bi" x="570.7" y="198.2" text-anchor="middle">Trades times</text><text class="bi" x="570.7" y="211.8" text-anchor="middle">by text</text><rect class="pain" x="521.2" y="238.5" width="99" height="57"/><text class="bi" x="570.7" y="257.5" text-anchor="middle">Remembers her</text><text class="bi" x="570.7" y="271.0" text-anchor="middle">other showings</text><text class="bi" x="570.7" y="284.5" text-anchor="middle">and the drive</text><path class="edge" d="M465.3,141 L465.3,314 L76,314 L76,147" marker-end="url(#f3a)"/><text class="cap" x="270.7" y="332" text-anchor="middle">DIFFERENT OPTIONS: MAYA CLARIFIES THE BRIEF WITH ALEX</text><g class="st" data-s="1"><rect class="wish" x="106.3" y="73" width="86" height="67"/><rect class="tool" x="99.8" y="168.5" width="99" height="131"/><text class="bi" x="149.3" y="195.2" text-anchor="middle">“All sites in</text><text class="bi" x="149.3" y="208.8" text-anchor="middle">one place”</text><text class="tl" x="149.3" y="236.0" text-anchor="middle">Less re-entering</text></g><g class="st" data-s="2"><rect class="wish" x="211.7" y="73" width="86" height="67"/><rect class="tool" x="205.2" y="168.5" width="99" height="78"/><text class="bi" x="254.7" y="195.2" text-anchor="middle">“Copy details</text><text class="bi" x="254.7" y="208.8" text-anchor="middle">faster”</text><text class="tl" x="254.7" y="236.0" text-anchor="middle">Less copying</text></g><g class="st" data-s="3"><rect class="wish" x="317.0" y="73" width="86" height="67"/><rect class="tool" x="310.5" y="168.5" width="99" height="78"/><text class="bi" x="360.0" y="195.2" text-anchor="middle">“Help drafting</text><text class="bi" x="360.0" y="208.8" text-anchor="middle">emails”</text><text class="tl" x="360.0" y="224.5" text-anchor="middle">A faster</text><text class="tl" x="360.0" y="238.0" text-anchor="middle">first draft</text></g><g class="st" data-s="4"><rect class="ctx" x="211.2" y="2.5" width="87" height="30"/><text class="bs" x="254.7" y="14.5" text-anchor="middle">Judges fit,</text><text class="bs" x="254.7" y="26.5" text-anchor="middle">checks details</text><rect class="ctx" x="316.5" y="2.5" width="87" height="30"/><text class="bs" x="360.0" y="14.5" text-anchor="middle">Reviews,</text><text class="bs" x="360.0" y="26.5" text-anchor="middle">sends</text></g><g class="st" data-s="5"><rect class="block" x="422.3" y="73" width="86" height="67"/><rect class="pain" x="421.8" y="2.5" width="87" height="30"/><text class="rd" x="465.3" y="21.5" text-anchor="middle">Alex’s choice</text></g><g class="st" data-s="6"><rect class="block" x="527.7" y="73" width="86" height="67"/><rect class="pain" x="527.2" y="2.5" width="87" height="30"/><text class="rd" x="570.7" y="21.5" text-anchor="middle">Availability</text></g><g class="st" data-s="7"><rect class="block" x="633.0" y="73" width="86" height="67"/><rect class="pain" x="632.5" y="2.5" width="87" height="30"/><text class="rd" x="676.0" y="14.5" text-anchor="middle">The visit</text><text class="rd" x="676.0" y="26.5" text-anchor="middle">itself</text></g></svg>
+      <svg class="fig narrow" viewBox="0 20 340 652" role="img" aria-label="The same map with Maya&#x27;s wishlist laid over it. All sites in one place means less re-entering at the search step, copy details faster means less copying at the compare step, and help drafting emails gives a faster first draft. Maya still judges fit and checks details, then reviews and sends. Three steps still hold the process up: Alex&#x27;s choice, availability, and the visit itself. Trading times by text and remembering her other showings and the drive stay by hand."><defs><marker id="f3na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs><rect class="ctx" x=".5" y="24.5" width="300" height="44"/><text class="act" x="10" y="41">ALEX AND MAYA</text><text class="bi" x="10" y="59">Buyer brief received</text><rect class="ctx" x=".5" y="84.5" width="300" height="44"/><text class="act" x="10" y="101">MAYA</text><text class="bi" x="10" y="119">Search multiple sites</text><path class="drop" d="M50,129 L50,136"/><rect class="pain" x="36.5" y="136.5" width="264" height="26"/><text class="bi" x="46" y="153">Types the brief into Marketplace North</text><rect class="pain" x="36.5" y="166.5" width="264" height="26"/><text class="bi" x="46" y="183">Types it again into Marketplace South</text><rect class="ctx" x=".5" y="204.5" width="300" height="44"/><text class="act" x="10" y="221">MAYA</text><text class="bi" x="10" y="239">Compare and gather details</text><path class="drop" d="M50,249 L50,256"/><rect class="pain" x="36.5" y="256.5" width="264" height="26"/><text class="bi" x="46" y="273">Copies prices, details, and pictures</text><rect class="ctx" x=".5" y="310.5" width="300" height="44"/><text class="act" x="10" y="327">MAYA</text><text class="bi" x="10" y="345">Write and send the options</text><path class="drop" d="M50,355 L50,362"/><rect class="pain" x="36.5" y="362.5" width="264" height="26"/><text class="bi" x="46" y="379">Rebuilds the email by hand</text><rect class="ctx" x=".5" y="416.5" width="300" height="44"/><text class="act" x="10" y="433">ALEX</text><text class="bi" x="10" y="451">Choose a home to visit</text><rect class="ctx" x=".5" y="504.5" width="300" height="44"/><text class="act" x="10" y="521">MAYA, ALEX, AND THE LISTING REP</text><text class="bi" x="10" y="539">Agree a visit time</text><path class="drop" d="M50,549 L50,556"/><rect class="pain" x="36.5" y="556.5" width="264" height="26"/><text class="bi" x="46" y="573">Trades times by text</text><rect class="pain" x="36.5" y="586.5" width="264" height="26"/><text class="bi" x="46" y="603">Remembers her other showings and the drive</text><rect class="ctx" x=".5" y="624.5" width="300" height="44"/><text class="act" x="10" y="641">MAYA AND ALEX</text><text class="bi" x="10" y="659">Attend the visit</text><path class="edge" d="M14,69 L14,79" marker-end="url(#f3na)"/><path class="edge" d="M14,129 L14,199" marker-end="url(#f3na)"/><path class="edge" d="M14,249 L14,305" marker-end="url(#f3na)"/><path class="edge" d="M14,355 L14,411" marker-end="url(#f3na)"/><path class="edge" d="M14,461 L14,499" marker-end="url(#f3na)"/><path class="edge" d="M14,549 L14,619" marker-end="url(#f3na)"/><path class="edge" d="M301,438.0 L324,438.0 L324,46.0 L307,46.0" marker-end="url(#f3na)"/><text class="cap" x="296" y="476" text-anchor="end">DIFFERENT OPTIONS: MAYA</text><text class="cap" x="296" y="489" text-anchor="end">CLARIFIES THE BRIEF WITH ALEX</text><g class="st" data-s="1"><rect class="wish" x="1.5" y="85.5" width="298" height="42"/><rect class="tool" x="36.5" y="136.5" width="264" height="56"/><text class="bi" x="46" y="161.0">“All sites in one place”</text><text class="tl" x="46" y="176.0">Less re-entering</text></g><g class="st" data-s="2"><rect class="wish" x="1.5" y="205.5" width="298" height="42"/><rect class="tool" x="36.5" y="256.5" width="264" height="42"/><text class="bi" x="46" y="274.0">“Copy details faster”</text><text class="tl" x="46" y="289.0">Less copying</text></g><g class="st" data-s="3"><rect class="wish" x="1.5" y="311.5" width="298" height="42"/><rect class="tool" x="36.5" y="362.5" width="264" height="42"/><text class="bi" x="46" y="380.0">“Help drafting emails”</text><text class="tl" x="46" y="395.0">A faster first draft</text></g><g class="st" data-s="4"><text class="cx" x="292" y="221" text-anchor="end">Judges fit, checks details</text><text class="cx" x="292" y="327" text-anchor="end">Reviews, sends</text></g><g class="st" data-s="5"><rect class="block" x="1.5" y="417.5" width="298" height="42"/><text class="rd" x="292" y="451" text-anchor="end">Alex’s choice</text></g><g class="st" data-s="6"><rect class="block" x="1.5" y="505.5" width="298" height="42"/><text class="rd" x="292" y="539" text-anchor="end">Availability</text></g><g class="st" data-s="7"><rect class="block" x="1.5" y="625.5" width="298" height="42"/><text class="rd" x="292" y="659" text-anchor="end">The visit itself</text></g></svg>
+      <figcaption><span>Alex's choice, availability, and the visit still hold it up.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
+    </figure>
+
+    <p>Building from the wishlist speeds up the 3 steps Maya does on her own but leaves the hold-ups where they are. Alex still has to choose a home, 3 people still have to find a time that works for all of them, and Maya still trades times by text and remembers her other showings and the drive.</p>
+
+    <h2 id="first-principles">Start from what the work has to achieve</h2>
+    <p>First-principles thinking here means rebuilding Maya's work from what it has to achieve. I break it into 4 parts, and the fourth brings in an assistant: an AI model working inside a harness (the software that runs the process around the model), with the information it's given (context) and the actions it can take (tools), as I described in the <a href="../harness/#parts">last post</a>.</p>
+
+    <!-- F4 · slide 39 · HTML rows -->
+    <figure>
+      <div class="rows">
+        <div class="r"><div class="k">1</div><div class="v"><strong>Start with the outcome</strong>What should Alex and Maya end up with?</div></div>
+        <div class="r"><div class="k">2</div><div class="v"><strong>Set aside how it's done today</strong>Maya re-enters the brief on each site and copies details into an email. That's one way to do it.</div></div>
+        <div class="r"><div class="k">3</div><div class="v"><strong>Find what the work needs</strong>Alex's brief, listing facts with their sources, Maya's judgment, and Alex's choice.</div></div>
+        <div class="r"><div class="k">4</div><div class="v"><strong>Build the simplest flow from that</strong>Enter the brief once. Software and the assistant search and gather. Maya reviews.</div></div>
+      </div>
+    </figure>
+
+    <p>The wishlist skips the second part, because each wish keeps a step from how the work is done today and makes it faster. The list in the third part follows Alex's brief. The listing facts cover the 4 things software can check, and those checks are exact rules (a price is under 5 million or it isn't), so they don't need a model. Maya's judgment covers the quiet place to read outside, and Alex's choice stays with Alex.</p>
+
+    <h2 id="objective">What is the objective?</h2>
+    <p>The first part needs the outcome written down. I wrote it as 2 sentences, one for the client and one for the person doing the work.</p>
+
+    <!-- F5 · slide 40 · callout -->
+    <figure class="objective">
+      <p>Alex receives suitable, trustworthy options and can choose a home to visit.</p>
+      <p>Maya can spend her time helping clients.</p>
+    </figure>
+
+    <p>The first sentence is about what Alex ends up with, and it says nothing about how many sites get searched or how fast an email goes out. By &ldquo;suitable&rdquo; I mean the options fit the whole brief, including the quiet place to read outside, and by &ldquo;trustworthy&rdquo; I mean each fact comes with its source so Maya and Alex can check it. The second sentence is about Maya spending her time helping clients, which is the work I described above as the favorite.</p>
+    <p class="takeaway">The takeaway from all of this: before you build what people ask for, write down what the work has to achieve, for the client and for the person doing it. Then set aside how it's done today and build the simplest flow from what the work actually needs.</p>
+    <p>In <a href="../redesign/">the next post</a>, I redesign Maya's work from that objective and look at what it means for her.</p>
+
+    <div class="back">
+      <a href="../#notes">&larr; all field notes</a> &nbsp;&middot;&nbsp; <a href="../harness/">the previous field note</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>hamz.ai &middot; Hamza Malik &middot; The Lab</span>
+    <span>
+      <a href="https://github.com/HamzaYM">GitHub</a>
+      <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="../../builder/">Builder</a>
+      <a href="https://www.hamz.ai">hamz.ai &rarr;</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll progress */
+  var bar = document.getElementById('progress');
+  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
+    bar.style.width = max>0 ? (h.scrollTop/max*100)+'%' : '0%'; }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* build-on-scroll: figures render complete unless JS runs, motion is allowed,
+     and the figure starts below the viewport */
+  Array.prototype.forEach.call(document.querySelectorAll('figure.build'), function(f){
+    var step = +f.getAttribute('data-step') || 550, timers = [];
+    var gs = f.querySelectorAll('.st');
+    var btn = f.querySelector('.replay');
+    function play(){
+      timers.forEach(clearTimeout); timers = [];
+      f.classList.remove('pre');
+      Array.prototype.forEach.call(gs, function(g){ g.style.opacity = 0; });
+      Array.prototype.forEach.call(gs, function(g){
+        timers.push(setTimeout(function(){ g.style.opacity = 1; }, (+g.getAttribute('data-s')) * step));
+      });
+    }
+    if(reduced) return;
+    if(btn){ btn.hidden = false; btn.addEventListener('click', play); }
+    var r = f.getBoundingClientRect();
+    if('IntersectionObserver' in window && r.top > window.innerHeight){
+      f.classList.add('pre');
+      var io = new IntersectionObserver(function(e){ if(e[0].isIntersecting){ io.disconnect(); play(); } }, {threshold:.35});
+      io.observe(f);
+    }
+  });
+
+  /* theme toggle */
+  var root = document.documentElement;
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.theme-toggle button'));
+  function cur(){ try{ return localStorage.getItem('hamz-theme') || 'system'; }catch(e){ return 'system'; } }
+  function paint(v){ btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.themeSet===v ? 'true' : 'false'); }); }
+  function apply(v){
+    if(v==='light'||v==='dark'){ root.setAttribute('data-theme',v); }
+    else{ root.removeAttribute('data-theme'); }
+    try{ localStorage.setItem('hamz-theme',v); }catch(e){}
+    paint(v);
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.themeSet); }); });
+  paint(cur());
+})();
+</script>
+
+</body>
+</html>

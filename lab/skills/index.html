@@ -1,57 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
-<!--
-  hamz.ai/lab/skills · The skills library
-  Content sources, all verified this session:
-    - reliable-ai-skills repo: INDEX.md (one-liners, category grouping)
-    - reliable-ai-skills repo: skills/*/SKILL.md frontmatter (descriptions; failure-mode
-      lines on each card are derived from these, never invented)
-    - reliable-ai-skills repo: README.md (funnel story, verdict, install block verbatim)
-    - reliable-ai-skills repo: skills/*/SKILL.md bodies (the "From the skill" excerpts
-      and the "Three to start with" walkthroughs; every line is an excerpt or
-      tight paraphrase of a real SKILL.md line, none invented)
-    - the skill modals embed each SKILL.md converted to HTML at build time,
-      verbatim content, frontmatter description shown as "when to reach for it"
-    - Codex cross-check numbers (97.2%, 383 of 394 marks, one run) verified
-      against the campaign records this session
-    - the measured-alone lineage boundary (intro paragraph, five card flags,
-      footer note) quotes the README.md "July 2026 evidence lineage" column;
-      pass numbers verbatim from that column
-  Numbers follow the frozen canon: 26 distilled, 8 tested (all passed),
-  consolidated to 17; July 2026 study 26/50 -> 46/50 (92%), denominator 50.
-  NAV NOTE: updated 2026-07-13 per Hamza -- Chain and Proof were each
-  reachable from only one place in the site and not in any nav bar, so
-  they (and Notes, found in the same broader pass) were added to the
-  standard lab nav row alongside Lattice/Skills/Learn/Builder. Same nav
-  as the other lab pages.
-  Serve this file statically (no client-side render step) so
-  crawlers, link unfurlers, and AI fetchers can read it.
--->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The skills library &middot; hamz.ai / lab</title>
-<meta name="description" content="17 open-source Claude Code skills for building and operating AI systems in production. Distilled from two production codebases, reviewed adversarially, graded against pre-registered must-hits (eight sources individually, the full bundle in the effort lattice), and consolidated into a portable library.">
 <link rel="canonical" href="https://www.hamz.ai/lab/skills/">
+<meta name="description" content="17 open-source Claude Code skills for building and operating AI systems in production. Distilled from 2 production codebases and graded against pre-registered must-hits (8 sources individually, the full bundle in the effort lattice).">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="hamz.ai">
 <meta property="og:title" content="The skills library · hamz.ai / lab">
-<meta property="og:description" content="17 open-source Claude Code skills for building and operating AI systems in production. Distilled from two production codebases, reviewed adversarially, graded against pre-registered must-hits (eight sources individually, the full bundle in the effort lattice), and consolidated into a portable library.">
+<meta property="og:description" content="17 open-source Claude Code skills for building and operating AI systems in production. Distilled from 2 production codebases and graded against pre-registered must-hits (8 sources individually, the full bundle in the effort lattice).">
 <meta property="og:url" content="https://www.hamz.ai/lab/skills/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.hamz.ai/lab/og/lab.png">
 <meta property="og:image" content="https://www.hamz.ai/lab/og/lab.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Assurance Chain card: an A/B on must-hit pass rate, 26 of 50 passed with no skills, 46 of 50 with the library loaded.">
+<meta property="og:image:alt" content="A card titled The Assurance Chain comparing must-hit pass rates in the July 2026 A/B: 26 of 50 (52%) with no skills and 46 of 50 (92%) with the skills loaded.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "The skills library",
   "url": "https://www.hamz.ai/lab/skills/",
-  "dateModified": "2026-07-11",
+  "dateModified": "2026-11-28",
   "about": "AI agent skills",
   "author": {
     "@type": "Person",
@@ -59,338 +31,304 @@
     "url": "https://www.hamz.ai",
     "sameAs": ["https://linkedin.com/in/hamzaymalik", "https://github.com/HamzaYM"]
   },
-  "description": "17 open-source Claude Code skills for building and operating AI systems in production. Distilled from two production codebases, reviewed adversarially, graded against pre-registered must-hits (eight sources individually, the full bundle in the effort lattice), and consolidated into a portable library."
+  "description": "17 open-source Claude Code skills for building and operating AI systems in production. Distilled from 2 production codebases and graded against pre-registered must-hits (8 sources individually, the full bundle in the effort lattice)."
 }
 </script>
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAH0CAMAAAD8CC+4AAAADFBMVEVMaXEq2K8q164r16/NCOJgAAAAA3RSTlMAQrYaO//gAAAACXBIWXMAAAsSAAALEgHS3X78AAAEiklEQVR42u3dAWrjQAxA0Ui+/53bLcsWdglL3Blbit4/QDrkVbLjQvN4SJIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkaWyR5/PudUU/TgcduqALuqALuqALuqALuqALuqALOnTo0KFDhw4dOnRBF3RBF3RBF3RBF3RBF3RBF3To0KFDhw4dOnTogi7ogi7ogi7ogi7ogi7ogi7o0KFDhw4dOnTo0AVd0AVd0AVd0AVd0AVd0AVd0KFDhw4dOnTo0KELuqALuqALuqALuqALuqALuqALOnTo0KFDhw4dOnRBF3RBF3RBF3T1RY/P8rP4nTf/jdG/rJ+8xK9fAQhvhf5c+69XIv8e6JEvvhr45uiviv+BB9IU/aQ497boPxLn3hB9gTj2XuhxLIx7B/Sl5Ng7oC8nx14dfdW1HHsf9F3k/qpTFj2OvRn2euh57M6Or4a+39yOL4Yex0UZ9jLol5lTr4N+XJgVXwM9j0sz7AXQL4/6QHQrfiI69Yno1CeiHweygehu5yaiU5+ITn0iOvWJ6NQnoruHn4ju8/pAdOoT0alPRHczNxGd+kR0t/AT0V3WB6Jb8BPRqU9Ed1mfiO6yPhDdgp+IbsFPRLfgB6Jb8BPRLfiJ6Bb8QHQLfiK6UR+IbtQnohv1gehGfSK6UR+IbtQnohv1gehGfSK6UR+IbtQLoud3Rn0Aev77vaqx4WsBWFZBz+f/t3s1vFEvgf7ff9S+lh3m/eh59c93K3c3elx/Avv9XvTXhi7t9/7oedMh7Pfb0E99z07a753R48Zz4LwF/fzXaYX93hQ97z2J/X4D+g8nzX5viB63n8V+7/dELOz3ZuhR4TRAL0Vfs1nTfm+EvurdTvu9DXoUOQ/069CzzIGIXoa+8kTpot4CPeqcyH7v+cg7oddHz1JHQnoJ+vLLaLqoV0ePWmeC3vRxt4t6cfQdk5XQa6OXOxTT7eh7LqHpol4Z/QF9HHrUOxX0rn/fcCdXF33bG5zQy6JHwWNB7/qgO3xmq4q+caigV0XfeKOcbt+hQx/wxDOg10RP6NB9ZhuAvnWkoEOHPuEpSEKHDn3ADRN06J7DQocOHfp7oAd06J7DQocOHTp0QRd06NChQ4cOHTp06NChQ4cOHTp06NChQ4cOHTp06NChQ4cOHbqgCzp06NChQ4cOHTp06NChQ4cOHTp06NChQ4cOHTp06NChQxd0QYcOHTp06NChQ4cOHTp06NChQ4cOHTp06NChQ4cOHTp06IIu6NChQ4cOHTp06NChQ4cOHTp06NChQ4cOHTp06NChQ4cOXdAFHTp06NChQ4cOHTp06NChQ4cOHTp06NChQ4cOHTp06NChC7qgQ4cOHTp06NChQ4cOHTp06NChQ4cOHTp06NChr31v83xVD0ZVkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiQ97wOg8pfExNqvwwAAAABJRU5ErkJggg==">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>(function(){try{var s=localStorage.getItem("hamz-theme");if(s==="light"||s==="dark")document.documentElement.setAttribute("data-theme",s);}catch(e){}})();</script>
 <style>
   :root{
-    /* surfaces */
-    --bg:#0F0F0F;
-    --raised:#161616;
-    --raised-2:#1C1C1C;
-    --hover:#1C1C1C;
-    /* lines */
-    --line:#262626;
-    --line-strong:#333333;
-    /* ink */
-    --ink:#F2F2F0;
-    --dim:#9A9A94;
-    --faint:#85857F;
-    /* accent */
-    --teal:#2BD7AF;
-    --teal-dim:#1A6B58;
-    --teal-tint:rgba(43,215,175,0.08);
-    --teal-loud:#2BD7AF;
-    --amber:#D9A441;
-    /* type */
-    --display:"Space Grotesk", system-ui, sans-serif;
-    --sans:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
-    /* layout */
-    --max:1080px;
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-loud:#2BD7AF;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    /* diagram roles: model / person and context / tools and software */
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --slide:#FAF9F5;
   }
-  /* system prefers light, and the user hasn't explicitly chosen dark */
   @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
-    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFEAE3; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
-    --amber:#8F6A1B;
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
   } }
-  /* explicit light toggle wins over everything */
-  :root[data-theme="light"]{
-    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFEAE3; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
-    --amber:#8F6A1B;
+  :root[data-theme="dark"]{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58;
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
   }
-
-  *{margin:0;padding:0;box-sizing:border-box;border-radius:0 !important;}
-  [hidden]{display:none !important;}
-  html{scroll-behavior:smooth;}
-  body{ background:var(--bg); color:var(--dim); font-family:var(--sans);
-        font-size:17px; line-height:1.6; letter-spacing:-0.01em;
+  :root[data-theme="light"]{
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
         -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  h1,h2,h3,h4{ font-family:var(--display); color:var(--ink); font-weight:500; letter-spacing:-0.02em; line-height:1.08; }
+  h1,h2{ font-family:var(--display); }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
   a{ color:var(--teal); text-decoration:none; }
-  strong{ color:var(--ink); font-weight:500; }
-  ::selection{ background:var(--teal-loud); color:#0F0F0F; }
+  a:hover{ text-decoration:underline; }
   :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  code{ font-family:var(--mono); font-size:.88em; color:var(--ink); }
+  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; }
 
-  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
-
-  /* progress bar */
-  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; transition:width .1s linear; }
-
-  /* nav (opaque flavor, page ships the theme toggle) */
   nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
-  nav.site-nav .nav-inner{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding-top:13px; padding-bottom:13px; }
+  nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
   nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
   nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
   nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
-  nav.site-nav .brand-lab:hover{ color:var(--teal); }
-  nav.site-nav .nav-right{ margin-left:auto; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  .lab-nav{ display:flex; gap:14px; flex-wrap:wrap; }
-  .lab-nav a{ font-family:var(--mono); font-size:12px; color:var(--faint); padding:4px 2px; border-bottom:1px solid transparent; }
-  .lab-nav a:hover{ color:var(--teal); }
-  .lab-nav a[aria-current="page"]{ color:var(--ink); border-bottom-color:var(--teal); }
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+  @media (max-width:640px){ nav.site-nav{ position:static; } }
+  .lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+  .lab-nav a:hover{ color:var(--teal); text-decoration:none; }
   .theme-toggle{ display:flex; border:1px solid var(--line); }
-  .theme-toggle button{ background:none; border:none; border-right:1px solid var(--line); color:var(--faint);
-       font-family:var(--sans); font-size:13px; line-height:1; padding:7px 10px; cursor:pointer; transition:color .15s,background .15s; }
-  .theme-toggle button:last-child{ border-right:none; }
-  .theme-toggle button:hover{ color:var(--dim); }
-  .theme-toggle button[aria-pressed="true"]{ background:var(--teal-loud); color:#0F0F0F; }
-  @media(max-width:640px){
-    nav.site-nav{ position:static; }
-    nav.site-nav .nav-inner{ gap:8px 14px; padding-top:11px; padding-bottom:11px; }
-    nav.site-nav .nav-right{ gap:8px 12px; }
-    .lab-nav{ gap:6px 12px; }
-  }
+  .theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+  .theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
 
-  /* tooltip (same engine as the landing page) */
-  #tip{ position:fixed; z-index:300; max-width:260px; background:var(--ink); color:var(--bg);
-       font-family:var(--sans); font-size:.86rem; line-height:1.45; padding:12px 14px;
-       box-shadow:0 10px 30px rgba(0,0,0,.22); pointer-events:none;
-       opacity:0; transform:translateY(4px); transition:opacity .14s ease, transform .14s ease; }
-  #tip.show{ opacity:1; transform:none; }
-  #tip .tt{ font-family:var(--mono); font-size:.66rem; letter-spacing:.08em; text-transform:uppercase;
-       color:var(--teal-loud); display:block; margin-bottom:5px; }
-  .hot{ cursor:pointer; }
-  a.hot, span.hot{ color:var(--ink); text-decoration:underline dotted; text-decoration-color:var(--line-strong);
-       text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s; }
-  a.hot:hover, span.hot:hover{ color:var(--teal); }
+  header.hero{ padding:64px 0 8px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+  .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  main{ padding:36px 0 96px; }
+  main p{ margin-bottom:18px; color:var(--dim); }
+  main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
 
-  /* hero */
-  .hero{ padding:88px 0 60px; border-bottom:1px solid var(--line); }
-  .crumbs{ font-family:var(--mono); font-size:12px; color:var(--faint); display:flex; gap:16px; flex-wrap:wrap; margin-bottom:30px; }
-  .crumbs a{ color:var(--faint); }
-  .crumbs a:hover{ color:var(--teal); }
-  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em;
-            text-transform:uppercase; color:var(--teal); margin-bottom:22px; }
-  h1{ font-size:clamp(34px,6vw,62px); font-weight:600; line-height:1.02; max-width:20ch; margin-bottom:26px; }
-  .lede{ font-size:clamp(18px,2.3vw,22px); color:var(--dim); line-height:1.5; }
-  .hook{ margin-top:26px; font-size:16px; }
+  /* figures */
+  figure{ margin:28px 0 30px; }
 
-  /* draft banner */
-  .draft{ margin-top:34px; max-width:760px; border:1px dashed var(--amber); padding:14px 18px;
-          font-family:var(--mono); font-size:12px; color:var(--amber); letter-spacing:0.03em; }
+  [hidden]{ display:none !important; }
+  [id]{ scroll-margin-top:72px; }
+  strong{ font-weight:600; }
+  ::selection{ background:var(--teal-loud); color:#0F0F0F; }
+  .lab-nav a[aria-current="page"]{ color:var(--ink); }
+  h3,h4{ font-family:var(--display); color:var(--ink); font-weight:600; letter-spacing:-0.01em; line-height:1.3; }
+  main h3{ font-size:18px; }
+  .sub-h{ margin:40px 0 8px; }
 
-  /* sections */
-  section{ padding:76px 0; border-bottom:1px solid var(--line); }
-  .sec-eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em;
-                text-transform:uppercase; color:var(--teal); margin-bottom:16px; }
-  .sec-eyebrow .num{ color:var(--faint); margin-right:10px; }
-  h2{ font-size:clamp(26px,4vw,40px); margin-bottom:24px; max-width:24ch; }
-  section p{ margin-bottom:16px; color:var(--ink); }
-  section li{ color:var(--ink); }
-  section p:last-child{ margin-bottom:0; }
+  /* figures */
+  figure{ margin:28px 0 30px; }
+  figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-size:14px; line-height:1.5; color:var(--dim); }
+  .legend{ display:flex; flex-wrap:wrap; gap:4px 20px; margin-top:6px; font-size:14px; line-height:1.5; color:var(--dim); }
+  .legend span{ display:inline-flex; align-items:center; gap:8px; }
+  .legend i{ width:10px; height:10px; display:inline-block; }
+  .legend .lm{ background:var(--mod-f); border:1px solid var(--mod-s); }
+  .legend .lc{ background:var(--ctx-f); border:1px solid var(--ctx-s); }
+  .legend .lt{ background:var(--tool-f); border:1px solid var(--tool-s); }
+  .legend .lk{ background:var(--teal); }
+  .legend .lg{ background:var(--edge); }
+  .legend .ld{ border:1px dashed var(--fig-dim); }
 
-  /* library tools: search + filter chips (hidden until JS reveals them) */
-  .tools{ margin-top:34px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-  .tools input[type="search"]{ flex:1 1 260px; max-width:400px; background:var(--raised); border:1px solid var(--line);
-       color:var(--ink); font-family:var(--mono); font-size:13px; padding:11px 14px; appearance:none; -webkit-appearance:none; }
-  .tools input[type="search"]::placeholder{ color:var(--faint); }
-  .tools input[type="search"]:focus{ outline:2px solid var(--teal); outline-offset:0; }
-  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
-  .chips button{ background:var(--raised); border:1px solid var(--line); color:var(--dim); font-family:var(--mono);
-       font-size:11px; letter-spacing:0.04em; padding:8px 12px; cursor:pointer; transition:color .15s,background .15s,border-color .15s; }
-  .chips button:hover{ color:var(--teal); border-color:var(--teal-dim); }
-  .chips button[aria-pressed="true"]{ background:var(--teal-loud); border-color:var(--teal-loud); color:#0F0F0F; }
-  .tools-hint{ flex-basis:100%; font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:0.02em; }
-  .no-match{ margin-top:28px; font-family:var(--mono); font-size:13px; color:var(--faint);
-       border:1px dashed var(--line-strong); padding:18px 20px; max-width:760px; }
-  .no-match button{ background:none; border:none; color:var(--teal); font-family:var(--mono); font-size:13px;
-       cursor:pointer; padding:0; margin-left:8px; text-decoration:underline; }
+  /* figure 1: where the 17 came from */
+  .tally{ display:grid; gap:24px; }
+  .trow .th{ display:flex; justify-content:space-between; align-items:baseline; gap:4px 16px; flex-wrap:wrap; }
+  .trow .th b{ font-family:var(--display); font-weight:600; font-size:17px; letter-spacing:-0.01em; color:var(--fig-ink); }
+  .trow .th span{ font-family:var(--mono); font-weight:500; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
+  .ticks{ display:grid; grid-template-columns:repeat(26,minmax(0,1fr)); gap:4px; height:28px; margin-top:10px; }
+  .ticks i{ display:block; background:var(--edge); }
+  .ticks i.t{ background:var(--teal); }
+  .ticks i.d{ background:none; border:1px dashed var(--fig-dim); }
+  main .trow p{ font-size:14px; line-height:1.5; color:var(--fig-dim); margin:10px 0 0; }
 
-  /* category groups + skill cards (hairline grid) */
-  .cat{ margin-top:44px; }
-  .cat:first-of-type{ margin-top:36px; }
-  .cat-head{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; color:var(--faint); margin-bottom:12px; }
-  .cat-head b{ color:var(--ink); font-weight:500; }
-  .cards{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-          gap:1px; background:var(--line); border:1px solid var(--line); }
-  .card{ position:relative; background:var(--raised); padding:24px 24px 22px; transition:background .15s; }
-  .card:hover{ background:var(--hover); }
-  body.js-on .card{ cursor:pointer; }
-  .card .sk-tag{ display:block; font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase;
-                 color:var(--faint); margin-bottom:10px; }
-  .card span.sk-flag{ position:relative; z-index:1; display:inline-block; font-family:var(--mono); font-size:10px;
-                 letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); margin-bottom:10px; }
-  .card span.sk-flag:hover{ color:var(--teal-dim); }
-  .card .sk-name{ font-family:var(--mono); font-size:13.5px; color:var(--ink); font-weight:500; display:block; margin-bottom:12px; word-break:break-word; }
-  .card .sk-name::after{ content:""; position:absolute; inset:0; }
-  .card:hover .sk-name{ color:var(--teal); }
-  .card .sk-what{ font-size:14.5px; color:var(--dim); margin-bottom:12px; }
-  .card .sk-catch{ font-size:13px; color:var(--dim); border-top:1px solid var(--line); padding-top:12px; }
-  .card .sk-catch b{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
-                     color:var(--teal); font-weight:500; display:block; margin-bottom:4px; }
-  .card .sk-links{ position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:4px 16px; margin-top:12px; }
-  .card .sk-links a{ font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:0.02em; }
-  .card .sk-links a:hover{ color:var(--teal); }
+/* tooltip */
+#tip{position:fixed;z-index:300;max-width:300px;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.45;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s ease,transform .14s ease;}
+#tip.show{opacity:1;transform:none;}
+#tip .tt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#05705B;display:block;margin-bottom:5px;}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) #tip .tt{color:#2BD7AF;}}
+:root[data-theme="light"] #tip .tt{color:#2BD7AF;}
+.hot{cursor:help;color:var(--ink);text-decoration:underline dotted;text-decoration-color:var(--faint);text-decoration-thickness:1px;text-underline-offset:3px;}
+.hot:hover,.hot:focus-visible{color:var(--teal);}
 
-  /* featured strip: three to start with */
-  .feat-title{ font-size:clamp(20px,2.8vw,26px); margin-top:44px; }
-  .feat-note{ font-size:14px; color:var(--faint); margin-top:6px; }
-  .feat-strip{ margin-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-               gap:1px; background:var(--line); border:1px solid var(--line); }
-  .feat{ background:var(--raised); padding:26px 26px 24px; transition:background .15s; }
-  .feat:hover{ background:var(--hover); }
-  .feat .feat-tag{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--faint); margin-bottom:10px; }
-  .feat .feat-name{ font-family:var(--mono); font-size:13.5px; color:var(--ink); font-weight:500; margin-bottom:12px; word-break:break-word; }
-  .feat p{ font-size:14px; color:var(--dim); margin-bottom:0; }
-  .feat .feat-go{ display:inline-block; margin-top:14px; font-family:var(--mono); font-size:12px; color:var(--teal); }
+/* figure 2: the July 2026 study, shared figure roles */
+.g{display:block;width:100%;height:auto;font-family:var(--sans);overflow:visible;}
+.g .edge{fill:none;stroke:var(--edge);stroke-width:1.5;}
+.g .edge.key{stroke:var(--teal);}
+.g .edge.dash{stroke-dasharray:4 4;}
+.g .flow{fill:none;stroke:var(--teal-loud);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1 23;animation:flow 1.6s linear infinite;}
+@keyframes flow{to{stroke-dashoffset:-24;}}
+.g .node rect{stroke-width:1.2;}
+.g .node.model rect{fill:var(--mod-f);stroke:var(--mod-s);}
+.g .node.ctx rect{fill:var(--ctx-f);stroke:var(--ctx-s);}
+.g .node.tool rect{fill:var(--tool-f);stroke:var(--tool-s);}
+.g .node.frame rect{fill:none;stroke:var(--shell);}
+.g .node.secret rect{fill:none;stroke:var(--fig-dim);stroke-dasharray:4 4;}
+.g .node text{font-family:var(--display);font-weight:600;font-size:14px;fill:var(--fig-ink);text-anchor:middle;dominant-baseline:central;}
+.g .node .sub{font-family:var(--sans);font-weight:400;font-size:11.5px;fill:var(--fig-dim);}
+.g .node .res{font-family:var(--sans);font-weight:600;font-size:12px;fill:var(--teal);}
+.g [data-tip]{cursor:help;outline:none;}
+.g .node[data-tip]:hover rect,.g .node[data-tip]:focus rect{stroke-width:2.4;}
+.g.wide{display:none;}
+.g.narrow{max-width:420px;}
 
-  /* per-card "From the skill" excerpts (native details/summary, no JS needed) */
-  .card .sk-more{ position:relative; z-index:1; margin-top:12px; border-top:1px solid var(--line); padding-top:12px; }
-  .card .sk-more summary{ cursor:pointer; list-style:none; display:inline-block;
-       font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); }
-  .card .sk-more summary::-webkit-details-marker{ display:none; }
-  .card .sk-more summary::before{ content:"+ "; }
-  .card .sk-more[open] summary::before{ content:"\2212 "; }
-  .card .sk-more summary:hover{ color:var(--teal-dim); }
-  .card .sk-more ul{ list-style:none; margin:10px 0 0; padding:0; }
-  .card .sk-more li{ position:relative; font-size:13px; color:var(--dim); padding-left:14px; margin-bottom:8px; }
-  .card .sk-more li::before{ content:""; position:absolute; left:0; top:0.65em; width:6px; height:1px; background:var(--teal); }
-  .card .sk-more li:last-child{ margin-bottom:0; }
+/* three to start with */
+.feat-strip{display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);margin-top:4px;}
+.feat{position:relative;padding:18px 0 20px;border-bottom:1px solid var(--line);}
+main .feat p{font-size:15px;color:var(--dim);margin:10px 0 0;}
+.feat-go{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;}
+.feat-go::after{content:"";position:absolute;inset:0;}
 
-  /* A/B pipeline diagram (July 2026 study) */
-  .pipe-label{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--faint); margin-top:36px; }
-  .abf{ margin-top:14px; max-width:640px; }
-  .abf-box{ border:1px solid var(--line); background:var(--raised); padding:14px 18px; }
-  .abf-box b{ display:block; font-family:var(--display); font-size:15.5px; color:var(--ink); font-weight:500; line-height:1.25; }
-  .abf-box span{ display:block; font-size:12.5px; color:var(--dim); line-height:1.5; margin-top:3px; }
-  .abf-tag{ display:block; font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); margin-bottom:5px; }
-  .abf-gate{ border-left:2px solid var(--teal); }
-  .abf-arrow{ text-align:center; font-family:var(--mono); color:var(--teal); font-size:14px; padding:5px 0; }
-  .abf-cols{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-  .abf-ans{ border:1px solid var(--line); background:var(--raised); padding:10px 16px; font-family:var(--mono); font-size:12px; color:var(--ink); text-align:center; }
-  .abf-scrub{ display:grid; grid-template-columns:1fr auto; gap:10px; align-items:stretch; }
-  .abf-key{ border:1px dashed var(--line-strong); padding:12px 14px; max-width:230px; }
-  .abf-key i{ font-style:normal; display:block; font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--faint); margin-bottom:5px; }
-  .abf-key span{ display:block; font-size:12px; color:var(--dim); line-height:1.5; }
-  .abf-result{ border:1px solid var(--teal-dim); background:var(--teal-tint); padding:14px 18px; }
-  .abf-result .abf-nums{ display:flex; gap:12px; flex-wrap:wrap; align-items:baseline; font-family:var(--mono); font-size:13px; color:var(--dim); margin-top:3px; }
-  .abf-result .abf-nums b{ color:var(--ink); font-weight:500; }
-  .abf-result .abf-nums .to{ color:var(--teal); }
-  @media(max-width:640px){
-    .abf-cols{ grid-template-columns:1fr; gap:8px; }
-    .abf-cols.abf-arrow{ gap:0; }
-    .abf-cols.abf-arrow span+span{ display:none; }
-    .abf-scrub{ grid-template-columns:1fr; gap:8px; }
-    .abf-key{ max-width:none; }
-  }
+/* search and filter (hidden until the script shows them) */
+.tools{margin-top:48px;display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;}
+.tools input[type="search"]{flex:1 1 260px;max-width:400px;background:var(--raised);border:1px solid var(--line);color:var(--ink);font-family:var(--sans);font-size:15px;padding:10px 14px;-webkit-appearance:none;appearance:none;}
+.tools input[type="search"]::placeholder{color:var(--faint);}
+.tools input[type="search"]:focus{outline:2px solid var(--teal);outline-offset:0;}
+.count{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);}
+.chips{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;}
+.chips button{background:var(--raised);border:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;cursor:pointer;transition:color .15s,border-color .15s;}
+.chips button:hover{color:var(--teal);border-color:var(--teal-dim);}
+.chips button[aria-pressed="true"]{background:var(--teal-loud);border-color:var(--teal-loud);color:#0F0F0F;}
+.no-match{margin-top:28px;font-size:15px;color:var(--dim);border:1px dashed var(--line-strong);padding:16px 20px;}
+.no-match button{background:none;border:none;color:var(--teal);font:inherit;cursor:pointer;padding:0;margin-left:8px;text-decoration:underline;text-underline-offset:3px;}
 
-  /* skill modal (JS-only enhancement; cards fall back to links without it) */
-  .sk-overlay{ position:fixed; inset:0; z-index:80; background:rgba(0,0,0,0.55);
-       display:flex; align-items:flex-start; justify-content:center; padding:6vh 20px 48px; overflow-y:auto; }
-  .sk-overlay[hidden]{ display:none; }
-  .sk-modal{ background:var(--bg); border:1px solid var(--line-strong); max-width:780px; width:100%; padding:30px 34px 36px; }
-  .sk-modal-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
-  .sk-modal-tag{ font-family:var(--mono); font-size:10px; letter-spacing:0.1em; text-transform:uppercase; color:var(--faint); margin-bottom:8px; }
-  .sk-modal-name{ font-family:var(--mono); font-size:15px; color:var(--ink); font-weight:500; word-break:break-word; line-height:1.4; }
-  .sk-modal-close{ background:none; border:1px solid var(--line); color:var(--dim); font-family:var(--mono);
-       font-size:15px; line-height:1; padding:9px 12px; cursor:pointer; flex:0 0 auto; }
-  .sk-modal-close:hover{ color:var(--ink); border-color:var(--line-strong); }
-  .sk-modal-when{ font-size:14px; color:var(--dim); border-left:2px solid var(--teal); padding-left:14px; margin-top:18px; line-height:1.6; }
-  .sk-modal-when b{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase;
-       color:var(--teal); font-weight:500; display:block; margin-bottom:4px; }
-  .sk-modal-links{ display:flex; flex-wrap:wrap; gap:4px 18px; margin-top:16px; padding-bottom:18px; border-bottom:1px solid var(--line); }
-  .sk-modal-links a{ font-family:var(--mono); font-size:12px; color:var(--teal); }
-  .sk-md{ margin-top:20px; }
-  .sk-md h1{ font-size:22px; margin:0 0 12px; }
-  .sk-md h2{ font-size:17px; margin:24px 0 10px; }
-  .sk-md h3{ font-size:15px; margin:20px 0 8px; }
-  .sk-md p{ font-size:14.5px; color:var(--dim); margin:0 0 12px; line-height:1.65; }
-  .sk-md ul,.sk-md ol{ margin:0 0 14px; padding-left:22px; color:var(--dim); }
-  .sk-md li{ font-size:14.5px; margin-bottom:8px; line-height:1.6; }
-  .sk-md li ul{ margin:8px 0 0; }
-  .sk-md code{ font-family:var(--mono); font-size:12.5px; background:var(--raised-2); padding:1px 5px; color:var(--ink); }
-  .sk-md pre{ background:var(--raised); border:1px solid var(--line); padding:14px 16px; overflow-x:auto; margin:0 0 14px; }
-  .sk-md pre code{ background:none; padding:0; display:block; line-height:1.7; }
-  .sk-md .tbl{ overflow-x:auto; margin:0 0 14px; }
-  .sk-md table{ border-collapse:collapse; width:100%; min-width:520px; font-size:13px; }
-  .sk-md th,.sk-md td{ border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; color:var(--dim); }
-  .sk-md th{ font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink); font-weight:500; }
-  .sk-md strong{ color:var(--ink); font-weight:500; }
-  body.sk-modal-open{ overflow:hidden; }
-  @media(max-width:640px){ .sk-overlay{ padding:14px 12px 32px; } .sk-modal{ padding:22px 18px 28px; } }
+/* skill cards: one hairline grid per category */
+.grp{margin-top:44px;}
+.tools+.no-match+.grp,.tools+.no-match[hidden]+.grp{margin-top:36px;}
+main .grp h3{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 12px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 32px;border-bottom:1px solid var(--line);}
+.card{position:relative;padding:18px 0 20px;border-top:1px solid var(--line);}
+.card p{margin-bottom:0;}
+body.js-on .card,body.js-on .feat{cursor:pointer;}
+.sk-top{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap;}
+.sk-path{font-family:var(--mono);font-size:11px;color:var(--faint);word-break:break-word;}
+.card .sk-flag{position:relative;z-index:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);text-decoration:underline dotted;text-underline-offset:3px;}
+.card .sk-name,.feat .sk-name{display:block;margin-top:8px;font-family:var(--mono);font-size:13.5px;font-weight:500;color:var(--ink);word-break:break-word;}
+.card .sk-name::after{content:"";position:absolute;inset:0;}
+.card:hover .sk-name,.feat:hover .sk-name{color:var(--teal);}
+.card .sk-name:hover{text-decoration:none;}
+.card .sk-what{font-size:15px;color:var(--dim);margin-top:10px;}
+.card .sk-catch{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:14px;}
+.card .sk-catch b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:4px;}
+.card .sk-more{position:relative;z-index:1;margin-top:12px;border-top:1px solid var(--line);padding-top:12px;}
+.card .sk-more summary{cursor:pointer;list-style:none;display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);}
+.card .sk-more summary::-webkit-details-marker{display:none;}
+.card .sk-more summary::before{content:"+ ";}
+.card .sk-more[open] summary::before{content:"\2212 ";}
+.card .sk-more ul{list-style:none;margin-top:10px;}
+.card .sk-more li{position:relative;font-size:14px;color:var(--dim);padding-left:14px;}
+.card .sk-more li+li{margin-top:8px;}
+.card .sk-more li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:1px;background:var(--teal);}
+.card .sk-file{position:relative;z-index:1;display:inline-block;margin-top:14px;font-family:var(--mono);font-size:11.5px;color:var(--faint);}
+.card .sk-file:hover{color:var(--teal);}
 
-  /* evidence strip */
-  .ev-strip{ margin-top:36px; display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-             gap:1px; background:var(--line); border:1px solid var(--line); }
-  .ev{ position:relative; background:var(--raised); padding:26px 26px 24px; transition:background .15s; }
-  .ev:hover{ background:var(--hover); }
-  .ev .ev-tag{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--teal); margin-bottom:12px; }
-  .ev .ev-line{ font-family:var(--display); font-size:19px; color:var(--ink); font-weight:500; line-height:1.3; margin-bottom:10px; letter-spacing:-0.01em; }
-  .ev p{ font-size:14px; color:var(--dim); margin-bottom:0; }
-  .ev .ev-go{ display:block; margin-top:14px; font-family:var(--mono); font-size:12px; color:var(--teal); }
-  .ev .ev-go::after{ content:""; position:absolute; inset:0; }
+/* evidence */
+.ev-strip{margin-top:32px;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line);}
+.ev{position:relative;padding:18px 0 20px;border-bottom:1px solid var(--line);}
+.ev-tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);}
+.ev h3{margin-top:10px;}
+main .ev p{font-size:15px;color:var(--dim);margin:10px 0 0;}
+.ev-go{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:12px;}
+.ev-go::after{content:"";position:absolute;inset:0;}
 
-  /* install */
-  pre.install{ position:relative; margin-top:32px; border:1px solid var(--line); background:var(--raised); padding:22px 24px;
-               font-family:var(--mono); font-size:13.5px; line-height:1.9; color:var(--ink);
-               overflow-x:auto; max-width:760px; }
-  pre.install .copy-btn{ position:absolute; top:12px; right:12px; width:30px; height:30px; padding:0;
-       border-radius:6px; border:1px solid var(--line); background:var(--raised-2); color:var(--dim);
-       display:flex; align-items:center; justify-content:center; cursor:pointer; transition:background .12s,color .12s; }
-  pre.install .copy-btn:hover, pre.install .copy-btn:focus-visible{ background:var(--hover); color:var(--ink); }
-  pre.install .copy-btn svg{ width:15px; height:15px; }
-  pre.install .copy-btn .copy-tip{ position:absolute; bottom:calc(100% + 8px); right:0; background:var(--ink); color:var(--bg);
-       font-family:var(--mono); font-size:11px; padding:5px 9px; border-radius:5px; white-space:nowrap;
-       opacity:0; transform:translateY(2px); pointer-events:none; transition:opacity .12s, transform .12s;
-       box-shadow:0 6px 16px rgba(0,0,0,.2); }
-  pre.install .copy-btn:hover .copy-tip, pre.install .copy-btn:focus-visible .copy-tip{ opacity:1; transform:translateY(0); }
-  .install-note{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; max-width:760px; letter-spacing:0.02em; }
-  .install-note a{ color:var(--dim); }
-  .install-note a:hover{ color:var(--teal); }
+/* install */
+.install{position:relative;margin-top:28px;}
+.install pre{border:1px solid var(--line);background:var(--raised);padding:20px 64px 20px 22px;font-family:var(--mono);font-size:13.5px;line-height:1.9;color:var(--ink);overflow-x:auto;}
+.install code{font-size:inherit;}
+.copy-btn{position:absolute;top:12px;right:12px;width:32px;height:32px;padding:0;border:1px solid var(--line);background:var(--hover);color:var(--dim);display:flex;align-items:center;justify-content:center;cursor:pointer;}
+.copy-btn:hover,.copy-btn:focus-visible{background:var(--hover);color:var(--ink);}
+.copy-btn svg{width:15px;height:15px;}
+.copy-tip{position:absolute;bottom:calc(100% + 8px);right:0;background:var(--ink);color:var(--bg);font-family:var(--mono);font-size:11px;padding:5px 9px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .12s;}
+.copy-btn:hover .copy-tip,.copy-btn:focus-visible .copy-tip,.copy-tip.on{opacity:1;}
 
-  /* footer */
-  footer{ padding:40px 0 64px; }
-  .foot{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap;
+/* skill reader (script only; without it every card links to the repo) */
+.sk-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:0 20px;overflow-y:auto;}
+.sk-modal{background:var(--bg);border:1px solid var(--line-strong);max-width:780px;width:100%;margin:6vh 0 48px;}
+.sk-modal-head{position:sticky;top:0;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;background:var(--bg);border-bottom:1px solid var(--line);padding:20px 34px 16px;}
+.sk-modal-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:6px;}
+h2.sk-modal-name{font-family:var(--mono);font-size:15px;font-weight:500;letter-spacing:0;line-height:1.4;max-width:none;margin:0;word-break:break-word;}
+.sk-modal-close{background:none;border:1px solid var(--line);color:var(--dim);font-family:var(--mono);font-size:15px;line-height:1;padding:9px 12px;cursor:pointer;flex:0 0 auto;}
+.sk-modal-close:hover{color:var(--ink);border-color:var(--line-strong);}
+.sk-modal-main{padding:20px 34px 36px;}
+.sk-modal-when{font-size:14.5px;color:var(--dim);border-left:2px solid var(--teal);padding-left:14px;line-height:1.6;}
+.sk-modal-when b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:500;display:block;margin-bottom:4px;}
+.sk-modal-links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;padding-bottom:18px;border-bottom:1px solid var(--line);}
+.sk-modal-links a{font-family:var(--mono);font-size:12px;}
+.sk-md{margin-top:22px;}
+.sk-md h2{font-size:22px;max-width:none;margin:0 0 12px;}
+.sk-md h3{font-size:17px;margin:26px 0 10px;line-height:1.25;}
+.sk-md h4{font-size:15px;margin:20px 0 8px;line-height:1.3;}
+.sk-md p{font-size:15px;color:var(--dim);margin:0 0 12px;}
+.sk-md ul,.sk-md ol{margin:0 0 14px;padding-left:22px;color:var(--dim);}
+.sk-md li{font-size:15px;margin-bottom:8px;line-height:1.6;}
+.sk-md li ul,.sk-md li ol{margin:8px 0 0;}
+.sk-md code{font-size:12.5px;background:var(--hover);padding:1px 5px;color:var(--ink);}
+.sk-md pre{background:var(--raised);border:1px solid var(--line);padding:14px 16px;overflow-x:auto;margin:0 0 14px;}
+.sk-md pre code{background:none;padding:0;display:block;line-height:1.7;}
+.sk-md .tbl{overflow-x:auto;margin:0 0 14px;}
+.sk-md table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px;}
+.sk-md th,.sk-md td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:var(--dim);}
+.sk-md th{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);font-weight:500;}
+.sk-md strong{color:var(--ink);}
+body.sk-modal-open{overflow:hidden;}
+
+.sk-modal h2,.sk-modal h3,.sk-modal h4{color:var(--ink);font-weight:500;letter-spacing:-0.01em;}
+
+
+  .back{ margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+  footer{ border-top:1px solid var(--line); padding:24px 0; }
+  .foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
          font-family:var(--mono); font-size:12px; color:var(--faint); }
-  .foot a{ color:var(--dim); margin-right:16px; }
-  .foot a:last-child{ margin-right:0; }
+  .foot a{ color:var(--faint); margin-left:14px; }
   .foot a:hover{ color:var(--teal); }
-
-  /* reveal */
-  .rv{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
-  .rv.in{ opacity:1; transform:none; }
-
-  @media (prefers-reduced-motion:reduce){
-    html{ scroll-behavior:auto; }
-    .rv{ opacity:1; transform:none; transition:none; }
-    #progress{ transition:none; }
-    #tip{ transition:none; }
-  }
+  @media (max-width:560px){ .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; } }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .fig .st{ transition:none; } figure.pre .st{ opacity:1; } }
+  @media print{ nav.site-nav{ position:static; } .theme-toggle, #progress, .replay{ display:none !important; } figure.pre .st{ opacity:1 !important; } }
+@media (prefers-reduced-motion:reduce){#tip{transition:none;}.g .flow{display:none;}}
+@media (max-width:640px){
+  .ticks{gap:3px;height:24px;}
+  .cards{grid-template-columns:minmax(0,1fr);}
+  .install pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;padding:16px 56px 16px 16px;}
+  .sk-overlay{padding:0;}
+  .sk-modal{border:none;min-height:100%;margin:0;}
+  .sk-modal-head{padding:14px 16px 12px;}
+  .sk-modal-main{padding:16px 16px 32px;}
+}
 </style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-
 <div id="progress"></div>
 
 <nav class="site-nav" aria-label="Lab">
-  <div class="wrap nav-inner">
-  <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
-  <a class="brand-lab" href="../">/ lab</a>
-  <div class="nav-right">
-    <div class="lab-nav">
-      <a href="../lattice/">Lattice</a>
-      <a href="../../designing-agentic-ai/">Agent topologies</a>
-      <a href="./" aria-current="page">Skills</a>
-      <a href="../learn/">Learn</a>
+  <div class="nav-inner">
+    <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
+    <a class="brand-lab" href="../">/ lab</a>
+    <div class="nav-right">
+      <div class="lab-nav">
+        <a href="../lattice/">Lattice</a>
+        <a href="../../designing-agentic-ai/">Agent topologies</a>
+        <a href="./" aria-current="page">Skills</a>
+        <a href="../learn/">Learn</a>
+      </div>
+      <div class="theme-toggle" role="group" aria-label="Colour theme">
+        <button type="button" data-theme-set="system" aria-pressed="true" title="Match system" aria-label="System theme">&#9680;</button>
+        <button type="button" data-theme-set="light" aria-pressed="false" title="Light" aria-label="Light theme">&#9728;</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false" title="Dark" aria-label="Dark theme">&#9790;</button>
+      </div>
     </div>
-    <div class="theme-toggle" role="group" aria-label="Colour theme">
-      <button type="button" data-theme-set="system" aria-pressed="true"  title="Match system" aria-label="System theme">&#9680;</button>
-      <button type="button" data-theme-set="light"  aria-pressed="false" title="Light"        aria-label="Light theme">&#9728;</button>
-      <button type="button" data-theme-set="dark"   aria-pressed="false" title="Dark"         aria-label="Dark theme">&#9790;</button>
-    </div>
-  </div>
   </div>
 </nav>
 
@@ -398,167 +336,95 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="crumbs">
-      <a href="https://www.hamz.ai">&larr; hamz.ai</a>
-      <span>Updated July 2026</span>
-    </div>
-    <div class="eyebrow">The lab / the skills library</div>
     <h1>The skills library</h1>
-    <p class="lede">I use Claude Code every day, and these 17 <span class="hot" tabindex="0" data-tt="Skill" data-tip="A short packaged playbook an agent loads before working: the traps to check, the order to work in, what a finished answer must contain.">skills</span> are the habits I got tired of re-teaching it. The library covers building and operating AI systems in production: adversarial and tiered review, validation gates, cost and safety guardrails, deploy campaigns, debugging playbooks, and change control. In July 2026 I distilled 26 skills from two production codebases I run Claude Code against, and every one went through four review passes plus an adversarial pass by <span class="hot" tabindex="0" data-tt="Codex" data-tip="A coding model from a different vendor than Claude, brought in so the review does not share Claude's blind spots.">Codex</span> at extra-high effort, run twice. I <span class="hot" tabindex="0" data-tt="A/B tested" data-tip="Each task ran twice, once with the skill loaded and once without, and judges compared the two results.">A/B tested</span> eight of them against <span class="hot" tabindex="0" data-tt="Pre-registered" data-tip="The pass rule and every expectation were written down before any skill file existed, so the test could not drift toward a wanted result.">pre-registered</span> <span class="hot" tabindex="0" data-tt="Must-hit" data-tip="A pass/fail expectation written in advance. A task output either meets it or it does not.">must-hits</span>, they all passed, so I consolidated the library into the 17 portable skills on this page, an open instrument that ships with its own <a class="hot" tabindex="0" data-tt="Evaluation harness" data-tip="The program that runs a model on fixed tasks and scores the answers against pre-written checklists, so claims get measured instead of asserted." href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/eval">evaluation harness</a>.</p>
-    <p style="font-size:14px;color:var(--faint);margin-top:14px">A skill here means a Claude Code skill, a written instruction file that changes how Claude behaves while it works, nothing to do with your own tools. <a href="../learn/">If you don't know what this means, click here to first learn about it &rarr;</a></p>
-    <p class="hook">I measured the evidence behind them instead of asserting it: the July 2026 study graded eight of their sources against pre-registered criteria, and <a href="../lattice/">the effort lattice</a> graded the full 17-skill bundle, and the whole library is open source at <a href="https://github.com/HamzaYM/reliable-ai-skills">github.com/HamzaYM/reliable-ai-skills</a>.</p>
+    <p class="meta">By Hamza Malik &middot; Updated November 2026</p>
   </div>
 </header>
 
 <main>
+  <div class="wrap">
+    <p>I use Claude Code every day, and these 17 skills are the habits I got tired of re-teaching it. The library covers building and operating AI systems in production: adversarial and tiered review, validation gates, cost and safety guardrails, deploy campaigns, debugging playbooks, and change control.</p>
+    <p>A skill here means a Claude Code skill, a written instruction file that changes how Claude behaves while it works, nothing to do with your own tools. Claude loads the skill into its <a href="../harness/#context">context</a> before starting, and the file covers the traps to check, the order to work in, and what a finished answer must contain. If you don't know what this means, <a href="../learn/">click here to first learn about it &rarr;</a></p>
+    <p>I measured the evidence behind them instead of asserting it: the July 2026 study graded 8 of the earlier source skills they came from against pre-registered criteria, and <a href="../lattice/">the effort lattice</a> (my follow-up study) graded the full 17-skill bundle. The whole library is open source at <a href="https://github.com/HamzaYM/reliable-ai-skills">github.com/HamzaYM/reliable-ai-skills</a>.</p>
+  </div>
 
-  <section id="skills">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">01</span>The library</div>
-      <h2>The 17 skills</h2>
-      <p>Each skill is a self-contained folder with one <strong>SKILL.md</strong>: a description that tells an agent when to reach for it, the failure mode it prevents, and the pattern as decision gates and checklists rather than prose. The groups below are the library&rsquo;s real category directories. Every card links its skill file and its folder in the <a href="https://github.com/HamzaYM/reliable-ai-skills">repo</a>, and every card&rsquo;s <strong>From the skill</strong> section quotes or closely paraphrases lines that are actually in that skill&rsquo;s file.</p>
-      <p>Every skill here was tested as part of the full 17-skill bundle in <a href="../lattice/">the lattice</a>. Five were also measured on their own before joining: just that skill installed, blind A/B, same judging. Hover any of the five for its pass data: <span class="hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S2: must-hits 1/3 cold &rarr; 3/3 loaded, plus a 4/4 tie. S5: 0/3 &rarr; 3/3, plus a 2/3 tie.">pre-merge-validation-gate</span>, <span class="hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S3: must-hits 1/3 cold &rarr; 3/3 loaded and 2/3 &rarr; 3/3. S7: 0/3 &rarr; 2/3, plus a 2/3 tie.">systematic-debugging-playbook</span>, <span class="hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S1: must-hits 2/3 cold &rarr; 3/3 loaded, plus a 3/3 tie. S6: 1/3 &rarr; 3/3 on both of its tasks.">git-change-control-for-agents</span>, <span class="hot" tabindex="0" data-tt="Measured alone" data-tip="Its source passed. S4: must-hits 2/4 cold &rarr; 3/4 loaded and 2/3 &rarr; 3/3.">multi-agent-batch-campaigns</span>, and <span class="hot" tabindex="0" data-tt="Measured alone, partial" data-tip="One of its three sources passed. S8: must-hits 1/3 cold &rarr; 3/3 loaded and 2/3 &rarr; 3/3.">staging-to-prod-cutover-campaign</span>.</p>
-      <figure style="margin:30px 0 0;max-width:760px">
-        <figcaption style="font-family:var(--mono);font-size:13px;color:var(--faint);letter-spacing:0.02em;margin-bottom:10px">where my 17 came from &middot; each tick is one skill &middot; outline: not tested &middot; dashed: from my own tooling</figcaption>
-        <svg viewBox="0 0 420 240" style="display:block;width:100%;height:auto" role="img" aria-label="Three-stage tally of how the library reached 17 skills. Stage one: 26 source skills distilled in July 2026 from two production codebases. Stage two: 8 of those 26 were A/B tested against 50 pre-registered must-hits across 16 tasks, and all 8 passed. Stage three: 17 skills released, 15 of them consolidated from the 26 and 2 written from my own tooling, sorted into 12 category folders.">
-          <text x="0" y="13" font-family="var(--mono)" font-size="13" fill="var(--ink)">26 distilled</text>
-          <text x="420" y="13" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--faint)">two production codebases</text>
-          <g fill="var(--teal)">
-            <rect x="0" y="24" width="11" height="26"/>
-            <rect x="15" y="24" width="11" height="26"/>
-            <rect x="30" y="24" width="11" height="26"/>
-            <rect x="45" y="24" width="11" height="26"/>
-            <rect x="60" y="24" width="11" height="26"/>
-            <rect x="75" y="24" width="11" height="26"/>
-            <rect x="90" y="24" width="11" height="26"/>
-            <rect x="105" y="24" width="11" height="26"/>
-            <rect x="120" y="24" width="11" height="26"/>
-            <rect x="135" y="24" width="11" height="26"/>
-            <rect x="150" y="24" width="11" height="26"/>
-            <rect x="165" y="24" width="11" height="26"/>
-            <rect x="180" y="24" width="11" height="26"/>
-            <rect x="195" y="24" width="11" height="26"/>
-            <rect x="210" y="24" width="11" height="26"/>
-            <rect x="225" y="24" width="11" height="26"/>
-            <rect x="240" y="24" width="11" height="26"/>
-            <rect x="255" y="24" width="11" height="26"/>
-            <rect x="270" y="24" width="11" height="26"/>
-            <rect x="285" y="24" width="11" height="26"/>
-            <rect x="300" y="24" width="11" height="26"/>
-            <rect x="315" y="24" width="11" height="26"/>
-            <rect x="330" y="24" width="11" height="26"/>
-            <rect x="345" y="24" width="11" height="26"/>
-            <rect x="360" y="24" width="11" height="26"/>
-            <rect x="375" y="24" width="11" height="26"/>
-          </g>
-          <text x="0" y="63" font-family="var(--mono)" font-size="10.5" fill="var(--faint)">four review passes each, plus an adversarial pass by Codex</text>
+<section id="skills">
+  <div class="wrap">
+    <h2>The 17 skills</h2>
+    <div class="prose">
+      <p>Each skill is a self-contained folder in the <a href="https://github.com/HamzaYM/reliable-ai-skills">repo</a> with one SKILL.md: a description that tells an agent when to reach for it, the failure mode it prevents, and the pattern written as decision gates and checklists. The &ldquo;From the skill&rdquo; lines on each card quote or closely paraphrase lines that are actually in that skill&rsquo;s file.</p>
+      <p>In July 2026 I distilled 26 skills from 2 production codebases I run Claude Code against, and every one went through 4 review passes plus an adversarial pass by <span class="hot" tabindex="0" data-tt="Codex" data-tip="A coding model from a different vendor than Claude, brought in so the review does not share Claude's blind spots.">Codex</span> at extra-high effort, run twice. I <span class="hot" tabindex="0" data-tt="A/B tested" data-tip="Each task ran twice, once with the skill loaded and once without, and judges compared the 2 results.">A/B tested</span> 8 of them against <span class="hot" tabindex="0" data-tt="Pre-registered" data-tip="The pass rule and every expectation were written down before any skill file existed, so the test could not drift toward a wanted result.">pre-registered</span> <span class="hot" tabindex="0" data-tt="Must-hit" data-tip="A pass/fail expectation written in advance. A task output either meets it or it does not.">must-hits</span> and they all passed, so I consolidated the library into the 17 portable skills on this page, an open instrument that ships with its own <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/eval" data-tt="Evaluation harness" data-tip="The program that runs a model on fixed tasks and scores the answers against pre-defined checklists, so claims get measured instead of asserted.">evaluation harness</a>.</p>
+    </div>
 
-          <text x="0" y="88" font-family="var(--mono)" font-size="13" fill="var(--ink)">8 A/B tested. All 8 passed.</text>
-          <text x="420" y="88" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--faint)">50 must-hits, 16 tasks</text>
-          <g fill="var(--teal)">
-            <rect x="0" y="99" width="11" height="26"/>
-            <rect x="15" y="99" width="11" height="26"/>
-            <rect x="30" y="99" width="11" height="26"/>
-            <rect x="45" y="99" width="11" height="26"/>
-            <rect x="60" y="99" width="11" height="26"/>
-            <rect x="75" y="99" width="11" height="26"/>
-            <rect x="90" y="99" width="11" height="26"/>
-            <rect x="105" y="99" width="11" height="26"/>
-          </g>
-          <g fill="none" stroke="var(--line-strong)" stroke-width="1">
-            <rect x="120" y="99" width="11" height="26"/>
-            <rect x="135" y="99" width="11" height="26"/>
-            <rect x="150" y="99" width="11" height="26"/>
-            <rect x="165" y="99" width="11" height="26"/>
-            <rect x="180" y="99" width="11" height="26"/>
-            <rect x="195" y="99" width="11" height="26"/>
-            <rect x="210" y="99" width="11" height="26"/>
-            <rect x="225" y="99" width="11" height="26"/>
-            <rect x="240" y="99" width="11" height="26"/>
-            <rect x="255" y="99" width="11" height="26"/>
-            <rect x="270" y="99" width="11" height="26"/>
-            <rect x="285" y="99" width="11" height="26"/>
-            <rect x="300" y="99" width="11" height="26"/>
-            <rect x="315" y="99" width="11" height="26"/>
-            <rect x="330" y="99" width="11" height="26"/>
-            <rect x="345" y="99" width="11" height="26"/>
-            <rect x="360" y="99" width="11" height="26"/>
-            <rect x="375" y="99" width="11" height="26"/>
-          </g>
-          <text x="0" y="138" font-family="var(--mono)" font-size="10.5" fill="var(--faint)">order-blinded judges graded both arms against the checklist</text>
-
-          <text x="0" y="163" font-family="var(--mono)" font-size="13" fill="var(--ink)">17 released</text>
-          <text x="420" y="163" text-anchor="end" font-family="var(--mono)" font-size="10.5" fill="var(--faint)">12 category folders</text>
-          <g fill="var(--teal)">
-            <rect x="0" y="174" width="11" height="26"/>
-            <rect x="15" y="174" width="11" height="26"/>
-            <rect x="30" y="174" width="11" height="26"/>
-            <rect x="45" y="174" width="11" height="26"/>
-            <rect x="60" y="174" width="11" height="26"/>
-            <rect x="75" y="174" width="11" height="26"/>
-            <rect x="90" y="174" width="11" height="26"/>
-            <rect x="105" y="174" width="11" height="26"/>
-            <rect x="120" y="174" width="11" height="26"/>
-            <rect x="135" y="174" width="11" height="26"/>
-            <rect x="150" y="174" width="11" height="26"/>
-            <rect x="165" y="174" width="11" height="26"/>
-            <rect x="180" y="174" width="11" height="26"/>
-            <rect x="195" y="174" width="11" height="26"/>
-            <rect x="210" y="174" width="11" height="26"/>
-          </g>
-          <g fill="none" stroke="var(--teal)" stroke-width="1" stroke-dasharray="2 2">
-            <rect x="225" y="174" width="11" height="26"/>
-            <rect x="240" y="174" width="11" height="26"/>
-          </g>
-          <text x="0" y="213" font-family="var(--mono)" font-size="10.5" fill="var(--faint)">15 consolidated from the 26, plus 2 from my own tooling</text>
-        </svg>
-      </figure>
-
-
-      <div class="tools" id="tools" hidden>
-        <input type="search" id="sk-search" placeholder="search the 17 skills" aria-label="Search skills by name, description, or what they catch">
-        <div class="chips" role="group" aria-label="Filter skills by category" id="sk-chips">
-          <button type="button" data-group="all" aria-pressed="true">all</button>
-          <button type="button" data-group="review" aria-pressed="false">review and quality</button>
-          <button type="button" data-group="systems" aria-pressed="false">systems and architecture</button>
-          <button type="button" data-group="cost" aria-pressed="false">cost and safety</button>
-          <button type="button" data-group="deploy" aria-pressed="false">deploy and infrastructure</button>
-          <button type="button" data-group="debugging" aria-pressed="false">debugging</button>
-          <button type="button" data-group="process" aria-pressed="false">process and change management</button>
-          <button type="button" data-group="docs" aria-pressed="false">documentation and compliance</button>
+    <figure class="fig tally-fig">
+      <div class="tally" role="img" aria-label="Three-stage tally of how the library reached 17 skills. Stage one: 26 source skills distilled in July 2026 from 2 production codebases, each with 4 review passes plus an adversarial pass by Codex. Stage two: 8 of those 26 were A/B tested against 50 pre-registered must-hits across 16 tasks by order-blinded judges, and all 8 passed. Stage three: 17 skills released into 12 category folders, 15 of them consolidated from the 26 and 2 written from my own tooling. 5 of the 15 carry their own A/B result, 1 of them for only 1 of its 3 sources.">
+        <div class="trow">
+          <div class="th"><b>26 distilled</b><span>2 production codebases</span></div>
+          <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p>4 review passes each, plus an adversarial pass by Codex</p>
         </div>
-        <span class="tools-hint">Click any card for the full skill file, rendered in place.</span>
-      </div>
-      <p class="no-match" id="no-match" hidden>No skill matches that search.<button type="button" id="sk-clear">clear it</button></p>
-
-      <h3 class="feat-title">Three to start with</h3>
-      <p class="feat-note">The three richest skill files in the library, each opened up to one real pattern from inside it.</p>
-      <div class="feat-strip">
-        <div class="feat">
-          <div class="feat-tag">adversarial review</div>
-          <div class="feat-name">multi-model-adversarial-review</div>
-          <p>Asking a model to critique its own work mostly gets you agreement, because its blind spots are its reviewer&rsquo;s blind spots too. This skill runs a second model from a different vendor, then makes every finding survive a deliberate attempt to knock it down before it gets reported. A long list of nitpicks with no real issue is read as nothing substantive found, not as lots of problems.</p>
-          <a class="feat-go" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/adversarial-review/multi-model-adversarial-review">read the full skill &rarr;</a>
+        <div class="trow">
+          <div class="th"><b>8 A/B tested. All 8 passed.</b><span>50 must-hits, 16 tasks</span></div>
+          <div class="ticks"><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p>Order-blinded judges (never told which answer was which) graded both answers against the checklist</p>
         </div>
-        <div class="feat">
-          <div class="feat-tag">deploy and infra</div>
-          <div class="feat-name">environment-and-build-hazards</div>
-          <p>Some stacks have no real local setup: what feels like a scratch database on your own machine is shared infrastructure the whole team depends on, one destructive command away from damage. The skill&rsquo;s rule is to confirm where you are by the real hostname or account ID, never by an environment label. Some shared environments deliberately label themselves production to pick up production&rsquo;s safety defaults, so the label misleads by design.</p>
-          <a class="feat-go" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/deploy-and-infra/environment-and-build-hazards">read the full skill &rarr;</a>
-        </div>
-        <div class="feat">
-          <div class="feat-tag">debugging playbooks</div>
-          <div class="feat-name">failure-archaeology</div>
-          <p>Every mature codebase has approaches that were tried, didn&rsquo;t work, and were abandoned on purpose, and the reasoning usually lived in a conversation that is gone. This skill keeps a settled-battles record: what was tried, why it was dropped, and what the codebase does instead. Its most honest rule: when the reason for a revert is lost, the entry says so plainly, because an admitted unknown beats a plausible-sounding guess.</p>
-          <a class="feat-go" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/debugging-playbooks/failure-archaeology">read the full skill &rarr;</a>
+        <div class="trow">
+          <div class="th"><b>17 released</b><span>12 category folders</span></div>
+          <div class="ticks"><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i class="t"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="d"></i><i class="d"></i></div>
+          <p>15 consolidated from the 26 (the 5 in teal carry their own A/B result, 1 of them only in part), plus 2 from my own tooling</p>
         </div>
       </div>
+      <figcaption>Where my 17 came from.</figcaption>
+      <div class="legend"><span><i class="lk"></i>A/B tested on its own and passed</span><span><i class="lg"></i>Not tested on its own</span><span><i class="ld"></i>From my own tooling</span><span>Each tick is one skill</span></div>
+    </figure>
 
-      <div class="cat">
-        <div class="cat-head">skills/<b>adversarial-review</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="review" title="Use before merging any substantive change, or before finalizing a document, plan, or claim, when you want a genuine adversarial pass rather than the same model re-reading its own work. Applies to code diffs, PRs, architecture plans, and prose (specs, memos, claims). Not worth it for trivial one-line changes.">
-            <span class="sk-tag">review and quality</span>
+    <div class="prose after">
+      <p>Every skill here was tested as part of the full 17-skill bundle in <a href="../lattice/">the effort lattice</a>, and that result proves the 17 work together but doesn&rsquo;t show which individual skill did the work. I also <span class="hot" tabindex="0" data-tt="Measured on their own" data-tip="In the July 2026 study, each of the 8 source skills (S1 to S8) had 2 tasks, and each task ran once cold, with no skill loaded, and once with that skill loaded. A tie means both answers scored the same.">measured 5 of them on their own</span> before they joined the library, with only that one skill loaded and the same blind A/B judging, so only these 5 have individual test results: <span class="hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S2: must-hits 1/3 cold &rarr; 3/3 loaded, plus a 4/4 tie. S5: 0/3 &rarr; 3/3, plus a 2/3 tie.">pre-merge-validation-gate</span>, <span class="hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S3: must-hits 1/3 cold &rarr; 3/3 loaded and 2/3 &rarr; 3/3. S7: 0/3 &rarr; 2/3, plus a 2/3 tie.">systematic-debugging-playbook</span>, <span class="hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S1: must-hits 2/3 cold &rarr; 3/3 loaded, plus a 3/3 tie. S6: 1/3 &rarr; 3/3 on both of its tasks.">git-change-control-for-agents</span>, <span class="hot" tabindex="0" data-tt="Measured alone" data-tip="Its source passed. S4: must-hits 2/4 cold &rarr; 3/4 loaded and 2/3 &rarr; 3/3.">multi-agent-batch-campaigns</span>, and <span class="hot" tabindex="0" data-tt="Measured alone, partial" data-tip="Of its 3 sources, 1 was tested on its own and it passed. S8: must-hits 1/3 cold &rarr; 3/3 loaded and 2/3 &rarr; 3/3.">staging-to-prod-cutover-campaign</span>.</p>
+    </div>
+
+    <h3 class="sub-h">Three to start with</h3>
+    <p class="sub-note">Each card explains one real pattern from the 3 richest skill files in the library.</p>
+    <div class="feat-strip">
+      <div class="feat" data-skill="multi-model-adversarial-review">
+        <span class="sk-path">skills/adversarial-review/</span>
+        <span class="sk-name">multi-model-adversarial-review</span>
+        <p>Asking a model to critique its own work mostly gets you agreement, because its blind spots are its reviewer&rsquo;s blind spots too. This skill runs a second model from a different vendor, then makes every finding survive a deliberate attempt to knock it down before it gets reported. The skill treats a long list of nitpicks with no real issue as nothing substantive found.</p>
+        <a class="feat-go" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/adversarial-review/multi-model-adversarial-review">read the full skill &rarr;</a>
+      </div>
+      <div class="feat" data-skill="environment-and-build-hazards">
+        <span class="sk-path">skills/deploy-and-infra/</span>
+        <span class="sk-name">environment-and-build-hazards</span>
+        <p>Some stacks have no real local setup: what feels like a scratch database on your own machine is shared infrastructure the whole team depends on, one destructive command away from damage. The skill&rsquo;s rule is to confirm where you are by the real hostname or account ID and to ignore the environment label. Some shared environments deliberately label themselves production to pick up production&rsquo;s safety defaults, so the label misleads by design.</p>
+        <a class="feat-go" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/deploy-and-infra/environment-and-build-hazards">read the full skill &rarr;</a>
+      </div>
+      <div class="feat" data-skill="failure-archaeology">
+        <span class="sk-path">skills/debugging-playbooks/</span>
+        <span class="sk-name">failure-archaeology</span>
+        <p>Every mature codebase has approaches that were tried, didn&rsquo;t work, and were abandoned on purpose, and the reasoning usually lived in a conversation that is gone. This skill keeps a &ldquo;settled battles&rdquo; record: what was tried, why it was dropped, and what the codebase does instead. The most honest rule in it says that when the reason for a revert is lost, the entry admits it plainly, because an admitted unknown beats a plausible-sounding guess.</p>
+        <a class="feat-go" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/debugging-playbooks/failure-archaeology">read the full skill &rarr;</a>
+      </div>
+    </div>
+
+    <div class="tools" id="tools" hidden>
+      <input type="search" id="sk-search" placeholder="Search the 17 skills" aria-label="Search the skills, including their full files">
+      <span class="count" id="sk-count" aria-live="polite"></span>
+      <div class="chips" role="group" aria-label="Filter skills by category" id="sk-chips">
+        <button type="button" data-group="all" aria-pressed="true">All</button>
+        <button type="button" data-group="review" aria-pressed="false">Review and quality</button>
+        <button type="button" data-group="systems" aria-pressed="false">Systems and architecture</button>
+        <button type="button" data-group="cost" aria-pressed="false">Cost and safety</button>
+        <button type="button" data-group="deploy" aria-pressed="false">Deploy and infrastructure</button>
+        <button type="button" data-group="debugging" aria-pressed="false">Debugging</button>
+        <button type="button" data-group="process" aria-pressed="false">Process and change management</button>
+        <button type="button" data-group="docs" aria-pressed="false">Documentation and compliance</button>
+      </div>
+    </div>
+    <p class="no-match" id="no-match" hidden>No skill matches that search.<button type="button" id="sk-clear">clear it</button></p>
+    <div class="grp" data-group="review">
+      <h3>Review and quality</h3>
+      <div class="cards">
+          <article class="card" id="multi-model-adversarial-review" data-group="review">
+            <div class="sk-top"><span class="sk-path">skills/adversarial-review/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/adversarial-review/multi-model-adversarial-review">multi-model-adversarial-review</a>
             <p class="sk-what">Runs a second model from a different vendor against your own review pass and reconciles the findings.</p>
             <p class="sk-catch"><b>Catches</b>The same model re-reading its own work and agreeing with itself.</p>
@@ -570,21 +436,12 @@
                 <li>If the second model is unavailable, proceed single-model and say so in the report. Never silently downgrade without disclosing it.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/adversarial-review/multi-model-adversarial-review/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/adversarial-review/multi-model-adversarial-review">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>tiered-review</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="review" title="Use when a deliverable needs to go from rough draft to genuinely finished without the requester babysitting every pass, a cover letter, a strategy memo, a customer-facing document, a recommendation, a decision review, or any artifact where tone, framing, and defensibility all matter as much as correctness. Mirrors how a consulting firm actually reviews work before a partner signs it.">
-            <span class="sk-tag">review and quality</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/adversarial-review/multi-model-adversarial-review/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="tiered-consultancy-review" data-group="review">
+            <div class="sk-top"><span class="sk-path">skills/tiered-review/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/tiered-review/tiered-consultancy-review">tiered-consultancy-review</a>
-            <p class="sk-what">A five-tier escalation ladder (analysts, managers, specialists, partners, polish) for taking a deliverable from rough draft to genuinely finished.</p>
+            <p class="sk-what">A 5-tier escalation ladder (analysts, managers, specialists, partners, polish) for taking a deliverable from rough draft to finished.</p>
             <p class="sk-catch"><b>Catches</b>Drafts that ship after one pass, with the requester babysitting every revision.</p>
             <details class="sk-more">
               <summary>From the skill</summary>
@@ -594,20 +451,10 @@
                 <li>The adversarial tier catches what earlier tiers were too close to see, like a draft led by evidence that undercut its own core claim.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/tiered-review/tiered-consultancy-review/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/tiered-review/tiered-consultancy-review">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>validation-gates</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="review" title="Use before declaring any change &quot;done,&quot; before opening or updating a PR, after any UI-touching change, or whenever you&#x27;re about to report test results. Defines what &quot;done&quot; actually means and how to report it without overstating what was checked.">
-            <span class="sk-tag">review and quality</span>
-            <span class="sk-flag hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S2: must-hits 1/3 cold &rarr; 3/3 loaded, plus a 4/4 tie. S5: 0/3 &rarr; 3/3, plus a 2/3 tie.">measured alone</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/tiered-review/tiered-consultancy-review/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="pre-merge-validation-gate" data-group="review">
+            <div class="sk-top"><span class="sk-path">skills/validation-gates/</span><span class="sk-flag hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S2: must-hits 1/3 cold &rarr; 3/3 loaded, plus a 4/4 tie. S5: 0/3 &rarr; 3/3, plus a 2/3 tie.">measured alone</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/validation-gates/pre-merge-validation-gate">pre-merge-validation-gate</a>
             <p class="sk-what">Defines what &ldquo;done&rdquo; actually means for a change and how to report test results without overstating what was checked.</p>
             <p class="sk-catch"><b>Catches</b>A change declared done on test results that overstate what was actually checked.</p>
@@ -619,19 +466,15 @@
                 <li>&ldquo;Environment wasn&rsquo;t up&rdquo; is a finding: go start it, don&rsquo;t skip the step and stay silent about it.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/validation-gates/pre-merge-validation-gate/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/validation-gates/pre-merge-validation-gate">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/validation-gates/pre-merge-validation-gate/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
       </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>architecture-and-contracts</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="systems" title="Use when changing anything that crosses a system boundary: database schema, wire/API shapes, cross-module imports, the one place a third-party SDK is allowed to be called from, or when tempted to build infrastructure &quot;ahead of need.&quot; Establishes a single merge-blocking source of truth for system invariants, kept current in the same commit as the code that changes it.">
-            <span class="sk-tag">systems and architecture</span>
+    </div>
+    <div class="grp" data-group="systems">
+      <h3>Systems and architecture</h3>
+      <div class="cards">
+          <article class="card" id="architecture-contracts-as-law" data-group="systems">
+            <div class="sk-top"><span class="sk-path">skills/architecture-and-contracts/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/architecture-and-contracts/architecture-contracts-as-law">architecture-contracts-as-law</a>
             <p class="sk-what">Keeps a single, merge-blocking source of truth for system invariants (schema, API shape, module boundaries) in sync with the code.</p>
             <p class="sk-catch"><b>Catches</b>Invariants drifting from the code that crosses them, and infrastructure built ahead of need.</p>
@@ -643,19 +486,10 @@
                 <li>Deferred infrastructure gets a ledger entry with a concrete pickup trigger, not a TODO-maybe-someday comment.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/architecture-and-contracts/architecture-contracts-as-law/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/architecture-and-contracts/architecture-contracts-as-law">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>auth-and-tenancy</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="systems" title="Use when debugging or changing auth, tokens, sessions, invites, or tenant isolation in a multi-tenant application: unexpected 401s/403s, cross-tenant data leaking or disappearing, role checks that seem too wide or too narrow, or row-level security that appears to be silently doing nothing.">
-            <span class="sk-tag">systems and architecture</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/architecture-and-contracts/architecture-contracts-as-law/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="multi-tenant-auth-reference" data-group="systems">
+            <div class="sk-top"><span class="sk-path">skills/auth-and-tenancy/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/auth-and-tenancy/multi-tenant-auth-reference">multi-tenant-auth-reference</a>
             <p class="sk-what">A ground-truth reference pattern for token kinds, role checks, and tenant isolation, so you stop guessing during auth bugs.</p>
             <p class="sk-catch"><b>Catches</b>Guessing through unexpected 401s and 403s, cross-tenant data leaks, and row-level security that is silently doing nothing.</p>
@@ -667,19 +501,10 @@
                 <li>Widening a role guard to make a 403 go away likely re-opens a boundary drawn on purpose. Find out why it was narrow first.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/auth-and-tenancy/multi-tenant-auth-reference/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/auth-and-tenancy/multi-tenant-auth-reference">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>evals-and-scoring</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="systems" title="Use when building or changing a pipeline that scores, grades, or extracts structured output from an LLM in production: composite/aggregate scoring math, partial-failure handling when one sub-call fails, prompt versioning, an eval harness that makes real model calls, or comparing a candidate model/prompt against production without flipping it live.">
-            <span class="sk-tag">systems and architecture</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/auth-and-tenancy/multi-tenant-auth-reference/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="llm-eval-harness-and-scoring-pipeline" data-group="systems">
+            <div class="sk-top"><span class="sk-path">skills/evals-and-scoring/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/evals-and-scoring/llm-eval-harness-and-scoring-pipeline">llm-eval-harness-and-scoring-pipeline</a>
             <p class="sk-what">Locked aggregation math, partial-failure handling, prompt versioning, and shadow comparison for any pipeline that scores LLM output.</p>
             <p class="sk-catch"><b>Catches</b>One failed sub-call corrupting a composite score, and a candidate prompt flipped live without a shadow comparison.</p>
@@ -691,37 +516,30 @@
                 <li>Never answer &ldquo;would this change behave differently&rdquo; by flipping it live. That&rsquo;s an experiment on real users, not a test.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/evals-and-scoring/llm-eval-harness-and-scoring-pipeline/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/evals-and-scoring/llm-eval-harness-and-scoring-pipeline">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/evals-and-scoring/llm-eval-harness-and-scoring-pipeline/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
       </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>cost-and-safety-guardrails</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="cost" title="Use when adding or changing any LLM call in a system that handles regulated or sensitive data (health records, financial data, other personal information) or that needs hard cost control: provider fallover between vendors, rate limiting, per-session or per-tenant cost caps, or making sure every call is tracked and priced.">
-            <span class="sk-tag">cost and safety</span>
+    </div>
+    <div class="grp" data-group="cost">
+      <h3>Cost and safety</h3>
+      <div class="cards">
+          <article class="card" id="ai-cost-tracking-and-guardrails" data-group="cost">
+            <div class="sk-top"><span class="sk-path">skills/cost-and-safety-guardrails/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/cost-and-safety-guardrails/ai-cost-tracking-and-guardrails">ai-cost-tracking-and-guardrails</a>
-            <p class="sk-what">Enforced call tracking, safe cross-provider fallover, and fail-closed rate limiting for LLM calls touching money or sensitive data.</p>
+            <p class="sk-what">Enforced call tracking, safe cross-provider failover, and fail-closed rate limiting for LLM calls touching money or sensitive data.</p>
             <p class="sk-catch"><b>Catches</b>Untracked, unpriced LLM calls in systems that handle regulated data or need hard cost control.</p>
             <details class="sk-more">
               <summary>From the skill</summary>
               <ul>
                 <li>A &ldquo;blocked by cost cap&rdquo; record written inside the failing transaction gets thrown away by the very rollback that triggered it.</li>
-                <li>Never fail over a rejected payload to a second vendor. Sensitive data could land somewhere it was never approved to go.</li>
+                <li>Never fail over a rejected payload to a second vendor. Sensitive data could end up somewhere it was never approved to go.</li>
                 <li>Log metadata by allowlist, not denylist. A list of known-bad keys reliably misses the next field an engineer adds.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/cost-and-safety-guardrails/ai-cost-tracking-and-guardrails/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/cost-and-safety-guardrails/ai-cost-tracking-and-guardrails">folder &rarr;</a>
-            </span>
-          </div>
-          <div class="card" data-group="cost" title="Use when you&#x27;re working with more than one model or provider with separate rate-limit or token budgets, and one of them is running low. Decide whether to proceed lean, defer non-urgent work, or shift heavy work to whichever provider has headroom, instead of blowing through a limit on autopilot.">
-            <span class="sk-tag">cost and safety</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/cost-and-safety-guardrails/ai-cost-tracking-and-guardrails/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="budget-aware-model-allocation" data-group="cost">
+            <div class="sk-top"><span class="sk-path">skills/cost-and-safety-guardrails/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/cost-and-safety-guardrails/budget-aware-model-allocation">budget-aware-model-allocation</a>
             <p class="sk-what">How to work deliberately when a token or rate-limit budget is running low across more than one model or provider.</p>
             <p class="sk-catch"><b>Catches</b>Blowing through a rate limit on autopilot instead of deferring or shifting work to the provider with headroom.</p>
@@ -733,16 +551,13 @@
                 <li>Never hard-block on a low budget. Degrade gracefully: smaller scope, lower effort, or the provider with headroom.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/cost-and-safety-guardrails/budget-aware-model-allocation/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/cost-and-safety-guardrails/budget-aware-model-allocation">folder &rarr;</a>
-            </span>
-          </div>
-          <div class="card" data-group="cost" title="Use when adding or changing configuration, environment variables, or feature flags: deciding which config layer something belongs in, adding a new per-tenant flag, debugging why a config value or flag &quot;does nothing,&quot; or reviewing whether a boot-time secret guard is safe to weaken.">
-            <span class="sk-tag">cost and safety</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/cost-and-safety-guardrails/budget-aware-model-allocation/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="config-and-secrets-hygiene" data-group="cost">
+            <div class="sk-top"><span class="sk-path">skills/cost-and-safety-guardrails/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/cost-and-safety-guardrails/config-and-secrets-hygiene">config-and-secrets-hygiene</a>
             <p class="sk-what">Picking the right config layer, avoiding precedence traps, and a repeatable recipe for adding a new feature flag safely.</p>
-            <p class="sk-catch"><b>Catches</b>A config value or flag that &ldquo;does nothing&rdquo; because it landed in the wrong layer.</p>
+            <p class="sk-catch"><b>Catches</b>A config value or flag that &ldquo;does nothing&rdquo; because it was set in the wrong layer.</p>
             <details class="sk-more">
               <summary>From the skill</summary>
               <ul>
@@ -751,20 +566,15 @@
                 <li>An app that refuses to boot on a placeholder secret is working as intended. Fix the input; never widen the validator.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/cost-and-safety-guardrails/config-and-secrets-hygiene/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/cost-and-safety-guardrails/config-and-secrets-hygiene">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/cost-and-safety-guardrails/config-and-secrets-hygiene/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
       </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>deploy-and-infra</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="deploy" title="Use when standing up a new deployment environment (first staging deploy, or a greenfield production environment), when infra work has been authored but not yet applied, or when deciding what staging config must never be inherited by production. Covers first-apply traps, ops-script deployment pitfalls, and the do-not-inherit scrub.">
-            <span class="sk-tag">deploy and infrastructure</span>
-            <span class="sk-flag hot" tabindex="0" data-tt="Measured alone, partial" data-tip="One of its three sources passed. S8: must-hits 1/3 cold &rarr; 3/3 loaded and 2/3 &rarr; 3/3.">measured alone, partial</span>
+    </div>
+    <div class="grp" data-group="deploy">
+      <h3>Deploy and infrastructure</h3>
+      <div class="cards">
+          <article class="card" id="staging-to-prod-cutover-campaign" data-group="deploy">
+            <div class="sk-top"><span class="sk-path">skills/deploy-and-infra/</span><span class="sk-flag hot" tabindex="0" data-tt="Measured alone, partial" data-tip="Of its 3 sources, 1 was tested on its own and it passed. S8: must-hits 1/3 cold &rarr; 3/3 loaded and 2/3 &rarr; 3/3.">measured alone, partial</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/deploy-and-infra/staging-to-prod-cutover-campaign">staging-to-prod-cutover-campaign</a>
             <p class="sk-what">First-apply traps, the do-not-inherit config scrub, and how to separate go-live gates from infra bring-up.</p>
             <p class="sk-catch"><b>Catches</b>Staging config inherited by production, and first applies that fail in ways a second apply never will.</p>
@@ -776,13 +586,10 @@
                 <li>Cloud-seeded placeholder secrets often slip past a weak-secret boot guard, whose denylist only knows your own dev placeholders.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/deploy-and-infra/staging-to-prod-cutover-campaign/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/deploy-and-infra/staging-to-prod-cutover-campaign">folder &rarr;</a>
-            </span>
-          </div>
-          <div class="card" data-group="deploy" title="Use when bringing up or diagnosing a local development environment: services won&#x27;t start, database connection/permission errors, seed data missing, or when &quot;local&quot; development actually points at a shared remote environment and destructive commands are one keystroke away from hitting it.">
-            <span class="sk-tag">deploy and infrastructure</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/deploy-and-infra/staging-to-prod-cutover-campaign/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="environment-and-build-hazards" data-group="deploy">
+            <div class="sk-top"><span class="sk-path">skills/deploy-and-infra/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/deploy-and-infra/environment-and-build-hazards">environment-and-build-hazards</a>
             <p class="sk-what">The two-role database model, seed-data idempotency, and cloud-auth preflight for local development environments.</p>
             <p class="sk-catch"><b>Catches</b>&ldquo;Local&rdquo; development that actually points at a shared remote environment, one destructive command away from hitting it.</p>
@@ -794,22 +601,17 @@
                 <li>A surprising share of &ldquo;the stack won&rsquo;t start&rdquo; reports are really &ldquo;something is already listening on that port.&rdquo;</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/deploy-and-infra/environment-and-build-hazards/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/deploy-and-infra/environment-and-build-hazards">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/deploy-and-infra/environment-and-build-hazards/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
       </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>debugging-playbooks</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="debugging" title="Use when debugging any bug, regression, or failing test, before proposing a fix, and especially before editing a file you know is a frequent source of regressions. Establishes ground truth before hypothesizing, and defines the discipline for multi-round fix loops after a review pass finds problems.">
-            <span class="sk-tag">debugging</span>
-            <span class="sk-flag hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S3: must-hits 1/3 cold &rarr; 3/3 loaded and 2/3 &rarr; 3/3. S7: 0/3 &rarr; 2/3, plus a 2/3 tie.">measured alone</span>
+    </div>
+    <div class="grp" data-group="debugging">
+      <h3>Debugging</h3>
+      <div class="cards">
+          <article class="card" id="systematic-debugging-playbook" data-group="debugging">
+            <div class="sk-top"><span class="sk-path">skills/debugging-playbooks/</span><span class="sk-flag hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S3: must-hits 1/3 cold &rarr; 3/3 loaded and 2/3 &rarr; 3/3. S7: 0/3 &rarr; 2/3, plus a 2/3 tie.">measured alone</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/debugging-playbooks/systematic-debugging-playbook">systematic-debugging-playbook</a>
-            <p class="sk-what">Establishes ground truth before hypothesizing, and the regression rule for multi-round fix loops after a review pass.</p>
+            <p class="sk-what">Establishes ground truth before hypothesizing, and sets a regression rule for multi-round fix loops after a review pass.</p>
             <p class="sk-catch"><b>Catches</b>Fixes proposed before ground truth is established, especially in files that are frequent sources of regressions.</p>
             <details class="sk-more">
               <summary>From the skill</summary>
@@ -819,13 +621,10 @@
                 <li>In multi-round fix loops the proven failure mode is the fixer introducing the next bug. Re-run every earlier round&rsquo;s tests.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/debugging-playbooks/systematic-debugging-playbook/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/debugging-playbooks/systematic-debugging-playbook">folder &rarr;</a>
-            </span>
-          </div>
-          <div class="card" data-group="debugging" title="Use when you&#x27;re about to propose something that smells like it might have already been tried and abandoned: a hosting/platform migration, a framework or library swap, a &quot;quick fix&quot; to code that looks deliberately unusual, or when a revert commit turns up in git history. Prevents re-litigating settled decisions and re-fighting battles someone already lost on purpose.">
-            <span class="sk-tag">debugging</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/debugging-playbooks/systematic-debugging-playbook/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="failure-archaeology" data-group="debugging">
+            <div class="sk-top"><span class="sk-path">skills/debugging-playbooks/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/debugging-playbooks/failure-archaeology">failure-archaeology</a>
             <p class="sk-what">A &ldquo;settled battles&rdquo; reference so nobody re-attempts an approach that was already tried and deliberately abandoned.</p>
             <p class="sk-catch"><b>Catches</b>Re-fighting a battle someone already lost on purpose: the migration, framework swap, or quick fix that was abandoned for a reason.</p>
@@ -837,23 +636,18 @@
                 <li>Unrelated-looking hacks can share one root cause fixed piecemeal. Document it once so nobody cleans up a fix whose purpose isn&rsquo;t visible.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/debugging-playbooks/failure-archaeology/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/debugging-playbooks/failure-archaeology">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/debugging-playbooks/failure-archaeology/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
       </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>change-control</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="process" title="Use when doing any git work: cutting a branch, opening a PR, merging parallel work, or resuming work in a repo you didn&#x27;t just leave. Covers state verification before acting, the dead-base PR trap, migration-number collisions, working-tree discipline, and how to handle a product decision that surfaces mid-task.">
-            <span class="sk-tag">process and change management</span>
-            <span class="sk-flag hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S1: must-hits 2/3 cold &rarr; 3/3 loaded, plus a 3/3 tie. S6: 1/3 &rarr; 3/3 on both of its tasks.">measured alone</span>
+    </div>
+    <div class="grp" data-group="process">
+      <h3>Process and change management</h3>
+      <div class="cards">
+          <article class="card" id="git-change-control-for-agents" data-group="process">
+            <div class="sk-top"><span class="sk-path">skills/change-control/</span><span class="sk-flag hot" tabindex="0" data-tt="Measured alone" data-tip="Both sources passed. S1: must-hits 2/3 cold &rarr; 3/3 loaded, plus a 3/3 tie. S6: 1/3 &rarr; 3/3 on both of its tasks.">measured alone</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/change-control/git-change-control-for-agents">git-change-control-for-agents</a>
             <p class="sk-what">State verification before any git work, the dead-base PR trap, migration collisions, and working-tree discipline.</p>
-            <p class="sk-catch"><b>Catches</b>Acting on a repo whose state was assumed rather than verified, and PRs cut against a dead base.</p>
+            <p class="sk-catch"><b>Catches</b>Acting on a repo whose state was assumed and never verified, and PRs cut against a dead base.</p>
             <details class="sk-more">
               <summary>From the skill</summary>
               <ul>
@@ -862,20 +656,10 @@
                 <li>Untracked files you don&rsquo;t recognize may be someone&rsquo;s live work queue. Ask before stashing, discarding, or cleaning.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/change-control/git-change-control-for-agents/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/change-control/git-change-control-for-agents">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>campaign-execution</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="process" title="Use when executing a large backlog of review findings or a multi-part feature as coordinated batches across parallel agents or sessions, planning waves, avoiding file-contention collisions, and resuming a campaign that a previous session left mid-way through.">
-            <span class="sk-tag">process and change management</span>
-            <span class="sk-flag hot" tabindex="0" data-tt="Measured alone" data-tip="Its source passed. S4: must-hits 2/4 cold &rarr; 3/4 loaded and 2/3 &rarr; 3/3.">measured alone</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/change-control/git-change-control-for-agents/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="multi-agent-batch-campaigns" data-group="process">
+            <div class="sk-top"><span class="sk-path">skills/campaign-execution/</span><span class="sk-flag hot" tabindex="0" data-tt="Measured alone" data-tip="Its source passed. S4: must-hits 2/4 cold &rarr; 3/4 loaded and 2/3 &rarr; 3/3.">measured alone</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/campaign-execution/multi-agent-batch-campaigns">multi-agent-batch-campaigns</a>
             <p class="sk-what">Wave planning, file-contention mapping, and checkpoint-to-file discipline for executing a large backlog across parallel agents.</p>
             <p class="sk-catch"><b>Catches</b>Parallel agents colliding on the same files, and campaigns a previous session left mid-way with no way to resume.</p>
@@ -887,19 +671,15 @@
                 <li>Unpushed local-only branches are invisible to every remote check and one disk failure from gone.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/campaign-execution/multi-agent-batch-campaigns/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/campaign-execution/multi-agent-batch-campaigns">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/campaign-execution/multi-agent-batch-campaigns/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
       </div>
-
-      <div class="cat">
-        <div class="cat-head">skills/<b>docs-and-compliance</b>/</div>
-        <div class="cards">
-          <div class="card" data-group="docs" title="Use when project documentation disagrees with itself, disagrees with the code, or you&#x27;re not sure which of several overlapping docs is actually current, and when producing a business or team-facing deliverable (a showcase, a report, screenshots) that needs to be factually solid before it ships.">
-            <span class="sk-tag">documentation and compliance</span>
+    </div>
+    <div class="grp" data-group="docs">
+      <h3>Documentation and compliance</h3>
+      <div class="cards">
+          <article class="card" id="docs-of-record-and-arbitration" data-group="docs">
+            <div class="sk-top"><span class="sk-path">skills/docs-and-compliance/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/docs-and-compliance/docs-of-record-and-arbitration">docs-of-record-and-arbitration</a>
             <p class="sk-what">An explicit arbitration order for when project docs disagree, plus a fact-check-first method for business deliverables.</p>
             <p class="sk-catch"><b>Catches</b>Building from the wrong document when several overlapping ones all claim to be current.</p>
@@ -911,13 +691,10 @@
                 <li>Open every before/after pair: an &ldquo;after&rdquo; showing an unrelated screen is the most common way these documents ship wrong.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/docs-and-compliance/docs-of-record-and-arbitration/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/docs-and-compliance/docs-of-record-and-arbitration">folder &rarr;</a>
-            </span>
-          </div>
-          <div class="card" data-group="docs" title="Use when a change touches user consent, data retention or erasure, breach notification, or any messaging/communication opt-in that&#x27;s subject to privacy or marketing-communication law (health data, financial data, or general personal-data regulation). Establishes fail-closed defaults and the never-cross lines that keep a system defensible.">
-            <span class="sk-tag">documentation and compliance</span>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/docs-and-compliance/docs-of-record-and-arbitration/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
+          <article class="card" id="consent-and-regulated-data-reference" data-group="docs">
+            <div class="sk-top"><span class="sk-path">skills/docs-and-compliance/</span></div>
             <a class="sk-name" href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/docs-and-compliance/consent-and-regulated-data-reference">consent-and-regulated-data-reference</a>
             <p class="sk-what">Fail-closed defaults for consent, retention, and audit trails in systems handling regulated personal data.</p>
             <p class="sk-catch"><b>Catches</b>Defaults that fail open when a change touches consent, retention, erasure, or a regulated opt-in.</p>
@@ -929,103 +706,177 @@
                 <li>Raw data deletes with the user. A personal-data-free proof of consent survives, to show consent was once properly obtained.</li>
               </ul>
             </details>
-            <span class="sk-links">
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/docs-and-compliance/consent-and-regulated-data-reference/SKILL.md">view SKILL.md &rarr;</a>
-              <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/skills/docs-and-compliance/consent-and-regulated-data-reference">folder &rarr;</a>
-            </span>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section id="evidence">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">02</span>Evidence</div>
-      <h2>Tested twice, then checked by another vendor</h2>
-      <p>Two pre-registered studies grade this library, and a second vendor&rsquo;s model then re-checked the judging behind the second one. Each study lives on its own page with full methodology, and the harness that ran them is open in the repo&rsquo;s <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/eval">eval/</a> folder.</p>
-      <div class="pipe-label">How the July 2026 study ran</div>
-      <div class="abf" role="img" aria-label="Flow diagram of the July 2026 study. A freeze gate locks the task list first; nothing runs until it is frozen. One task from the frozen list is answered twice: a cold arm answers with no skill loaded, and a loaded arm answers with the skill loaded. The two results become answer A and answer B, and a scrubber removes any tell of which arm is which. The order key, the map of which answer is cold and which is loaded, is kept secret; the judges never see it. Blind judges score both answers against the pre-registered checklist. The result: cold 26 of 50, 52 percent; loaded 46 of 50, 92 percent.">
-        <div class="abf-box abf-gate"><span class="abf-tag">Freeze gate</span><b>The task list locks first</b><span>Nothing runs until the list is frozen: 16 tasks, 50 pre-registered must-hits.</span></div>
-        <div class="abf-arrow">&darr;</div>
-        <div class="abf-box"><b>One task from the frozen list</b><span>Each of the 16 tasks walks this same path.</span></div>
-        <div class="abf-cols abf-arrow"><span>&darr;</span><span>&darr;</span></div>
-        <div class="abf-cols">
-          <div class="abf-box"><span class="abf-tag">Cold arm</span><b>Answers with no skill loaded</b></div>
-          <div class="abf-box"><span class="abf-tag">Loaded arm</span><b>Answers with the skill loaded</b></div>
-        </div>
-        <div class="abf-cols abf-arrow"><span>&darr;</span><span>&darr;</span></div>
-        <div class="abf-cols">
-          <div class="abf-ans">Answer A</div>
-          <div class="abf-ans">Answer B</div>
-        </div>
-        <div class="abf-arrow">&darr;</div>
-        <div class="abf-scrub">
-          <div class="abf-box"><b>Order scrambler</b><span>Shuffles which answer comes first, so position gives nothing away.</span></div>
-          <div class="abf-key"><i>Order key, kept secret</i><span>The map of which answer is cold and which is loaded. The judges never see it.</span></div>
-        </div>
-        <div class="abf-arrow">&darr;</div>
-        <div class="abf-box"><b>Blind judges</b><span>Score both answers against the pre-registered checklist.</span></div>
-        <div class="abf-arrow">&darr;</div>
-        <div class="abf-result"><span class="abf-tag">The result</span><span class="abf-nums"><span>Cold <b>26/50</b> (52%)</span><span class="to">&rarr;</span><span>Loaded <b>46/50</b> (92%)</span></span></div>
-      </div>
-      <p style="margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--faint);max-width:70ch;">Honest note: these judges were order-blinded, not content-blinded; a few answers mentioned their own skill in passing. The sequel's harness closed that gap by scrubbing those tells before judging.</p>
-      <div class="ev-strip">
-        <div class="ev">
-          <div class="ev-tag">The July 2026 study</div>
-          <div class="ev-line">Baseline 26 of 50. With the skills loaded, 46 of 50 (92%).</div>
-          <p>An order-blinded A/B across 50 pre-registered must-hits in 16 tasks. All 8 tested source skills passed the pre-registered rule.</p>
-          <a class="ev-go" href="../evidence/">the skills study &rarr;</a>
-        </div>
-        <div class="ev">
-          <div class="ev-tag">The effort lattice</div>
-          <div class="ev-line">Effort raises the floor. The skills still add on top.</div>
-          <p>Three Claude models at five reasoning-effort levels each, plus Haiku as a fixed baseline with no effort dial, every one run with the skill library installed and without it. More effort raised the no-skills baseline on all three dialled models, and it did not shrink what the skills add on any of them.</p>
-          <a class="ev-go" href="../lattice/">the effort lattice &rarr;</a>
-        </div>
-        <div class="ev">
-          <div class="ev-tag">The Codex cross-check</div>
-          <div class="ev-line">A second vendor agreed on 383 of 394 marks (97.2%).</div>
-          <p>After the lattice run, Codex, a model from a different vendor, re-scored a fixed sample of the committed judge inputs in one run and agreed with the panel&rsquo;s judging 97.2% of the time. How the check ran is on the lattice page.</p>
-          <a class="ev-go" href="../lattice/#methodology">the lattice methodology &rarr;</a>
-        </div>
+            <a class="sk-file" href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/skills/docs-and-compliance/consent-and-regulated-data-reference/SKILL.md">view SKILL.md &rarr;</a>
+          </article>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="install">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">03</span>Install</div>
-      <h2>Two commands</h2>
-      <p>The library installs as a Claude Code <span class="hot" tabindex="0" data-tt="Plugin" data-tip="A package Claude Code installs from inside the editor. Installing this one gives the agent all 17 skills at once.">plugin</span>, all 17 skills at once. Manual and single-skill install paths are in the repo.</p>
-      <pre class="install"><code id="install-cmd-skills">/plugin marketplace add HamzaYM/reliable-ai-skills
-/plugin install reliable-ai-skills@hamz-ai</code><button type="button" class="copy-btn" data-copy-target="install-cmd-skills" aria-label="Copy install commands"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"></rect><path d="M4.5 13H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h7.5A1.5 1.5 0 0 1 13 4v.5"></path></svg><span class="copy-tip">Copy</span></button></pre>
-      <p class="install-note"><span class="hot" tabindex="0" data-tt="MIT licensed" data-tip="Free to use, copy, modify, and ship commercially. Just keep the license notice.">MIT licensed</span>. Browse the flat one-page index at <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/INDEX.md">INDEX.md</a>, or start from the <a href="https://github.com/HamzaYM/reliable-ai-skills">repo</a>.</p>
+<section id="evidence">
+  <div class="wrap">
+    <h2>Tested twice, then checked by another vendor</h2>
+    <div class="prose">
+      <p>I ran 2 pre-registered studies, one on 8 of the source skills and one on the full library, and then Codex (a model from a different vendor) re-checked the judging behind the effort lattice. Each study has its own page with the full methodology, and the evaluation harness that ran them is open in the repo&rsquo;s <a href="https://github.com/HamzaYM/reliable-ai-skills/tree/main/eval">eval/</a> folder.</p>
     </div>
-  </section>
+    <figure class="fig">
+        <svg class="g wide" viewBox="0 34 1032 236" role="group" aria-label="Flow diagram of the July 2026 study. A freeze gate locks the task list first: 16 tasks and 50 pre-registered must-hits, and nothing runs until the list is frozen. One task from the frozen list is answered twice: a cold arm answers with no skill loaded, and a loaded arm answers with the skill loaded. The two results become answer A and answer B, and an order scrambler shuffles which answer comes first, so position gives nothing away. The order key, the map of which answer is cold and which is loaded, is kept secret, and the judges never see it. Blind judges score both answers against the pre-registered checklist. The result: cold 26 of 50, 52 percent; loaded 46 of 50, 92 percent.">
+          <defs>
+            <marker id="f2a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="var(--edge)"/></marker>
+            <marker id="f2k" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="var(--teal)"/></marker>
+          </defs>
+          <path class="edge" d="M154 130 H176" marker-end="url(#f2a)"/>
+          <path class="edge" d="M282 130 H294 V64 H304" marker-end="url(#f2a)"/>
+          <path class="edge" d="M418 64 H440" marker-end="url(#f2a)"/>
+          <path class="edge" d="M530 64 H543 V118 H554" marker-end="url(#f2a)"/>
+          <path class="edge" d="M530 196 H543 V142 H554" marker-end="url(#f2a)"/>
+          <path class="edge" d="M702 130 H724" marker-end="url(#f2a)"/>
+          <path class="edge" d="M868 130 H890" marker-end="url(#f2a)"/>
+          <path class="edge dash" d="M629 162 V216"/>
+          <path class="edge key" d="M282 130 H294 V196 H304" marker-end="url(#f2k)"/>
+          <path class="edge key" d="M418 196 H440" marker-end="url(#f2k)"/>
+          <path class="flow" d="M282 130 H294 V196 H304"/>
+          <path class="flow" d="M418 196 H440"/>
+          <g class="node tool" tabindex="0" data-tt="Freeze gate" data-tip="The task list locks first. Nothing runs until the list is frozen: 16 tasks, 50 pre-registered must-hits." aria-label="Freeze gate. The task list locks first. Nothing runs until the list is frozen: 16 tasks, 50 pre-registered must-hits.">
+            <rect x="4" y="98" width="150" height="64"/><text x="79" y="116">Freeze gate</text><text class="sub" x="79" y="134">16 tasks, 50 must-hits</text><text class="sub" x="79" y="149">locked before any run</text>
+          </g>
+          <g class="node ctx" tabindex="0" data-tt="One task" data-tip="One task from the frozen list. Each of the 16 tasks walks this same path." aria-label="One task from the frozen list. Each of the 16 tasks walks this same path.">
+            <rect x="178" y="106" width="104" height="48"/><text x="230" y="122">One task</text><text class="sub" x="230" y="140">each of the 16</text>
+          </g>
+          <g class="node model" tabindex="0" data-tt="Cold arm" data-tip="Answers with no skill loaded." aria-label="Cold arm. Answers with no skill loaded.">
+            <rect x="306" y="40" width="112" height="48"/><text x="362" y="56">Cold arm</text><text class="sub" x="362" y="74">no skill loaded</text>
+          </g>
+          <g class="node model" tabindex="0" data-tt="Loaded arm" data-tip="Answers with the skill loaded." aria-label="Loaded arm. Answers with the skill loaded.">
+            <rect x="306" y="172" width="112" height="48"/><text x="362" y="188">Loaded arm</text><text class="sub" x="362" y="206">skill loaded</text>
+          </g>
+          <g class="node frame"><rect x="442" y="46" width="88" height="36"/><text x="486" y="65">Answer A</text></g>
+          <g class="node frame"><rect x="442" y="178" width="88" height="36"/><text x="486" y="197">Answer B</text></g>
+          <g class="node tool" tabindex="0" data-tt="Order scrambler" data-tip="Shuffles which answer comes first, so position gives nothing away." aria-label="Order scrambler. Shuffles which answer comes first, so position gives nothing away.">
+            <rect x="556" y="98" width="146" height="64"/><text x="629" y="116">Order scrambler</text><text class="sub" x="629" y="134">shuffles which answer</text><text class="sub" x="629" y="149">comes first</text>
+          </g>
+          <g class="node secret" tabindex="0" data-tt="Order key, kept secret" data-tip="The map of which answer is cold and which is loaded. The judges never see it." aria-label="Order key, kept secret. The map of which answer is cold and which is loaded. The judges never see it.">
+            <rect x="556" y="216" width="146" height="48"/><text x="629" y="232">Order key</text><text class="sub" x="629" y="250">judges never see it</text>
+          </g>
+          <g class="node model" tabindex="0" data-tt="Blind judges" data-tip="Score both answers against the pre-registered checklist." aria-label="Blind judges. Score both answers against the pre-registered checklist.">
+            <rect x="726" y="98" width="142" height="64"/><text x="797" y="116">Blind judges</text><text class="sub" x="797" y="134">score both answers</text><text class="sub" x="797" y="149">against the checklist</text>
+          </g>
+          <g class="node frame" tabindex="0" data-tt="The result" data-tip="Cold: 26 of 50 must-hits (52%). Loaded: 46 of 50 (92%)." aria-label="The result. Cold 26 of 50, 52 percent. Loaded 46 of 50, 92 percent.">
+            <rect x="892" y="98" width="136" height="64"/><text x="960" y="116">Result</text><text class="sub" x="960" y="134">Cold 26/50 (52%)</text><text class="res" x="960" y="150">Loaded 46/50 (92%)</text>
+          </g>
+        </svg>
+        <svg class="g narrow" viewBox="0 0 340 546" role="group" aria-label="Flow diagram of the July 2026 study. A freeze gate locks the task list first: 16 tasks and 50 pre-registered must-hits, and nothing runs until the list is frozen. One task from the frozen list is answered twice: a cold arm answers with no skill loaded, and a loaded arm answers with the skill loaded. The two results become answer A and answer B, and an order scrambler shuffles which answer comes first, so position gives nothing away. The order key, the map of which answer is cold and which is loaded, is kept secret, and the judges never see it. Blind judges score both answers against the pre-registered checklist. The result: cold 26 of 50, 52 percent; loaded 46 of 50, 92 percent.">
+          <defs>
+            <marker id="f2na" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="var(--edge)"/></marker>
+            <marker id="f2nk" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L8,4 L0,8Z" fill="var(--teal)"/></marker>
+          </defs>
+          <path class="edge" d="M170 65 V86" marker-end="url(#f2na)"/>
+          <path class="edge" d="M170 136 V150 H80 V170" marker-end="url(#f2na)"/>
+          <path class="edge" d="M80 220 V240" marker-end="url(#f2na)"/>
+          <path class="edge" d="M80 278 V310" marker-end="url(#f2na)"/>
+          <path class="edge" d="M260 278 V310" marker-end="url(#f2na)"/>
+          <path class="edge" d="M100 376 V398" marker-end="url(#f2na)"/>
+          <path class="edge dash" d="M278 376 V400"/>
+          <path class="edge" d="M100 464 V486" marker-end="url(#f2na)"/>
+          <path class="edge key" d="M170 136 V150 H260 V170" marker-end="url(#f2nk)"/>
+          <path class="edge key" d="M260 220 V240" marker-end="url(#f2nk)"/>
+          <path class="flow" d="M170 136 V150 H260 V170"/>
+          <path class="flow" d="M260 220 V240"/>
+          <g class="node tool" tabindex="0" data-tt="Freeze gate" data-tip="The task list locks first. Nothing runs until the list is frozen: 16 tasks, 50 pre-registered must-hits." aria-label="Freeze gate. The task list locks first. Nothing runs until the list is frozen: 16 tasks, 50 pre-registered must-hits.">
+            <rect x="0.5" y="0.5" width="339" height="64"/><text x="170" y="18.5">Freeze gate</text><text class="sub" x="170" y="36.5">Nothing runs until the list is frozen:</text><text class="sub" x="170" y="51.5">16 tasks, 50 pre-registered must-hits</text>
+          </g>
+          <g class="node ctx" tabindex="0" data-tt="One task" data-tip="One task from the frozen list. Each of the 16 tasks walks this same path." aria-label="One task from the frozen list. Each of the 16 tasks walks this same path.">
+            <rect x="50" y="88" width="240" height="48"/><text x="170" y="104">One task</text><text class="sub" x="170" y="122">each of the 16 walks this path</text>
+          </g>
+          <g class="node model" tabindex="0" data-tt="Cold arm" data-tip="Answers with no skill loaded." aria-label="Cold arm. Answers with no skill loaded.">
+            <rect x="0.5" y="172" width="159.5" height="48"/><text x="80" y="188">Cold arm</text><text class="sub" x="80" y="206">no skill loaded</text>
+          </g>
+          <g class="node model" tabindex="0" data-tt="Loaded arm" data-tip="Answers with the skill loaded." aria-label="Loaded arm. Answers with the skill loaded.">
+            <rect x="180" y="172" width="159.5" height="48"/><text x="260" y="188">Loaded arm</text><text class="sub" x="260" y="206">skill loaded</text>
+          </g>
+          <g class="node frame"><rect x="25" y="242" width="110" height="36"/><text x="80" y="261">Answer A</text></g>
+          <g class="node frame"><rect x="205" y="242" width="110" height="36"/><text x="260" y="261">Answer B</text></g>
+          <g class="node tool" tabindex="0" data-tt="Order scrambler" data-tip="Shuffles which answer comes first, so position gives nothing away." aria-label="Order scrambler. Shuffles which answer comes first, so position gives nothing away.">
+            <rect x="0.5" y="312" width="339" height="64"/><text x="170" y="330">Order scrambler</text><text class="sub" x="170" y="348">shuffles which answer comes first,</text><text class="sub" x="170" y="363">so position gives nothing away</text>
+          </g>
+          <g class="node model" tabindex="0" data-tt="Blind judges" data-tip="Score both answers against the pre-registered checklist." aria-label="Blind judges. Score both answers against the pre-registered checklist.">
+            <rect x="0.5" y="400" width="199.5" height="64"/><text x="100" y="418">Blind judges</text><text class="sub" x="100" y="436">score both answers against</text><text class="sub" x="100" y="451">the pre-registered checklist</text>
+          </g>
+          <g class="node secret" tabindex="0" data-tt="Order key, kept secret" data-tip="The map of which answer is cold and which is loaded. The judges never see it." aria-label="Order key, kept secret. The map of which answer is cold and which is loaded. The judges never see it.">
+            <rect x="216" y="402" width="123.5" height="62"/><text x="278" y="418">Order key</text><text class="sub" x="278" y="436">kept secret from</text><text class="sub" x="278" y="451">the judges</text>
+          </g>
+          <g class="node frame" tabindex="0" data-tt="The result" data-tip="Cold: 26 of 50 must-hits (52%). Loaded: 46 of 50 (92%)." aria-label="The result. Cold 26 of 50, 52 percent. Loaded 46 of 50, 92 percent.">
+            <rect x="0.5" y="488" width="339" height="56"/><text x="170" y="506">Result</text><text class="sub" x="88" y="526">Cold 26/50 (52%)</text><text class="sub" x="170" y="526">&rarr;</text><text class="res" x="256" y="526">Loaded 46/50 (92%)</text>
+          </g>
+        </svg>
+      <figcaption>How the July 2026 study ran.</figcaption>
+      <div class="legend"><span><i class="lm"></i>Model</span><span><i class="lc"></i>Context</span><span><i class="lt"></i>Tool or system</span></div>
+    </figure>
+    <div class="prose after">
+      <p>One caveat is that these judges were order-blinded but not content-blinded, and a few answers mentioned their own skill in passing. For the effort lattice, I updated the harness to strip out those skill mentions before judging.</p>
+    </div>
+    <div class="ev-strip">
+      <div class="ev">
+        <div class="ev-tag">The July 2026 study</div>
+        <h3>Baseline 26 of 50. With the skills loaded, 46 of 50 (92%).</h3>
+        <p>I ran an order-blinded A/B across 50 pre-registered must-hits in 16 tasks, and all 8 tested source skills cleared the pass rule I set in advance.</p>
+        <a class="ev-go" href="../evidence/">Read the skills study &rarr;</a>
+      </div>
+      <div class="ev">
+        <div class="ev-tag">The effort lattice</div>
+        <h3>Effort raises the floor but the skills still add on top.</h3>
+        <p>I ran 3 Claude models (Fable 5, Opus 4.8, and Sonnet 5) at 5 reasoning-effort levels each, plus Haiku 4.5 as a fixed baseline with no effort setting, each one with the skill library installed and without it. More effort raised the no-skills baseline on all 3 but it didn&rsquo;t shrink what the skills add on any of them.</p>
+        <a class="ev-go" href="../lattice/">Read the effort lattice &rarr;</a>
+      </div>
+      <div class="ev">
+        <div class="ev-tag">The Codex cross-check</div>
+        <h3>A second vendor agreed on 383 of 394 marks (97.2%).</h3>
+        <p>After the effort lattice run, I had Codex (a model from a different vendor) re-score a fixed sample of the same committed judge inputs in a single run, and it agreed with the panel&rsquo;s final marks 97.2% of the time.</p>
+        <a class="ev-go" href="../lattice/#methodology">Read how the check ran &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section id="install">
+  <div class="wrap">
+    <h2>Two commands</h2>
+    <div class="prose">
+      <p>The library installs as a Claude Code <span class="hot" tabindex="0" data-tt="Plugin" data-tip="A package you install from inside a Claude Code session. Installing this one gives Claude all 17 skills at once.">plugin</span>, with all 17 skills at once. Run these 2 commands inside a Claude Code session:</p>
+    </div>
+    <div class="install">
+      <pre><code id="install-cmd-skills">/plugin marketplace add HamzaYM/reliable-ai-skills
+/plugin install reliable-ai-skills@hamz-ai</code></pre>
+      <button type="button" class="copy-btn" data-copy-target="install-cmd-skills" aria-label="Copy install commands"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10"></rect><path d="M4.5 13H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h7.5A1.5 1.5 0 0 1 13 4v.5"></path></svg><span class="copy-tip">Copy</span></button>
+    </div>
+    <div class="prose after">
+      <p>The library is <span class="hot" tabindex="0" data-tt="MIT licensed" data-tip="Free to use, copy, modify, and ship commercially. Just keep the license notice.">MIT licensed</span>, and you can find a flat one-page index in <a href="https://github.com/HamzaYM/reliable-ai-skills/blob/main/INDEX.md">INDEX.md</a> and the single-skill and manual install paths in the <a href="https://github.com/HamzaYM/reliable-ai-skills">repo</a>.</p>
+    </div>
+    <div class="back"><a href="../">Back to the lab &rarr;</a></div>
+  </div>
+</section>
 </main>
 
-<!-- Skill modal: a JS-only enhancement. Without JS this whole block is inert
-     (the overlay ships hidden; templates never render) and every card falls
-     back to its plain repo links. Each template below is that skill's full
-     SKILL.md body, converted from markdown to HTML at build time, verbatim. -->
+<!-- Skill reader. Without the script this block stays hidden, the templates
+     never render, and every card falls back to its repo link. Each template is
+     that skill's SKILL.md body from the reliable-ai-skills repo, converted to
+     HTML verbatim. -->
 <div class="sk-overlay" id="sk-overlay" hidden>
   <div class="sk-modal" role="dialog" aria-modal="true" aria-labelledby="sk-modal-name">
     <div class="sk-modal-head">
       <div>
         <div class="sk-modal-tag" id="sk-modal-tag"></div>
-        <div class="sk-modal-name" id="sk-modal-name"></div>
+        <h2 class="sk-modal-name" id="sk-modal-name"></h2>
       </div>
       <button type="button" class="sk-modal-close" id="sk-modal-close" aria-label="Close">&#215;</button>
     </div>
-    <p class="sk-modal-when"><b>When to reach for it</b><span id="sk-modal-when"></span></p>
-    <div class="sk-modal-links">
-      <a id="sk-modal-file" href="#">view SKILL.md &rarr;</a>
-      <a id="sk-modal-folder" href="#">folder &rarr;</a>
+    <div class="sk-modal-main">
+      <p class="sk-modal-when"><b>When to reach for it</b><span id="sk-modal-when"></span></p>
+      <div class="sk-modal-links">
+        <a id="sk-modal-file" href="#">view SKILL.md &rarr;</a>
+        <a id="sk-modal-folder" href="#">folder &rarr;</a>
+      </div>
+      <div class="sk-md" id="sk-modal-body"></div>
     </div>
-    <div class="sk-md" id="sk-modal-body"></div>
   </div>
 </div>
 
@@ -1281,7 +1132,7 @@ grep -rn "^from your_module\." path/to/leaf_module | grep -v "expected internal 
 <h2>Precedence traps that waste hours</h2>
 <ul>
 <li><strong>A misspelled env var may be silently ignored</strong> rather than erroring, if your config loader is configured to ignore unknown keys. If a new variable "does nothing," check the spelling against the exact field name before assuming a deeper bug.</li>
-<li>**Process-level environment variables usually beat a checked-in <code>.env</code> file**, which usually beats a local-only override file. Know your own stack's order, and check the override file closest to "wins" first when a value seems wrong. A stale local override file is one of the most common causes of "it works for everyone except me."</li>
+<li><strong>Process-level environment variables usually beat a checked-in <code>.env</code> file</strong>, which usually beats a local-only override file. Know your own stack's order, and check the override file closest to "wins" first when a value seems wrong. A stale local override file is one of the most common causes of "it works for everyone except me."</li>
 <li><strong>A local override pointing at a dead port/host is a classic silent trap.</strong> If a client is healthy per every log but every request fails at the network layer, check for a stale local override before assuming a code bug.</li>
 </ul>
 <h2>Boot-time guards exist to be obeyed, not relaxed</h2>
@@ -1649,15 +1500,12 @@ git worktree list</code></pre>
 </template>
 
 <footer>
-  <div class="wrap">
-    <p style="font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:0.02em;margin-bottom:28px;">Disclaimer: the bundle result proves the 17 work together but it cannot say which individual skill did the work. Only the five measured alone carry per-skill evidence.</p>
-  </div>
-  <div class="wrap foot">
+  <div class="foot">
     <span>hamz.ai &middot; Hamza Malik &middot; The Lab</span>
     <span>
-      <a href="https://github.com/HamzaYM/reliable-ai-skills">The library</a>
       <a href="https://github.com/HamzaYM">GitHub</a>
       <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="../../builder/">Builder</a>
       <a href="https://www.hamz.ai">hamz.ai &rarr;</a>
     </span>
   </div>
@@ -1665,199 +1513,173 @@ git worktree list</code></pre>
 
 <script>
 (function(){
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* scroll progress */
-  var bar = document.getElementById('progress');
-  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
-    bar.style.width = max>0 ? (h.scrollTop/max*100)+'%' : '0%'; }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  /* reveal on scroll */
-  var rvs = document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window && !reduced){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:0});
-    rvs.forEach(function(e){ io.observe(e); });
-  } else { rvs.forEach(function(e){ e.classList.add('in'); }); }
-
-  /* theme toggle */
+  /* theme toggle, same as the lab */
   var root=document.documentElement;
-  var btns=Array.prototype.slice.call(document.querySelectorAll('.theme-toggle button'));
+  var btns=[].slice.call(document.querySelectorAll('.theme-toggle button'));
   function cur(){try{return localStorage.getItem('hamz-theme')||'system';}catch(e){return 'system';}}
-  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.themeSet===v?'true':'false');});}
-  function apply(v){
-    if(v==='light'||v==='dark'){root.setAttribute('data-theme',v);}
-    else{root.removeAttribute('data-theme');}
+  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===v?'true':'false');});}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.themeSet;
+    if(v==='light'||v==='dark')root.setAttribute('data-theme',v);else root.removeAttribute('data-theme');
     try{localStorage.setItem('hamz-theme',v);}catch(e){}
     paint(v);
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.themeSet);});});
+  });});
   paint(cur());
 
-  /* tooltip engine (same as the landing page) */
-  var tip = document.getElementById('tip');
-  var pinned = false;
-  function showTip(el, x, y){
-    var txt = el.getAttribute('data-tip'); if(!txt) return;
-    var tt = el.getAttribute('data-tt') || '';
-    tip.innerHTML = (tt ? '<span class="tt">'+tt+'</span>' : '') + txt;
+  /* reading progress */
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* one tooltip for everything with data-tip: hover, focus, or tap */
+  var tip=document.getElementById('tip'),pinned=null;
+  function esc(s){return s.replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c];});}
+  function show(el,x,y){
+    var tt=el.getAttribute('data-tt');
+    tip.innerHTML=(tt?'<span class="tt">'+esc(tt)+'</span>':'')+esc(el.getAttribute('data-tip'));
     tip.classList.add('show');
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var r = tip.getBoundingClientRect();
-    var left = x + 14, top = y + 16;
-    if(left + r.width + 10 > vw) left = x - r.width - 14;
-    if(left < 8) left = 8;
-    if(top + r.height + 10 > vh) top = y - r.height - 14;
-    if(top < 8) top = 8;
-    tip.style.left = left + 'px';
-    tip.style.top  = top + 'px';
+    var r=tip.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,l=x+14,t=y+16;
+    if(l+r.width+10>vw)l=x-r.width-14; if(l<8)l=8;
+    if(t+r.height+10>vh)t=y-r.height-14; if(t<8)t=8;
+    tip.style.left=l+'px';tip.style.top=t+'px';
   }
-  function hideTip(){ tip.classList.remove('show'); pinned = false; }
-  document.querySelectorAll('.hot').forEach(function(el){
-    el.addEventListener('mouseenter', function(ev){ if(!pinned) showTip(el, ev.clientX, ev.clientY); });
-    el.addEventListener('mousemove',  function(ev){ if(!pinned) showTip(el, ev.clientX, ev.clientY); });
-    el.addEventListener('mouseleave', function(){ if(!pinned) tip.classList.remove('show'); });
-    el.addEventListener('focus', function(){ var b=el.getBoundingClientRect(); showTip(el, b.left+b.width/2, b.top+b.height-8); });
-    el.addEventListener('blur',  function(){ tip.classList.remove('show'); });
-    el.addEventListener('click', function(ev){ ev.stopPropagation(); pinned=false; showTip(el, ev.clientX, ev.clientY); pinned=true; });
-  });
-  document.addEventListener('click',  function(ev){ if(!ev.target.closest('.hot')) hideTip(); });
-  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') hideTip(); });
+  function hide(){tip.classList.remove('show');pinned=null;}
+  function target(e){return e.target.closest?e.target.closest('[data-tip]'):null;}
+  document.addEventListener('mousemove',function(e){if(pinned)return;var el=target(e);if(el)show(el,e.clientX,e.clientY);else tip.classList.remove('show');},{passive:true});
+  document.addEventListener('focusin',function(e){var el=target(e);if(!el)return;var b=el.getBoundingClientRect();show(el,b.left+b.width/2,b.bottom-6);});
+  document.addEventListener('focusout',function(){if(!pinned)tip.classList.remove('show');});
+  document.addEventListener('click',function(e){var el=target(e);if(el){pinned=null;show(el,e.clientX,e.clientY);pinned=el;}else hide();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+  addEventListener('scroll',function(){if(!pinned)tip.classList.remove('show');},{passive:true});
 
-  /* ---- everything below is enhancement only; the page is complete without it ---- */
-  if(!document.body.classList) return;
+  /* everything below enhances the library; without it every card links to the repo */
   document.body.classList.add('js-on');
-
   var REPO='https://github.com/HamzaYM/reliable-ai-skills';
-  var cards=Array.prototype.slice.call(document.querySelectorAll('#skills .card'));
-  var cats=Array.prototype.slice.call(document.querySelectorAll('#skills .cat'));
-  var featBits=Array.prototype.slice.call(document.querySelectorAll('#skills .feat-title, #skills .feat-note, #skills .feat-strip'));
+  var cards=[].slice.call(document.querySelectorAll('#skills .card'));
+  var groups=[].slice.call(document.querySelectorAll('#skills .grp'));
+  var feats=[].slice.call(document.querySelectorAll('#skills .feat'));
+  var NAMES=cards.map(function(c){return c.id;});
 
-  /* search + category filter */
-  var tools=document.getElementById('tools');
-  var search=document.getElementById('sk-search');
-  var chips=Array.prototype.slice.call(document.querySelectorAll('#sk-chips button'));
-  var noMatch=document.getElementById('no-match');
-  var clearBtn=document.getElementById('sk-clear');
-  var q='', group='all';
-
+  /* search covers each card plus its whole skill file */
   cards.forEach(function(c){
-    var t=function(sel){ var el=c.querySelector(sel); return el?el.textContent:''; };
-    c.setAttribute('data-search',(t('.sk-name')+' '+t('.sk-what')+' '+t('.sk-catch')).toLowerCase());
+    var tpl=document.getElementById('md-'+c.id),extra='';
+    if(tpl)extra=' '+tpl.getAttribute('data-when')+' '+(tpl.content?tpl.content.textContent:'');
+    c._idx=(c.textContent+extra).replace(/\s+/g,' ').toLowerCase();
   });
-
+  var tools=document.getElementById('tools'),search=document.getElementById('sk-search'),count=document.getElementById('sk-count');
+  var chips=[].slice.call(document.querySelectorAll('#sk-chips button'));
+  var noMatch=document.getElementById('no-match'),clearBtn=document.getElementById('sk-clear');
+  var q='',group='all';
   function applyFilter(){
-    var shown=0, filtering=(q!==''||group!=='all');
+    var shown=0;
     cards.forEach(function(c){
-      var ok=(group==='all'||c.getAttribute('data-group')===group) &&
-             (q===''||c.getAttribute('data-search').indexOf(q)!==-1);
-      c.hidden=!ok; if(ok)shown++;
+      var ok=(group==='all'||c.getAttribute('data-group')===group)&&(q===''||c._idx.indexOf(q)!==-1);
+      c.hidden=!ok;if(ok)shown++;
     });
-    cats.forEach(function(s){
-      s.hidden=Array.prototype.slice.call(s.querySelectorAll('.card')).every(function(c){return c.hidden;});
-    });
-    featBits.forEach(function(el){ el.hidden=filtering; });
+    groups.forEach(function(g){g.hidden=[].every.call(g.querySelectorAll('.card'),function(c){return c.hidden;});});
+    count.textContent=(q!==''||group!=='all')?shown+' of '+cards.length+' skills':'';
     noMatch.hidden=shown>0;
   }
-  if(tools&&search){
-    tools.hidden=false;
-    search.addEventListener('input',function(){ q=search.value.trim().toLowerCase(); applyFilter(); });
-    chips.forEach(function(b){
-      b.addEventListener('click',function(){
-        group=b.getAttribute('data-group');
-        chips.forEach(function(x){ x.setAttribute('aria-pressed', x===b?'true':'false'); });
-        applyFilter();
-      });
-    });
-    clearBtn.addEventListener('click',function(){
-      search.value=''; q=''; group='all';
-      chips.forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-group')==='all'?'true':'false'); });
-      applyFilter(); search.focus();
+  function setGroup(v){group=v;chips.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-group')===v?'true':'false');});}
+  tools.hidden=false;
+  search.addEventListener('input',function(){q=search.value.trim().toLowerCase();applyFilter();});
+  chips.forEach(function(b){b.addEventListener('click',function(){setGroup(b.getAttribute('data-group'));applyFilter();});});
+  clearBtn.addEventListener('click',function(){search.value='';q='';setGroup('all');applyFilter();search.focus();});
+
+  /* skill reader, with a deep link per skill: /lab/skills/#failure-archaeology */
+  var overlay=document.getElementById('sk-overlay'),mName=document.getElementById('sk-modal-name'),mTag=document.getElementById('sk-modal-tag');
+  var mWhen=document.getElementById('sk-modal-when'),mFile=document.getElementById('sk-modal-file'),mFolder=document.getElementById('sk-modal-folder');
+  var mBody=document.getElementById('sk-modal-body'),mClose=document.getElementById('sk-modal-close'),lastFocus=null,current=null;
+  var RX=new RegExp('(^|[^a-z0-9-])('+NAMES.join('|')+')(?![a-z0-9-])','g');
+
+  function demote(frag){
+    [].slice.call(frag.querySelectorAll('h1,h2,h3,h4,h5')).forEach(function(h){
+      var n=document.createElement('h'+(+h.tagName.charAt(1)+1));
+      while(h.firstChild)n.appendChild(h.firstChild);
+      h.parentNode.replaceChild(n,h);
     });
   }
-
-  /* skill modal */
-  var overlay=document.getElementById('sk-overlay');
-  var mName=document.getElementById('sk-modal-name');
-  var mTag=document.getElementById('sk-modal-tag');
-  var mWhen=document.getElementById('sk-modal-when');
-  var mFile=document.getElementById('sk-modal-file');
-  var mFolder=document.getElementById('sk-modal-folder');
-  var mBody=document.getElementById('sk-modal-body');
-  var mClose=document.getElementById('sk-modal-close');
-  var lastFocus=null;
-
+  function linkify(el,self){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),list=[],t;
+    while((t=w.nextNode()))if(!t.parentNode.closest('a,code,pre'))list.push(t);
+    list.forEach(function(t){
+      var s=t.nodeValue,last=0,m,frag=document.createDocumentFragment();
+      RX.lastIndex=0;
+      while((m=RX.exec(s))){
+        var at=m.index+m[1].length,name=m[2];
+        if(name===self)continue;
+        frag.appendChild(document.createTextNode(s.slice(last,at)));
+        var a=document.createElement('a');a.href='#'+name;a.textContent=name;frag.appendChild(a);
+        last=at+name.length;
+      }
+      if(!last)return;
+      frag.appendChild(document.createTextNode(s.slice(last)));
+      t.parentNode.replaceChild(frag,t);
+    });
+  }
+  function setHash(h){try{history.replaceState(null,'',h||location.pathname+location.search);}catch(e){}}
   function openSkill(name){
     var tpl=document.getElementById('md-'+name);
-    if(!tpl||!('content' in tpl)) return false;
+    if(!tpl||!('content' in tpl))return false;
     var cat=tpl.getAttribute('data-cat');
-    mName.textContent=name;
+    current=name;mName.textContent=name;
     mTag.textContent='skills/'+cat+'/ · '+tpl.getAttribute('data-groupname');
     mWhen.textContent=tpl.getAttribute('data-when');
     mFile.href=REPO+'/blob/main/skills/'+cat+'/'+name+'/SKILL.md';
     mFolder.href=REPO+'/tree/main/skills/'+cat+'/'+name;
-    mBody.innerHTML='';
-    mBody.appendChild(tpl.content.cloneNode(true));
-    lastFocus=document.activeElement;
-    overlay.hidden=false;
-    overlay.scrollTop=0;
-    document.body.classList.add('sk-modal-open');
-    mClose.focus();
+    var frag=tpl.content.cloneNode(true);demote(frag);
+    mBody.innerHTML='';mBody.appendChild(frag);linkify(mBody,name);
+    if(overlay.hidden){lastFocus=document.activeElement;overlay.hidden=false;document.body.classList.add('sk-modal-open');}
+    overlay.scrollTop=0;hide();mClose.focus();
+    if(location.hash!=='#'+name)setHash('#'+name);
     return true;
   }
   function closeSkill(){
-    overlay.hidden=true;
-    document.body.classList.remove('sk-modal-open');
-    if(lastFocus&&lastFocus.focus){ lastFocus.focus(); }
-    lastFocus=null;
+    overlay.hidden=true;document.body.classList.remove('sk-modal-open');
+    if(NAMES.indexOf(location.hash.slice(1))!==-1)setHash('');
+    var f=lastFocus;lastFocus=null;
+    if(!f||f===document.body||overlay.contains(f)){var c=document.getElementById(current);f=c&&c.querySelector('.sk-name');}
+    if(f&&f.focus)f.focus({preventScroll:true});
   }
-  if(overlay){
-    mClose.addEventListener('click',closeSkill);
-    overlay.addEventListener('mousedown',function(e){ if(e.target===overlay) closeSkill(); });
-    document.addEventListener('keydown',function(e){
-      if(overlay.hidden) return;
-      if(e.key==='Escape'||e.key==='Esc'){ e.preventDefault(); closeSkill(); return; }
-      if(e.key!=='Tab') return;
-      var f=overlay.querySelectorAll('button, a[href]');
-      if(!f.length) return;
-      var first=f[0], last=f[f.length-1];
-      if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
-      else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
-      else if(!overlay.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
-    });
-    cards.forEach(function(c){
-      var nameLink=c.querySelector('.sk-name');
-      if(!nameLink) return;
-      var name=nameLink.textContent.trim();
-      c.addEventListener('click',function(e){
-        if(!e.target.closest) return;                       /* very old browser: links still work */
-        var a=e.target.closest('a');
-        if(a&&a!==nameLink) return;                         /* explicit sub-links navigate normally */
-        if(e.target.closest('.sk-more')) return;            /* the details excerpt keeps toggling */
-        if(!openSkill(name)) return;                        /* no template: fall through to the link */
-        e.preventDefault();
-      });
+  function fromHash(){
+    var h='';try{h=decodeURIComponent(location.hash.slice(1));}catch(e){}
+    if(NAMES.indexOf(h)!==-1)openSkill(h);
+    else if(!overlay.hidden)closeSkill();
+  }
+  mClose.addEventListener('click',closeSkill);
+  overlay.addEventListener('mousedown',function(e){if(e.target===overlay)closeSkill();});
+  document.addEventListener('keydown',function(e){
+    if(overlay.hidden)return;
+    if(e.key==='Escape'||e.key==='Esc'){e.preventDefault();closeSkill();return;}
+    if(e.key!=='Tab')return;
+    var f=overlay.querySelectorAll('button, a[href]');if(!f.length)return;
+    var first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    else if(!overlay.contains(document.activeElement)){e.preventDefault();first.focus();}
+  });
+  function bind(el,name,link){
+    el.addEventListener('click',function(e){
+      if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;  /* new-tab clicks keep the repo link */
+      var a=e.target.closest('a');
+      if(a&&a!==link)return;                                                /* other links navigate normally */
+      if(e.target.closest('.sk-more,[data-tip]'))return;                    /* excerpts and tooltips keep working */
+      if(openSkill(name))e.preventDefault();
     });
   }
+  cards.forEach(function(c){bind(c,c.id,c.querySelector('.sk-name'));});
+  feats.forEach(function(f){bind(f,f.getAttribute('data-skill'),f.querySelector('.feat-go'));});
+  addEventListener('hashchange',fromHash);
+  fromHash();
 })();
 
 document.querySelectorAll('.copy-btn').forEach(function(btn){
-  var targetId = btn.getAttribute('data-copy-target');
-  var target = targetId && document.getElementById(targetId);
-  var tip = btn.querySelector('.copy-tip');
-  if(!target || !tip) return;
-  var defaultLabel = tip.textContent;
-  btn.addEventListener('click', function(){
-    var text = target.textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function(){
-      tip.textContent = 'Copied!';
-      setTimeout(function(){ tip.textContent = defaultLabel; }, 1400);
-    }).catch(function(){
-      tip.textContent = 'Select + Cmd-C';
-      setTimeout(function(){ tip.textContent = defaultLabel; }, 1800);
-    });
+  var target=document.getElementById(btn.getAttribute('data-copy-target')),tip=btn.querySelector('.copy-tip');
+  if(!target||!tip)return;
+  var label=tip.textContent;
+  function flash(t,ms){tip.textContent=t;tip.classList.add('on');setTimeout(function(){tip.textContent=label;tip.classList.remove('on');},ms);}
+  btn.addEventListener('click',function(){
+    (navigator.clipboard?navigator.clipboard.writeText(target.textContent):Promise.reject()).then(function(){flash('Copied!',1400);}).catch(function(){flash('Select + Cmd-C',1800);});
   });
 });
 </script>

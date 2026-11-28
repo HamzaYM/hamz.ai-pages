@@ -22,6 +22,8 @@ hamz.ai builds multi-model Claude architectures, eval harnesses, production reli
 - [Field notes](https://www.hamz.ai/lab/#notes): Dated write-ups from the hamz.ai practice, newest first, now a section of the lab page. Each note is marked published or drafting.
 - [The shadow lane](https://www.hamz.ai/lab/shadow-lane/): Field note: before switching a production intake flow to a cheaper model, Hamza ran it in a shadow lane against real staging traffic, scored the agreement, and let 48 intakes decide.
 - [Model, harness, context, tools](https://www.hamz.ai/lab/harness/): Field note: the first of three posts from Hamza's lunch-and-learn talks on agents. What the model, the harness, the context, and the tools each do when an AI agent works, and what to check when you hand an agent a task.
+- [Work from first principles](https://www.hamz.ai/lab/first-principles/): Field note, part 2 of 3 from Hamza's lunch-and-learn talks on agents. Using a made-up real estate agent, why a worker's wishlist speeds up the steps but leaves the hold-ups in place, and how to start a redesign from the outcome instead.
+- [Redesigning Maya's work](https://www.hamz.ai/lab/redesign/): Field note, part 3 of 3. The redesigned process, where the person sits for each action, rollout, recovery and evals, and the questions about her job that decide whether the redesign works.
 - [Artifacts](https://www.hamz.ai/lab/#proof): The two repos behind the lab: the open-source skills library with its eval harness, and a working prototype. Both clonable.
 
 ## Guides

@@ -52,72 +52,82 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0F0F0F;
-    --raised:#161616;
-    --raised-2:#1C1C1C;
-    --hover:#1C1C1C;
-    --line:#262626;
-    --line-strong:#333333;
-    --ink:#F2F2F0;
-    --dim:#9A9A94;
-    --faint:#85857F;
-    --teal:#2BD7AF;
-    --teal-dim:#1A6B58;
-    --teal-tint:rgba(43,215,175,0.08);
-    --teal-loud:#2BD7AF;
-    --display:"Space Grotesk", system-ui, sans-serif;
-    --sans:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+    --bg:#0F0F0F; --raised:#161616; --raised-2:#1C1C1C; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-tint:rgba(43,215,175,0.08); --teal-loud:#2BD7AF;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
     --max:1080px;
+    /* diagram roles: model / person and context / tools and software */
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --slide:#FAF9F5;
   }
   @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
-    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFEAE3; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
+    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFECE7; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4; --teal-tint:rgba(6,122,99,0.10);
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
   } }
+  :root[data-theme="dark"]{
+    --bg:#0F0F0F; --raised:#161616; --raised-2:#1C1C1C; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-tint:rgba(43,215,175,0.08);
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+  }
   :root[data-theme="light"]{
-    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFEAE3; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
+    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFECE7; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4; --teal-tint:rgba(6,122,99,0.10);
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
   }
 
   *{margin:0;padding:0;box-sizing:border-box;border-radius:0 !important;}
-  html{scroll-behavior:smooth;}
-  body{ background:var(--bg); color:var(--dim); font-family:var(--sans);
-        font-size:17px; line-height:1.6; letter-spacing:-0.01em;
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
         -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  h1,h2,h3,h4{ font-family:var(--display); color:var(--ink); font-weight:500; letter-spacing:-0.02em; line-height:1.08; }
+  h1,h2{ font-family:var(--display); }
+  h3{ font-family:var(--display); color:var(--ink); font-weight:600; letter-spacing:-0.01em; line-height:1.25; }
   a{ color:var(--teal); text-decoration:none; }
   strong{ color:var(--ink); font-weight:500; }
   ::selection{ background:var(--teal-loud); color:#0F0F0F; }
   :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
 
-  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 24px; }
 
   /* progress bar */
   #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; transition:width .1s linear; }
 
-  /* nav (flavor B: opaque, carries the theme toggle) */
+  /* nav and theme toggle: copied from lab/harness */
   nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
-  nav.site-nav .nav-inner{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding-top:13px; padding-bottom:13px; }
+  nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
   nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
   nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
   nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
-  nav.site-nav .brand-lab:hover{ color:var(--teal); }
-  nav.site-nav .nav-right{ margin-left:auto; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  .lab-nav{ display:flex; gap:14px; flex-wrap:wrap; }
-  .lab-nav a{ font-family:var(--mono); font-size:12px; color:var(--faint); padding:4px 2px; border-bottom:1px solid transparent; }
-  .lab-nav a:hover{ color:var(--teal); }
-  .lab-nav a[aria-current="page"]{ color:var(--ink); border-bottom-color:var(--teal); }
-
-  .theme-toggle{display:flex;border:1px solid var(--line);}
-  .theme-toggle button{background:none;border:none;border-right:1px solid var(--line);color:var(--faint);
-       font-family:var(--sans);font-size:13px;line-height:1;padding:7px 10px;cursor:pointer;transition:color .15s,background .15s;}
-  .theme-toggle button:last-child{border-right:none;}
-  .theme-toggle button:hover{color:var(--dim);}
-  .theme-toggle button[aria-pressed="true"]{background:var(--teal-loud);color:#0F0F0F;}
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+  @media (max-width:640px){ nav.site-nav{ position:static; } }
+  .lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+  .lab-nav a:hover{ color:var(--teal); text-decoration:none; }
+  .theme-toggle{ display:flex; border:1px solid var(--line); }
+  .theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+  .theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
 
   /* tooltip */
   #tip{position:fixed;z-index:300;max-width:260px;background:var(--ink);color:var(--bg);
@@ -126,64 +136,69 @@
        opacity:0;transform:translateY(4px);transition:opacity .14s ease, transform .14s ease;}
   #tip.show{opacity:1;transform:none;}
   #tip .tt{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
-       color:var(--teal);display:block;margin-bottom:5px;}
+       color:#05705B;display:block;margin-bottom:5px;}
+  @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]) #tip .tt{ color:#2BD7AF; } }
+  :root[data-theme="light"] #tip .tt{ color:#2BD7AF; }
   .hot{cursor:pointer;}
   a.hot, span.hot{ color:var(--ink); text-decoration:underline dotted; text-decoration-color:var(--line-strong);
        text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s; }
   a.hot:hover, span.hot:hover{ color:var(--teal); }
 
-  /* hero */
-  .hero{ padding:88px 0 60px; border-bottom:1px solid var(--line); }
-  .crumbs{ font-family:var(--mono); font-size:12px; color:var(--faint); display:flex; gap:14px; flex-wrap:wrap; margin-bottom:26px; }
-  .crumbs a{ color:var(--faint); }
-  .crumbs a:hover{ color:var(--teal); }
-  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em;
-            text-transform:uppercase; color:var(--teal); margin-bottom:22px; }
-  h1{ font-size:clamp(34px,6vw,62px); font-weight:600; line-height:1.02; max-width:20ch; margin-bottom:24px; }
-  .lede{ font-size:clamp(18px,2.3vw,22px); color:var(--dim); max-width:62ch; line-height:1.5; }
-  .start-here{ margin-top:26px; padding-top:16px; border-top:1px solid var(--line);
-    display:grid; grid-template-columns:repeat(2, max-content); column-gap:24px; row-gap:8px; font-family:var(--mono); font-size:12px; color:var(--faint); line-height:1.7; }
+  /* hero: copied from lab/harness */
+  header.hero{ padding:64px 0 8px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+  .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  .meta a{ color:var(--faint); }
+  .meta a:hover{ color:var(--teal); }
+  .hero p:not(.meta){ max-width:712px; margin-top:18px; color:var(--dim); }
+  .hero .meta + p{ margin-top:28px; }
+  .start-here{ max-width:712px; margin-top:18px; display:flex; flex-direction:column; color:var(--dim); }
 
-  /* sections */
-  section{ padding:76px 0; border-bottom:1px solid var(--line); }
-  .sec-eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em;
-                text-transform:uppercase; color:var(--teal); margin-bottom:16px; }
-  .sec-eyebrow .num{ color:var(--faint); margin-right:10px; }
-  h2{ font-size:clamp(26px,4vw,40px); margin-bottom:24px; max-width:24ch; }
-  section p{ margin-bottom:16px; color:var(--ink); }
-  section li{ color:var(--ink); }
-  section p:last-child{ margin-bottom:0; }
+  main{ padding:36px 0 96px; }
+  main p{ margin-bottom:18px; color:var(--dim); }
+  main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
+  main p:last-child{ margin-bottom:0; }
+
+  /* sections: the h2 margin does the spacing */
+  .sec-eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin:56px 0 14px; }
+  .sec-eyebrow + h2{ margin-top:0; }
+  main > section:first-child .sec-eyebrow{ margin-top:20px; }
 
   /* flagship card (primary) + narrower secondary card, both single-column hairline boxes */
   .flag{ display:grid; grid-template-columns:1fr; gap:1px; background:var(--line);
-         border:1px solid var(--line); margin-top:36px; }
+         border:1px solid var(--line); margin-top:28px; }
   .fcard{ background:var(--raised); padding:28px 26px; display:flex; flex-direction:column; transition:background .18s; }
   .fcard:hover{ background:var(--hover); }
   .fcard .tag{ font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); margin-bottom:12px; }
-  .fcard h3{ font-size:22px; font-weight:600; margin-bottom:12px; }
+  .fcard h3{ font-size:20px; margin-bottom:12px; }
   .fcard h3 a{ color:var(--ink); transition:color .15s; }
   .fcard h3 a:hover{ color:var(--teal); }
-  .fcard p{ font-size:14.5px; color:var(--ink); margin-bottom:14px; }
+  .fcard p, .fcard ul{ max-width:712px; }
+  .fcard p{ margin-bottom:14px; }
   .fcard p:last-of-type{ margin-bottom:0; }
 
-  /* lattice card chart + links */
-  .lat-fig{ margin:18px auto 0; max-width:620px; }
-  .lat-fig svg{ display:block; width:100%; height:auto; }
-  .lat-conv{ font-family:var(--mono); font-size:13px; color:var(--faint); letter-spacing:0.02em; margin-bottom:10px; text-align:center; }
+  /* figures: copied from lab/harness, flush on the card's text edge */
+  figure{ margin:28px 0 30px; }
+  figcaption{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; margin-top:12px; font-size:14px; line-height:1.5; color:var(--dim); }
+  .fig{ width:100%; height:auto; display:block; font-family:var(--sans); overflow:visible; }
+  .fig .frame{ fill:none; stroke:var(--shell); }
+  .fig .ctx{ fill:var(--ctx-f); stroke:var(--ctx-s); }
+  .fig .model{ fill:var(--mod-f); stroke:var(--mod-s); }
+  .fig .tool{ fill:var(--tool-f); stroke:var(--tool-s); }
+  .fig .h{ font-family:var(--display); font-weight:600; font-size:15px; fill:var(--fig-ink); }
+  .fig .b{ font-size:11.5px; fill:var(--fig-dim); }
+  .fig .edge{ stroke:var(--edge); stroke-width:1.5; fill:none; }
+  .narrow{ display:none; }
+  @media (max-width:760px){ .fig.wide{ display:none; } .fig.narrow{ display:block; max-width:420px; } }
+
+  /* lattice card chart */
+  .lat-fig{ max-width:620px; }
+  .lat-fig svg:not(.fig){ display:block; width:100%; height:auto; }
   .lat-note{ font-family:var(--mono); font-size:12px; color:var(--faint); line-height:1.6; margin-top:8px; max-width:62ch; }
 
   /* anatomy diagram, reused from designing-agentic-ai/ */
-  .anatomy-wrap{ max-width:560px; margin:18px auto 0; }
-  .anatomy-wrap .diagram-box{ background:var(--raised); border:1px solid var(--line); padding:18px; }
-  .anatomy-wrap .diagram{ display:block; width:100%; height:auto; font-family:var(--mono); }
-  .anatomy-wrap .lbl{ font-size:12.5px; fill:#F2F2F0; font-family:var(--mono); font-weight:500; }
-  .anatomy-wrap .lbl-sub{ font-size:10px; fill:var(--dim); font-family:var(--mono); }
-  .anatomy-wrap .node-rect{ rx:0; }
-  .anatomy-wrap .fill-orch{ fill:#22B89A; }
-  .anatomy-wrap .fill-special{ fill:var(--teal-dim); }
-  .anatomy-wrap .edge{ fill:none; stroke:var(--faint); stroke-width:2; }
-  .anatomy-wrap .hint{ font-family:var(--mono); font-size:.68rem; letter-spacing:.04em; color:var(--faint); margin-top:12px; display:flex; align-items:center; gap:7px; }
-  .anatomy-wrap .hint::before{ content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--teal); }
+  .anatomy-wrap{ max-width:560px; }
 
   .card-links{ margin-top:auto; padding-top:18px; display:flex; flex-wrap:wrap; gap:10px; }
   .card-links a{ font-family:var(--mono); font-size:12px; color:var(--dim); border:1px solid var(--line-strong);
@@ -196,40 +211,38 @@
   .fdate{ font-family:var(--mono); font-size:12px; color:var(--faint); white-space:nowrap; }
 
   /* learn pointer above the research cards */
-  .learn-pointer{ font-family:var(--mono); font-size:12px; color:var(--faint); margin:0 0 2px; }
+  .learn-pointer{ font-size:14px; line-height:1.5; color:var(--dim); margin:0 0 2px; }
   .learn-pointer a{ color:var(--dim); border-bottom:1px solid var(--line-strong); }
   .learn-pointer a:hover{ color:var(--teal); border-bottom-color:var(--teal); }
 
-  /* plain sub-section label (More work, How it's built) */
+  /* plain sub-section label (Also shipped, More work) */
   .also-lead{ font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase;
               color:var(--faint); margin:30px 0 14px; }
+  .also-lead + .flag{ margin-top:0; }
 
   /* condensed strip pattern: reused for both the chain stages and the more-work list */
   .stages{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line);
-           border:1px solid var(--line); margin-top:36px; }
+           border:1px solid var(--line); margin-top:28px; }
+  .also-lead + .stages{ margin-top:0; }
   .stage{ display:block; background:var(--raised); padding:22px 20px; transition:background .18s; }
   .stage:hover{ background:var(--hover); }
-  .stage i{ font-style:normal; display:block; font-family:var(--mono); font-size:12px; color:var(--teal); margin-bottom:10px; }
-  .stage b{ display:block; font-family:var(--display); font-size:16px; font-weight:600; color:var(--ink); margin-bottom:4px; }
-  .stage .ssub{ display:block; font-family:var(--mono); font-size:11px; color:var(--faint); letter-spacing:0.02em; margin-bottom:10px; }
-  .stage p{ font-size:13.5px; color:var(--dim); margin:0; }
+  .stage b{ display:block; font-family:var(--display); font-size:17px; font-weight:600; line-height:1.3; color:var(--ink); margin-bottom:6px; }
+  .stage p{ font-size:14px; line-height:1.6; color:var(--dim); margin:0; }
   .stages-3{ grid-template-columns:repeat(3,1fr); }
   .sec-go{ display:inline-block; margin-top:22px; font-family:var(--mono); font-size:13px; color:var(--teal); }
   .sec-go:hover{ border-bottom:1px solid var(--teal); }
 
   /* field notes: the ledger, folded in from the former /lab/notes/ page */
-  .notes{ margin-top:36px; border:1px solid var(--line); }
+  .notes{ margin-top:28px; border:1px solid var(--line); }
   .note{ display:grid; grid-template-columns:96px 1fr auto; gap:20px; align-items:start;
          padding:22px; border-bottom:1px solid var(--line); background:var(--raised); transition:background .18s; }
   .note:last-child{ border-bottom:none; }
   .note:hover{ background:var(--hover); }
-  .note .date{ font-family:var(--mono); font-size:12px; color:var(--faint); padding-top:5px; white-space:nowrap; }
-  .note .nt{ display:block; font-family:var(--display); font-size:18px; font-weight:600; color:var(--ink);
-             line-height:1.25; margin-bottom:6px; transition:color .15s; }
+  .note .date{ font-family:var(--mono); font-size:12px; color:var(--faint); padding-top:3px; white-space:nowrap; }
+  .note .nt{ display:block; font-family:var(--display); font-size:17px; font-weight:600; color:var(--ink);
+             line-height:1.3; margin-bottom:6px; transition:color .15s; }
   .note a.nt:hover{ color:var(--teal); }
-  .note a.nt[aria-disabled="true"]{ cursor:default; }
-  .note a.nt[aria-disabled="true"]:hover{ color:var(--ink); }
-  .note .nbody p{ font-size:14px; color:var(--dim); max-width:60ch; margin:0; }
+  .note .nbody p{ font-size:14px; line-height:1.6; color:var(--dim); max-width:60ch; margin:0; }
   .note .nbody{ min-width:0; }
   .mx-wrap{ overflow-x:auto; margin:0 0 12px; }
   .nside{ display:flex; flex-direction:column; align-items:flex-end; gap:10px; }
@@ -240,7 +253,7 @@
   .chip.review{ color:var(--amber,#D9A441); border-color:rgba(217,164,65,0.45); }
   .chip.drafting{ color:var(--faint); border-color:var(--line-strong); }
   .mini{ font-family:var(--mono); font-size:11px; letter-spacing:0.04em; color:var(--teal); white-space:nowrap; }
-  .legend{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  main p.legend{ font-size:14px; line-height:1.5; color:var(--dim); margin-top:12px; }
   .nx > summary{ display:block; list-style:none; cursor:pointer; }
   .nx > summary::-webkit-details-marker{ display:none; }
   .nx > summary:focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
@@ -249,7 +262,7 @@
   .nx-cue::after{ content:"Read the note \2192"; }
   .nx[open] .nx-cue::after{ content:"Hide note \2191"; }
   .nx-body{ margin-top:16px; padding-top:16px; border-top:1px solid var(--line); }
-  .note .nx-body p{ font-size:14px; color:var(--dim); max-width:62ch; margin:0 0 12px; }
+  .note .nx-body p{ font-size:14px; line-height:1.6; color:var(--dim); max-width:62ch; margin:0 0 12px; }
   .note .nx-body p:last-child{ margin-bottom:0; }
   table.mx{ border-collapse:collapse; margin:0 0 12px; font-size:13px; }
   table.mx th, table.mx td{ border:1px solid var(--line); padding:6px 10px; text-align:left; color:var(--dim); font-weight:400; }
@@ -257,27 +270,28 @@
 
   /* artifacts grid (folded in from the former standalone Artifacts page) */
   .grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line);
-         border:1px solid var(--line); margin-top:36px; }
+         border:1px solid var(--line); margin-top:28px; }
   .cell{ background:var(--raised); display:flex; flex-direction:column; }
   .cell.featured{ grid-column:1 / -1; }
-  a.card{ display:flex; flex-direction:column; gap:10px; padding:26px 24px; flex:1;
+  .card{ display:flex; flex-direction:column; gap:10px; padding:26px 24px; flex:1;
           color:var(--dim); transition:background .15s; }
-  a.card:hover{ background:var(--hover); }
   .card .tag{ font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--teal); }
-  .card b{ font-family:var(--display); font-size:20px; font-weight:600; color:var(--ink); transition:color .15s; }
-  a.card:hover b{ color:var(--teal); }
-  .card p{ font-size:14.5px; color:var(--ink); flex:1; margin:0; }
+  .card b{ font-family:var(--display); font-size:20px; font-weight:600; line-height:1.25; color:var(--ink); transition:color .15s; }
+  .card b a{ color:inherit; text-decoration:none; }
+  .card b a:hover{ color:var(--teal); }
+  .card a.go{ font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:0.04em; margin-top:6px; text-decoration:none; }
+  .card a.go:hover{ text-decoration:underline; }
+  .card p{ max-width:712px; color:var(--dim); flex:1; margin:0; }
   .card i{ font-style:normal; font-family:var(--mono); font-size:12px; color:var(--teal); letter-spacing:0.04em; margin-top:6px; }
   .card-cross{ display:block; border-top:1px solid var(--line); padding:12px 24px;
                font-family:var(--mono); font-size:12px; color:var(--dim); background:var(--raised); transition:color .15s,background .15s; }
   .card-cross:hover{ color:var(--teal); background:var(--hover); }
 
-  /* footer */
-  footer{ padding:40px 0 64px; }
-  .foot{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap;
+  /* footer: copied from lab/harness */
+  footer{ border-top:1px solid var(--line); padding:24px 0; }
+  .foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
          font-family:var(--mono); font-size:12px; color:var(--faint); }
-  .foot a{ color:var(--dim); margin-right:16px; }
-  .foot a:last-child{ margin-right:0; }
+  .foot a{ color:var(--faint); margin-left:14px; }
   .foot a:hover{ color:var(--teal); }
 
   /* reveal */
@@ -295,16 +309,12 @@
     .grid{ grid-template-columns:1fr; }
   }
   @media (max-width:640px){
-    nav.site-nav{ position:static; }
-    nav.site-nav .nav-inner{ gap:8px 14px; padding-top:11px; padding-bottom:11px; }
-    nav.site-nav .nav-right{ gap:8px 12px; }
-    .lab-nav{ gap:6px 12px; }
     .note{ grid-template-columns:1fr; gap:10px; }
     .note .date{ padding-top:0; }
     .nside{ flex-direction:row; align-items:center; gap:14px; }
-    .start-here{ grid-template-columns:1fr; }
   }
   @media (max-width:560px){
+    .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; }
     .stages{ grid-template-columns:1fr; }
   }
   @media print{
@@ -320,7 +330,7 @@
 <div id="progress"></div>
 
 <nav class="site-nav" aria-label="Lab">
-  <div class="wrap nav-inner">
+  <div class="nav-inner">
   <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
   <a class="brand-lab" href="./">/ lab</a>
   <div class="nav-right">
@@ -343,14 +353,11 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="crumbs">
-      <a href="https://www.hamz.ai">&larr; back to hamz.ai</a>
-      <span>Updated November 2026</span>
-    </div>
     <div class="eyebrow">The lab</div>
     <h1>Hamza's Lab</h1>
-    <p class="lede">This is where I publish research on how AI systems behave, the methods I use to test them, and the standards my client work has to pass.</p>
-    <p style="margin-top:20px;">The client work stays private. The experiments, evaluation methods, and evidence behind it do not.</p>
+    <p class="meta"><a href="https://www.hamz.ai">&larr; back to hamz.ai</a> &middot; Updated November 2026</p>
+    <p>This is where I publish research on how AI systems behave, the methods I use to test them, and the standards my client work has to pass.</p>
+    <p>The client work stays private. The experiments, evaluation methods, and evidence behind it do not.</p>
     <div class="start-here" aria-label="Where to start">
       <span>New to AI systems? I'd start with <a href="../designing-agentic-ai/">Agent Topologies</a>.</span>
       <span>Technical builder? I'd start with <a href="skills/">the Skills Library</a>.</span>
@@ -364,7 +371,7 @@
 
   <section id="flagship">
     <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">01</span>Research</div>
+      <div class="sec-eyebrow">Research</div>
       <h2>Research and methods</h2>
       <p class="learn-pointer">If a term below is new, start with my <a href="learn/">Learn page</a>.</p>
       <div class="flag">
@@ -378,22 +385,21 @@
           <p>As new models come out, do <span class="hot" tabindex="0" data-tt="Skill" data-tip="A skill here means a Claude Code skill, a written instruction file that changes how Claude behaves while it works, nothing to do with your own tools. The 17 in this study are the ones I run on my own codebases.">skills</span> still matter? Does turning up <span class="hot" tabindex="0" data-tt="Reasoning effort" data-tip="The dial that sets how long a model thinks before it answers, from low up to max. Not every model has one: Haiku has no effort setting, so it runs one way. Turning it up costs more, because you pay for the tokens the model spends thinking.">reasoning effort</span> erase what skills add? I ran a pre-registered study on the four publicly available Claude models (Haiku, Sonnet, Opus, Fable) at each of their available effort settings.</p>
           <p>I <span class="hot" tabindex="0" data-tt="Pre-registered" data-tip="The plan, the 17 tasks and the pass checklist were frozen and hash-stamped in public before a single run started, so the design could not drift toward a wanted result. The frozen suite hash starts b378c796.">pre-registered</span> <span class="hot" tabindex="0" data-tt="Frozen task suite" data-tip="Real jobs pulled from two production codebases, each with a pre-registered pass checklist. Examples: fix a multi-tenant backend that leaks appointments across clinics; trace why a nightly classifier's accuracy fell from 0.91 to 0.0; open a pull request for a branch built on in-progress work without inheriting a dead base.">17 tasks</span>, with a pass checklist, and a <span class="hot" tabindex="0" data-tt="Skill library" data-tip="The 17-skill library I run against my own work, distilled from two production codebases. Examples: multi-tenant auth reference, systematic debugging playbook, and git change control for agents.">skill library that I use often in two production codebases</span>. Then, at each model and at each effort level, I ran each task <span class="hot" tabindex="0" data-tt="The cold arm" data-tip="Cold means the skill library is not installed, so Claude works the task on its own.">cold</span> (with no skills available) and <span class="hot" tabindex="0" data-tt="The loaded arm" data-tip="Loaded means all 17 skills are installed and Claude can pull in whichever one fits. Same task, same model, same effort level, so the library is the only thing that changes between the two arms.">loaded</span> (with the entire skills library available). To avoid noise, I ran each model <span class="hot" tabindex="0" data-tt="Replication" data-tip="Every model-and-effort cell was run three independent times, so one lucky pass cannot move the score. Three cells were run once: Fable's medium and xhigh interior levels, a cost call I made with Fable's endpoints already replicated, and the Haiku baseline, which has no effort dial to sweep. Full detail on the methodology tab below.">3 times, except Fable's medium and xhigh interior levels and the Haiku baseline</span>, and had <span class="hot" tabindex="0" data-tt="Judge panel" data-tip="Every arm was graded by two blinded judges, one Sonnet-class and one Opus-class. Where they disagreed, a pinned third judge (Fable) adjudicated. Adjudicated marks stay in every denominator; nothing was dropped.">two judges and one adjudicator</span>.</p>
           <ul style="list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);">
-            <li style="position:relative;padding:0 0 0 24px;font-size:14.5px;color:var(--dim);margin-bottom:12px;">
+            <li style="position:relative;padding:0 0 0 24px;color:var(--dim);margin-bottom:12px;">
               <span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--teal);font-family:var(--mono);">&rarr;</span>
               Skills improved every completed setup, raising the average across all 16 model-and-effort setups from roughly <strong><span class="hot" tabindex="0" data-tt="Pooled average" data-tip="Exactly: 89.2% to 98.3%. Mean across 16 conditions, one per model-effort combination. Sonnet and Opus each ran 5, Fable 5 (its 4 confirmatory levels plus the max-effort cell added after publication), Haiku 1 (no effort dial). Haiku's lower score counts once here, not as a quarter of the average, so this sits above a plain average of the four model bars.">89%</span></strong> to <strong><span class="hot" tabindex="0" data-tt="Pooled average" data-tip="Exactly: 89.2% to 98.3%. Mean across 16 conditions, one per model-effort combination. Sonnet and Opus each ran 5, Fable 5 (its 4 confirmatory levels plus the max-effort cell added after publication), Haiku 1 (no effort dial). Haiku's lower score counts once here, not as a quarter of the average, so this sits above a plain average of the four model bars.">98%</span></strong>.
             </li>
-            <li style="position:relative;padding:0 0 0 24px;font-size:14.5px;color:var(--dim);margin-bottom:12px;">
+            <li style="position:relative;padding:0 0 0 24px;color:var(--dim);margin-bottom:12px;">
               <span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--teal);font-family:var(--mono);">&rarr;</span>
               Across the dialed models, adding effort without skills improved scores by <strong>3.5 to 4.9</strong> points. Adding skills improved them by <strong>4.0 to 10.4</strong> points on average per model, and by <strong>26.5</strong> points on Haiku in the available run.
             </li>
-            <li style="position:relative;padding:0 0 0 24px;font-size:14.5px;color:var(--dim);">
+            <li style="position:relative;padding:0 0 0 24px;color:var(--dim);">
               <span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--teal);font-family:var(--mono);">&rarr;</span>
               Every dialed model using skills at low effort outperformed the same model at high effort without skills.
             </li>
           </ul>
           <figure class="lat-fig">
-            <figcaption class="lat-conv">each model's average score across every effort level tested<br>outline: without skills &middot; solid: with skills</figcaption>
-            <svg viewBox="0 0 620 380" role="img" aria-label="Bar chart of each model's average score, the share of checklist items hit, averaged across every effort level tested, without and with skills, arranged as a 2 by 2 grid. Haiku 4.5, no effort dial: 64.7 percent without, 91.2 percent with. Sonnet 5: 88.1 percent without, 98.4 percent with. Opus 4.8: 88.7 percent without, 98.0 percent with. Fable 5, average across low, medium, high, xhigh, and max effort (max was run separately after publication and added 2026-07-12): 95.8 percent without skills, 99.8 percent with.">
+            <svg class="fig wide" viewBox="0 0 620 380" role="img" aria-label="Bar chart of each model's average score, the share of checklist items hit, averaged across every effort level tested, without and with skills, arranged as a 2 by 2 grid. Haiku 4.5, no effort dial: 64.7 percent without, 91.2 percent with. Sonnet 5: 88.1 percent without, 98.4 percent with. Opus 4.8: 88.7 percent without, 98.0 percent with. Fable 5, average across low, medium, high, xhigh, and max effort (max was run separately after publication and added 2026-07-12): 95.8 percent without skills, 99.8 percent with.">
 
               <!-- 2x2 grid; each cell reuses the same y-scale: height = value/100 * 122, baseline row1 y=140 / row2 y=342 -->
 
@@ -443,6 +449,51 @@
               <line x1="354" y1="342" x2="606" y2="342" stroke="var(--line-strong)"/>
               <text x="480" y="360" text-anchor="middle" font-family="var(--mono)" font-size="14" fill="var(--faint)">Fable 5</text>
             </svg>
+            <svg class="fig narrow" viewBox="0 0 340 380" role="img" aria-label="Bar chart of each model's average score, the share of checklist items hit, averaged across every effort level tested, without and with skills, arranged as a 2 by 2 grid. Haiku 4.5, no effort dial: 64.7 percent without, 91.2 percent with. Sonnet 5: 88.1 percent without, 98.4 percent with. Opus 4.8: 88.7 percent without, 98.0 percent with. Fable 5, average across low, medium, high, xhigh, and max effort (max was run separately after publication and added 2026-07-12): 95.8 percent without skills, 99.8 percent with.">
+              <!-- Haiku 4.5 -->
+              <line x1="34" y1="18" x2="166" y2="18" stroke="var(--line)" stroke-dasharray="2 3"/>
+              <text x="30" y="21" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--faint)">100%</text>
+              <text x="30" y="143" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--faint)">0</text>
+              <rect x="51" y="61.1" width="44" height="78.9" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
+              <rect x="105" y="28.7" width="44" height="111.3" fill="var(--teal)"/>
+              <text x="73" y="55.1" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">64.7</text>
+              <text x="127" y="22.7" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">91.2</text>
+              <line x1="34" y1="140" x2="166" y2="140" stroke="var(--line-strong)"/>
+              <text x="100" y="158" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--faint)">Haiku 4.5</text>
+              <text x="100" y="174" text-anchor="middle" font-family="var(--mono)" font-size="12" fill="var(--faint)">no effort dial</text>
+              <!-- Sonnet 5 -->
+              <line x1="204" y1="18" x2="336" y2="18" stroke="var(--line)" stroke-dasharray="2 3"/>
+              <text x="200" y="21" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--faint)">100%</text>
+              <text x="200" y="143" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--faint)">0</text>
+              <rect x="221" y="32.5" width="44" height="107.5" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
+              <rect x="275" y="20.0" width="44" height="120.0" fill="var(--teal)"/>
+              <text x="243" y="26.5" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">88.1</text>
+              <text x="297" y="14.0" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">98.4</text>
+              <line x1="204" y1="140" x2="336" y2="140" stroke="var(--line-strong)"/>
+              <text x="270" y="158" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--faint)">Sonnet 5</text>
+              <!-- Opus 4.8 -->
+              <line x1="34" y1="220" x2="166" y2="220" stroke="var(--line)" stroke-dasharray="2 3"/>
+              <text x="30" y="223" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--faint)">100%</text>
+              <text x="30" y="345" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--faint)">0</text>
+              <rect x="51" y="233.8" width="44" height="108.2" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
+              <rect x="105" y="222.4" width="44" height="119.6" fill="var(--teal)"/>
+              <text x="73" y="227.8" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">88.7</text>
+              <text x="127" y="216.4" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">98.0</text>
+              <line x1="34" y1="342" x2="166" y2="342" stroke="var(--line-strong)"/>
+              <text x="100" y="360" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--faint)">Opus 4.8</text>
+              <!-- Fable 5 -->
+              <line x1="204" y1="220" x2="336" y2="220" stroke="var(--line)" stroke-dasharray="2 3"/>
+              <text x="200" y="223" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--faint)">100%</text>
+              <text x="200" y="345" text-anchor="end" font-family="var(--mono)" font-size="12" fill="var(--faint)">0</text>
+              <rect x="221" y="225.12" width="44" height="116.88" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
+              <rect x="275" y="220.24" width="44" height="121.76" fill="var(--teal)"/>
+              <text x="243" y="219.1" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">95.8</text>
+              <text x="297" y="214.2" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--ink)">99.8</text>
+              <rect class="hot" tabindex="0" x="216" y="215" width="110" height="130" fill="transparent" pointer-events="all" aria-label="Fable 5, average across all five effort levels: cold 95.8 percent, loaded 99.8 percent" data-tt="Fable's average" data-tip="Averages low, medium, high, xhigh, and max the same way as Opus and Sonnet above. Max was run separately after publication and added 2026-07-12; the confirmatory matrix itself still pairs Fable's low vs high, per the posted amendment."/>
+              <line x1="204" y1="342" x2="336" y2="342" stroke="var(--line-strong)"/>
+              <text x="270" y="360" text-anchor="middle" font-family="var(--mono)" font-size="13" fill="var(--faint)">Fable 5</text>
+            </svg>
+            <figcaption><span>each model's average score across every effort level tested<br>outline: without skills &middot; solid: with skills</span></figcaption>
           </figure>
           <p style="margin-top:14px">If you're on a desktop, <a href="lattice/visual/">click here to see the three-minute visual story in 3D</a>.</p>
           <p>The study tested <a href="skills/">the full 17-skill library</a> published below. This is separate from the library's original 16-task A/B; the lattice used its own frozen 17-task suite.</p>
@@ -461,56 +512,74 @@
             <span class="fdate">Jul 2026</span>
           </div>
           <h3><a href="../designing-agentic-ai/">Agent topologies and the shape of the work</a></h3>
-          <p>Most leaders meet agentic AI as something to bolt onto the workflow they already run, a faster version of today's process. The bigger move is to redesign the shape of the work around what agents are good at, and that is where the gains compound. What makes it doable is that the shapes you would redesign into are not exotic. They are the ones your organization already runs on, and the most interesting ones might be the shapes it never could.</p>
-          <p>How the wiring between agents (single, chain, fan-out, or a supervised tree) follows from the shape of the work itself, and what each layout costs you when the work doesn't fit.</p>
+          <p>When leaders first bring in agentic AI, they usually add it to the workflow they already run so the same process just gets faster. I think the bigger opportunity is to change how the work is structured around what agents are good at, and that's where the gains compound. That change is doable because the shapes aren't exotic. They're ones your organization already runs on but I think the most interesting ones are the shapes it could never run with people.</p>
+          <p>The guide shows how the wiring between agents (hub and spoke, pyramid, pipeline, parallel, or mesh) follows from the shape of the work itself, and what each layout costs you when the work doesn't fit.</p>
           <p>Adapted from a course I'm co-developing at MIT on leading agentic AI in organizations. Developed end to end through a fictional call-center billing-dispute case.</p>
           <ul style="list-style:none;margin:20px 0 0;padding:16px 0 0;border-top:1px solid var(--line);">
-            <li style="position:relative;padding:0 0 0 24px;font-size:14.5px;color:var(--dim);margin-bottom:12px;">
+            <li style="position:relative;padding:0 0 0 24px;color:var(--dim);margin-bottom:12px;">
               <span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--teal);font-family:var(--mono);">&rarr;</span>
               <strong>How far do we go?</strong> Which slices of the work are even candidates for an agent.
             </li>
-            <li style="position:relative;padding:0 0 0 24px;font-size:14.5px;color:var(--dim);margin-bottom:12px;">
+            <li style="position:relative;padding:0 0 0 24px;color:var(--dim);margin-bottom:12px;">
               <span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--teal);font-family:var(--mono);">&rarr;</span>
               <strong>How many agents?</strong> One agent doing a lot, or many narrow ones handing off.
             </li>
-            <li style="position:relative;padding:0 0 0 24px;font-size:14.5px;color:var(--dim);margin-bottom:12px;">
+            <li style="position:relative;padding:0 0 0 24px;color:var(--dim);margin-bottom:12px;">
               <span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--teal);font-family:var(--mono);">&rarr;</span>
               <strong>What blocks what?</strong> The dependencies. Where one step cannot run until another clears.
             </li>
-            <li style="position:relative;padding:0 0 0 24px;font-size:14.5px;color:var(--dim);">
+            <li style="position:relative;padding:0 0 0 24px;color:var(--dim);">
               <span aria-hidden="true" style="position:absolute;left:0;top:0;color:var(--teal);font-family:var(--mono);">&rarr;</span>
               <strong>Who needs what context?</strong> What each piece is given, and what is too sensitive to hand over.
             </li>
           </ul>
-          <div class="anatomy-wrap">
-            <div class="diagram-box" aria-label="The anatomy of one process step: input, output, knowledge, data">
-              <svg class="diagram" viewBox="0 0 440 250">
-                <defs>
-                  <marker id="anG" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto-start-reverse"><path d="M0,0 L7,3 L0,6 Z" fill="var(--faint)"/></marker>
-                  <marker id="anM" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto-start-reverse"><path d="M0,0 L7,3 L0,6 Z" fill="var(--teal)"/></marker>
-                </defs>
-                <g font-family="var(--mono)">
-                  <rect x="155" y="14" width="130" height="34" rx="8" class="fill-special"/>
-                  <text x="220" y="35" text-anchor="middle" class="lbl" font-size="10.5">CONTEXT</text>
-                  <path d="M220,48 L220,98" class="edge" style="stroke:var(--teal)" marker-end="url(#anM)"/>
-                  <text x="312" y="76" text-anchor="middle" class="lbl-sub" font-size="9" style="fill:var(--faint)">the context it needs</text>
-                  <rect x="155" y="202" width="130" height="34" rx="8" fill="var(--faint)"/>
-                  <text x="220" y="223" text-anchor="middle" class="lbl" font-size="10.5">DATA</text>
-                  <path d="M220,202 L220,152" class="edge" marker-end="url(#anG)"/>
-                  <text x="312" y="178" text-anchor="middle" class="lbl-sub" font-size="9" style="fill:var(--faint)">what you touch</text>
-                  <path d="M34,125 L156,125" class="edge" marker-end="url(#anG)"/>
-                  <text x="92" y="116" text-anchor="middle" class="lbl-sub" font-size="9.5" style="fill:var(--faint)">INPUT</text>
-                  <text x="92" y="142" text-anchor="middle" class="lbl-sub" font-size="9">what comes in</text>
-                  <path d="M284,125 L408,125" class="edge" marker-end="url(#anG)"/>
-                  <text x="348" y="116" text-anchor="middle" class="lbl-sub" font-size="9.5" style="fill:var(--faint)">OUTPUT</text>
-                  <text x="348" y="142" text-anchor="middle" class="lbl-sub" font-size="9">what goes out</text>
-                  <rect x="158" y="100" width="124" height="50" class="node-rect fill-orch"/>
-                  <text x="220" y="129" text-anchor="middle" class="lbl">A step</text>
-                </g>
+          <figure class="anatomy-wrap">
+            <div class="diagram-box" role="img" aria-label="The anatomy of one step: input comes in, output goes out, it needs context, and it touches data.">
+              <svg class="fig wide" viewBox="0 0 560 300" aria-hidden="true">
+                <defs><marker id="anE" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--edge)"/></marker></defs>
+                <line class="edge" x1="126" y1="150" x2="218" y2="150" marker-end="url(#anE)"/>
+                <line class="edge" x1="280" y1="70" x2="280" y2="124" marker-end="url(#anE)"/>
+                <line class="edge" x1="280" y1="230" x2="280" y2="174"/>
+                <line class="edge" x1="338" y1="150" x2="430" y2="150" marker-end="url(#anE)"/>
+                <rect class="ctx" x="214" y="26" width="132" height="44"/>
+                <text class="h" x="280" y="45" text-anchor="middle">Context</text>
+                <text class="b" x="280" y="61" text-anchor="middle">what it needs to know</text>
+                <rect class="frame" x="34" y="128" width="92" height="44"/>
+                <text class="h" x="80" y="147" text-anchor="middle">Input</text>
+                <text class="b" x="80" y="163" text-anchor="middle">what comes in</text>
+                <rect class="model" x="222" y="128" width="116" height="44"/>
+                <text class="h" x="280" y="155" text-anchor="middle">A step</text>
+                <rect class="frame" x="434" y="128" width="92" height="44"/>
+                <text class="h" x="480" y="147" text-anchor="middle">Output</text>
+                <text class="b" x="480" y="163" text-anchor="middle">what goes out</text>
+                <rect class="tool" x="228" y="230" width="104" height="44"/>
+                <text class="h" x="280" y="249" text-anchor="middle">Data</text>
+                <text class="b" x="280" y="265" text-anchor="middle">what it touches</text>
+              </svg>
+              <svg class="fig narrow" viewBox="0 0 320 300" aria-hidden="true">
+                <defs><marker id="anE-n" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--edge)"/></marker></defs>
+                <line class="edge" x1="80" y1="66" x2="130" y2="126" marker-end="url(#anE-n)"/>
+                <line class="edge" x1="240" y1="66" x2="190" y2="126" marker-end="url(#anE-n)"/>
+                <line class="edge" x1="130" y1="174" x2="80" y2="230" marker-end="url(#anE-n)"/>
+                <line class="edge" x1="240" y1="234" x2="190" y2="174"/>
+                <rect class="frame" x="10" y="22" width="140" height="44"/>
+                <text class="h" x="80" y="41" text-anchor="middle">Input</text>
+                <text class="b" x="80" y="57" text-anchor="middle">what comes in</text>
+                <rect class="ctx" x="170" y="22" width="140" height="44"/>
+                <text class="h" x="240" y="41" text-anchor="middle">Context</text>
+                <text class="b" x="240" y="57" text-anchor="middle">what it needs to know</text>
+                <rect class="model" x="100" y="130" width="120" height="44"/>
+                <text class="h" x="160" y="157" text-anchor="middle">A step</text>
+                <rect class="frame" x="10" y="234" width="140" height="44"/>
+                <text class="h" x="80" y="253" text-anchor="middle">Output</text>
+                <text class="b" x="80" y="269" text-anchor="middle">what goes out</text>
+                <rect class="tool" x="170" y="234" width="140" height="44"/>
+                <text class="h" x="240" y="253" text-anchor="middle">Data</text>
+                <text class="b" x="240" y="269" text-anchor="middle">what it touches</text>
               </svg>
             </div>
-            <div class="hint">Every step is the same shape. Something in, something out, riding on the context it has and the data it touches</div>
-          </div>
+            <figcaption><span>Every step is the same shape. Something comes in and something goes out, using the context it has and the data it touches.</span></figcaption>
+          </figure>
           <p style="margin-top:14px">If you're on a desktop, <a href="../designing-agentic-ai/visual/">click here to walk through this one in 3D</a>.</p>
           <div class="card-links">
             <a href="../designing-agentic-ai/">Read the field guide &rarr;</a>
@@ -528,23 +597,23 @@
           <h3><a href="skills/">The skills library</a></h3>
           <p>I use Claude Code every day, and these 17 skills are the habits I got tired of re-teaching it. Distilled from two production codebases, they ship as an open instrument with an <span class="hot" tabindex="0" data-tt="Evaluation harness" data-tip="The program that runs a model on fixed tasks and scores the answers against pre-written checklists, so claims get measured instead of asserted.">evaluation harness</span> included. <span class="hot" tabindex="0" data-tt="MIT licensed" data-tip="Free to use, copy, modify, and ship commercially. Just keep the license notice.">MIT licensed</span>.</p>
           <p>A few by name: <strong>multi-model adversarial review</strong> sets a second vendor's model loose on your own review pass, so no model ever grades its own work; the <strong>systematic debugging playbook</strong> makes you pin down ground truth before you reach for a hypothesis; and the <strong>pre-merge validation gate</strong> fixes what "done" has to mean before a change is allowed to land.</p>
-          <p>The evidence behind it: an <span class="hot" tabindex="0" data-tt="Order-blinded A/B" data-tip="Every task ran twice, once with the skill loaded and once without. Judges graded both reports without being told which was which, shown in an alternating order.">order-blinded A/B</span> across 50 pre-registered <span class="hot" tabindex="0" data-tt="Must-hit" data-tip="A pre-registered pass/fail expectation a task output either meets or does not.">must-hits</span> in 16 tasks. Baseline, 26 of 50. With the library, 46 of 50. On the regulated-data consent task, which has four must-hits, the loaded agent caught all four on every run; the cold agent usually did too, but slipped to three on some runs.</p>
+          <p>The evidence behind it: an <span class="hot" tabindex="0" data-tt="Order-blinded A/B" data-tip="Every task ran twice, once with the skill loaded and once without. Judges graded both reports without being told which was which, shown in an alternating order.">order-blinded A/B</span> across 50 pre-registered <span class="hot" tabindex="0" data-tt="Must-hit" data-tip="A pre-registered pass/fail expectation a task output either meets or does not.">must-hits</span> in 16 tasks. Baseline, 26 of 50. With the library, 46 of 50. On the regulated-data consent task, which has four must-hits, the loaded agent caught all four on every run; the cold agent usually did too but slipped to three on some runs.</p>
           <figure class="lat-fig" style="max-width:300px">
-            <figcaption class="lat-conv">share of 50 must-hits hit &middot; outline: without skills &middot; solid: with skills</figcaption>
             <svg viewBox="0 0 300 172" role="img" aria-label="Bar chart of the share of 50 pre-registered must-hits hit across 16 tasks, without and with the skills library. Cold, without skills: 26 of 50, 52 percent. Loaded, with skills: 46 of 50, 92 percent.">
               <line x1="44" y1="18" x2="256" y2="18" stroke="var(--line)" stroke-dasharray="2 3"/>
-              <text x="38" y="21" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--faint)">100%</text>
-              <text x="38" y="143" text-anchor="end" font-family="var(--mono)" font-size="9" fill="var(--faint)">0</text>
+              <text x="38" y="21" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--faint)">100%</text>
+              <text x="38" y="143" text-anchor="end" font-family="var(--mono)" font-size="11" fill="var(--faint)">0</text>
               <!-- cold: 26/50 = 52% -->
               <rect x="96" y="76.6" width="40" height="63.4" fill="none" stroke="var(--teal)" stroke-width="1.5"/>
               <!-- loaded: 46/50 = 92% -->
               <rect x="164" y="27.8" width="40" height="112.2" fill="var(--teal)"/>
-              <text x="116" y="70.6" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">26/50</text>
-              <text x="184" y="21.8" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--ink)">46/50</text>
+              <text x="116" y="70.6" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--ink)">26/50</text>
+              <text x="184" y="21.8" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--ink)">46/50</text>
               <line x1="44" y1="140" x2="256" y2="140" stroke="var(--line-strong)"/>
-              <text x="116" y="158" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--faint)">cold</text>
-              <text x="184" y="158" text-anchor="middle" font-family="var(--mono)" font-size="10" fill="var(--faint)">loaded</text>
+              <text x="116" y="158" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--faint)">cold</text>
+              <text x="184" y="158" text-anchor="middle" font-family="var(--mono)" font-size="11.5" fill="var(--faint)">loaded</text>
             </svg>
+            <figcaption><span>share of 50 must-hits hit &middot; outline: without skills &middot; solid: with skills</span></figcaption>
           </figure>
           <div class="card-links">
             <a href="skills/">Browse the 17 skills &rarr;</a>
@@ -556,9 +625,8 @@
       <div class="also-lead">More work</div>
       <div class="stages">
         <a class="stage" href="../case-playtesting/">
-          <i>01</i>
           <b>Case playtesting: a simulated classroom reads the case cold</b>
-          <p>Before a graduate case draft went in front of real people, I ran it past a fake room first: seventeen persona agents, each one seat, across three model tiers.</p>
+          <p>Before a graduate case draft went in front of real people, I ran it past a fake room first: 17 persona agents, each one seat, across 3 model tiers.</p>
         </a>
         <!-- HIDDEN 2026-07-19 per Hamza: temporarily pulled while the coaching-platform relationship is offline, NOT deleted, restore verbatim (including original numbering: this was 02, Capital Markets was 03, Aviation was 04) when he says.
         <a class="stage" href="https://www.hamz.ai/work/coaching-platform/">
@@ -568,17 +636,14 @@
         </a>
         -->
         <a class="stage" href="https://www.hamz.ai/work/advisory-overnight/">
-          <i>02</i>
           <b>BD automation for a capital-markets advisory firm</b>
           <p>Inside a customized Dynamics 365 environment: market events become tracked records with owners that cannot silently expire, and AI-drafted outreach queues behind human review.</p>
         </a>
         <a class="stage" href="shadow-lane/">
-          <i>03</i>
           <b>A shadow lane for swapping models on a healthcare platform</b>
           <p>The cheaper tier ran silently beside the default on real staging traffic, agreement was scored on every intake, and 48 of them settled which roles it could take.</p>
         </a>
         <a class="stage" href="https://www.hamz.ai/work/aviation-operations/">
-          <i>04</i>
           <b>Trip-feasibility engine for a business-aviation operator</b>
           <p>A 17-check trip-feasibility engine over 10+ enterprise data sources, replacing hours of manual checking per trip, and a dispatcher can override any check.</p>
         </a>
@@ -588,31 +653,23 @@
 
   <section id="how">
     <div class="wrap rv">
-      <h2 class="also-lead">How it's built</h2>
+      <h2>How it's built</h2>
       <div class="stages">
         <div class="stage">
-          <i>01</i>
           <b>Adversarial review</b>
-          <span class="ssub">Attacked before it is trusted</span>
           <p>An independent review pass reads the work fresh and argues against it, and refuses sign-off until the strongest objection against the work has been answered.</p>
         </div>
         <div class="stage">
-          <i>02</i>
           <b>Tiered escalation</b>
-          <span class="ssub">Finished work climbs before it lands</span>
-          <p>A finished deliverable climbs a ladder, the same way it would inside a real firm. Work that fails a level goes back down with specific feedback, not a vague rejection, and climbs again.</p>
+          <p>A deliverable climbs a ladder from draft to done, the same way it would inside a real firm. Work that fails a level goes back down with specific feedback and climbs again once that feedback is resolved.</p>
         </div>
         <div class="stage">
-          <i>03</i>
           <b>Evidence harness</b>
-          <span class="ssub">Settled by evidence, not opinion</span>
           <p>Whether a change ships is settled against fixed test cases, against what is already running in production, and against reviewers who do not know which answer they are grading.</p>
         </div>
         <div class="stage">
-          <i>04</i>
           <b>Security controls</b>
-          <span class="ssub">Built for production, not a demo</span>
-          <p>The systems we build carry their own controls, not bolted on after the fact, from tamper-evident audit hash chains and prompt-injection guards to human-approval gates.</p>
+          <p>The systems we build carry their own controls from the start, including tamper-evident audit hash chains, prompt-injection guards, and human-approval gates.</p>
         </div>
       </div>
       <a class="sec-go" href="chain/">The full standard, with receipts &rarr;</a>
@@ -621,9 +678,33 @@
 
   <section id="notes">
     <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">02</span>Field notes</div>
+      <div class="sec-eyebrow">Field notes</div>
       <h2>Field notes</h2>
       <div class="notes">
+
+        <div class="note" id="note-redesign">
+          <span class="date">Nov 2026</span>
+          <div class="nbody">
+            <a class="nt" href="redesign/">Redesigning Maya's work, and what it means for her</a>
+            <p>I redesign a real estate agent's work around an AI assistant: I take out the by-hand work between steps, decide where she sits for each action, roll it out one step at a time, and look at the questions about her job that decide whether it works.</p>
+          </div>
+          <div class="nside">
+            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
+            <a class="mini" href="redesign/">the note &rarr;</a>
+          </div>
+        </div>
+
+        <div class="note" id="note-first-principles">
+          <span class="date">Oct 2026</span>
+          <div class="nbody">
+            <a class="nt" href="first-principles/">Rebuilding the work from what it has to achieve</a>
+            <p>I map how a real estate agent arranges a home visit today, show why her own wishlist speeds up the steps but leaves the hold-ups where they are, and start instead from the objective for her client and for her.</p>
+          </div>
+          <div class="nside">
+            <span class="chip published hot" tabindex="0" data-tt="Published" data-tip="The write-up is public.">Published</span>
+            <a class="mini" href="first-principles/">the note &rarr;</a>
+          </div>
+        </div>
 
         <div class="note" id="note-harness">
           <span class="date">Sep 2026</span>
@@ -640,7 +721,7 @@
         <div class="note">
           <span class="date">Aug 2026</span>
           <div class="nbody">
-            <a class="nt" href="#notes" aria-disabled="true">Moving a production eval harness onto Outcomes</a>
+            <span class="nt">Moving a production eval harness onto Outcomes</span>
             <p>Rubric-graded agent loops just became a platform primitive. What the platform covers, what it does not, and what I kept custom when I moved my harness onto it.</p>
           </div>
           <div class="nside">
@@ -683,9 +764,9 @@
               <div class="nx-body">
                 <p>Before a case draft for a graduate course session went in front of real people, I ran it past a fake room first.</p>
                 <p>The setup: seventeen persona agents, each one seat. A risk officer, a CFO, a platform engineer, a policy staffer, and so on, each defined by a professional background, a temperament, and nothing else. Each seat knows exactly what I gave it, and nothing it happened to pick up along the way. The seats are spread across three model tiers. Seventeen copies of the same model give you seventeen flavors of the same read; mixing tiers gives you the skimming executive and the person who checks the exhibits twice, which is what a real room contains.</p>
-                <p>The protocol is the part I'd defend hardest. Every seat reads the draft blind and returns a structured vote. No cross-talk, no anchoring on the loudest agent. Then the votes are revealed and the room votes again. The gap between round one and round two shows whether the case actually changed minds or everyone just held their seat.</p>
+                <p>The protocol is the part I'd defend hardest. Every seat reads the draft blind and returns a structured vote. No cross-talk, no anchoring on the loudest agent. Then a withheld fact is revealed and the panel votes again. The gap between round one and round two shows whether the case actually changed minds or everyone just held their seat.</p>
                 <p>I ran the loop the way you'd playtest a board game: full run, read the transcript, revise the draft, run it again. The panel caught things I would have found out the hard way in class, like which exhibit the fast readers skipped and where the discussion stalled with nowhere to go.</p>
-                <p>The rule I took away: A room where people read something and then decide is a shape that you can rebuild with agents. You can cast the seats (give each one a person to be: a risk officer, a CFO, a policy staffer, and decide what each knows), wire the protocol, simulate the room before it exists, and revise before bringing anything forward. Upon gathering more data on how reality unfolded, you can incorporate that and revise.</p>
+                <p>The rule I took away: A room where people read something and then decide is a shape that you can rebuild with agents. You can cast the seats (give each one a person to be: a risk officer, a CFO, a policy staffer, and decide what each knows), wire the protocol, simulate the meeting before it exists, and revise before bringing anything forward. Upon gathering more data on how reality unfolded, you can incorporate that and revise.</p>
               </div>
             </details>
           </div>
@@ -747,38 +828,39 @@
 
   <section id="proof">
     <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">03</span>Artifacts</div>
+      <div class="sec-eyebrow">Artifacts</div>
       <h2>Public artifacts you can inspect</h2>
       <p>These are the artifacts behind the receipts: a repo you can clone, a study you can re-run, a prototype you can break, etc.</p>
       <div class="grid">
 
         <div class="cell featured">
-          <a class="card" href="https://github.com/HamzaYM/reliable-ai-skills">
+          <div class="card">
             <span class="tag">Library + harness</span>
-            <b>Reliable AI Skills</b>
+            <b><a href="https://github.com/HamzaYM/reliable-ai-skills">Reliable AI Skills</a></b>
             <p><span class="hot" tabindex="0" data-tt="Provenance" data-tip="I consolidated the 26 repo-specific skills into 15 generalized skills (19 merged down to 9, including 2 that were largely absorbed into other merges; 6 carried over 1:1; 1 dropped as product-specific) and promoted 2 from a separate personal library, for 17 total. The lineage, in one line: 8 repository-specific skills tested, 17 generalized skills released, 5 of the 17 carrying individual A/B lineage.">17 portable Claude Code skills distilled from two production codebases</span>. 8 of the 26 source skills cleared an <span class="hot" tabindex="0" data-tt="Definition" data-tip="Order-blinded: judges saw the two reports for a task in an alternating order and were not told which arm was which.">order-blinded</span> A/B across 50 <span class="hot" tabindex="0" data-tt="Definition" data-tip="A must-hit is a pre-registered pass/fail expectation a task output either meets or does not.">must-hits</span> in 16 tasks. Ships with the eval harness, so the receipts are reproducible. MIT licensed.</p>
-            <i>View on GitHub &rarr;</i>
-          </a>
+            <a class="go" href="https://github.com/HamzaYM/reliable-ai-skills">View on GitHub &rarr;</a>
+          </div>
           <a class="card-cross" href="lattice/">the effort lattice &rarr;</a>
         </div>
 
         <div class="cell featured">
-          <a class="card" href="lattice/">
+          <div class="card">
             <span class="tag">Pre-registered study</span>
-            <b>The effort lattice</b>
+            <b><a href="lattice/">The effort lattice</a></b>
             <p>The frozen pre-registration, committed judge inputs, the full matrix data, and a per-cell results explorer, all public next to the study itself.</p>
-            <i>Read the study &#8599;</i>
-          </a>
+            <a class="go" href="lattice/">Read the study &#8599;</a>
+          </div>
           <a class="card-cross" href="lattice/explorer/">Explore the results &#8599;</a>
         </div>
 
         <div class="cell featured">
-          <a class="card" href="https://github.com/HamzaYM/clara">
+          <div class="card">
             <span class="tag">Prototype</span>
-            <b><span class="hot" tabindex="0" data-tt="Origin" data-tip="Built at an MIT hackathon run by the Claude Builders Club, sponsored by Anthropic and Jane Street, then opened up.">Clara</span></b>
-            <p>A working prototype, open on GitHub, that reads dense official mail, government, health, financial, and explains it back in plain language.</p>
-            <i>View on GitHub &rarr;</i>
-          </a>
+            <b><a href="../clara/">Clara</a></b>
+            <p>A working <span class="hot" tabindex="0" data-tt="Origin" data-tip="Built at an MIT hackathon run by the Claude Builders Club, sponsored by Anthropic and Jane Street, then opened up.">prototype</span>, open on GitHub, that reads dense official mail (government, health, or financial) and explains it back in plain language.</p>
+            <a class="go" href="../clara/">Read about Clara &rarr;</a>
+          </div>
+          <a class="card-cross" href="https://github.com/HamzaYM/clara">View on GitHub &rarr;</a>
         </div>
 
       </div>
@@ -789,7 +871,7 @@
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="foot">
     <span>hamz.ai &middot; Hamza Malik &middot; The Lab</span>
     <span>
       <a href="https://github.com/HamzaYM">GitHub</a>

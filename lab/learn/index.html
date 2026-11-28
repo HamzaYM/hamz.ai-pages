@@ -9,6 +9,9 @@
   a visible glossary of the remaining terms used across the lab.
   Serve this file statically (no client-side render step) so
   crawlers, link unfurlers, and AI fetchers can read the full text.
+  Figures are inline SVG and HTML in the lab's colour roles: model (teal tint),
+  person and context (sand), tools and systems (slate), solid teal for the one
+  key path in each figure.
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -28,7 +31,7 @@
   "headline": "How this works",
   "name": "How this works",
   "url": "https://www.hamz.ai/lab/learn/",
-  "dateModified": "2026-07-12",
+  "dateModified": "2026-11-28",
   "about": "Claude Code skills, explained for a non-technical reader",
   "author": {
     "@type": "Person",
@@ -45,160 +48,212 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0F0F0F;
-    --raised:#161616;
-    --raised-2:#1C1C1C;
-    --hover:#1C1C1C;
-    --line:#262626;
-    --line-strong:#333333;
-    --ink:#F2F2F0;
-    --dim:#9A9A94;
-    --faint:#85857F;
-    --teal:#2BD7AF;
-    --teal-dim:#1A6B58;
-    --teal-tint:rgba(43,215,175,0.08);
-    --teal-loud:#2BD7AF;
-    --display:"Space Grotesk", system-ui, sans-serif;
-    --sans:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
-    --max:1080px;
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58; --teal-loud:#2BD7AF;
+    --display:"Space Grotesk",system-ui,sans-serif;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+    /* diagram roles: model / person and context / tools and software */
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
+    --slide:#FAF9F5;
   }
   @media (prefers-color-scheme:light){ :root:not([data-theme="dark"]){
-    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFEAE3; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
   } }
-  :root[data-theme="light"]{
-    --bg:#F7F5F2; --raised:#FFFFFF; --raised-2:#EFEAE3; --hover:#EFEAE3;
-    --line:#E7E3DC; --line-strong:#948C7F;
-    --ink:#14140F; --dim:#555C58; --faint:#646B67;
-    --teal:#05705B; --teal-dim:#0B5F4C; --teal-tint:rgba(6,122,99,0.10); --teal-loud:#2BD7AF;
+  :root[data-theme="dark"]{
+    --bg:#0F0F0F; --raised:#161616; --hover:#1C1C1C;
+    --line:#262626; --line-strong:#333333;
+    --ink:#F2F2F0; --dim:#9A9A94; --faint:#85857F;
+    --teal:#2BD7AF; --teal-dim:#1A6B58;
+    --fig-ink:#ECEAE4; --fig-dim:#A3A19B; --edge:#5C5C58; --shell:#6B6B66;
+    --mod-f:#122B26; --mod-s:#2BD7AF;
+    --ctx-f:#261F17; --ctx-s:#D49B54;
+    --tool-f:#1B1E2E; --tool-s:#8B98D6;
   }
-
-  *{margin:0;padding:0;box-sizing:border-box;border-radius:0 !important;}
-  html{scroll-behavior:smooth;}
-  body{ background:var(--bg); color:var(--dim); font-family:var(--sans);
-        font-size:17px; line-height:1.6; letter-spacing:-0.01em;
+  :root[data-theme="light"]{
+    --bg:#F7F5F2; --raised:#FFFFFF; --hover:#EFECE7;
+    --line:#E4E0D9; --line-strong:#D2CCC2;
+    --ink:#191C1B; --dim:#555C58; --faint:#646B67;
+    --teal:#05705B; --teal-dim:#9CCFC4;
+    --fig-ink:#141413; --fig-dim:#4E524F; --edge:#8C857A; --shell:#8C857A;
+    --mod-f:#E2F2EE; --mod-s:#05705B;
+    --ctx-f:#F4ECE1; --ctx-s:#96692E;
+    --tool-f:#EAEBF4; --tool-s:#4F5B93;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; border-radius:0; }
+  html{ scroll-behavior:smooth; }
+  body{ background:var(--bg); color:var(--dim); font-family:var(--sans); font-size:16px; line-height:1.7;
         -webkit-font-smoothing:antialiased; overflow-x:hidden; }
-  h1,h2,h3,h4{ font-family:var(--display); color:var(--ink); font-weight:500; letter-spacing:-0.02em; line-height:1.08; }
+  h1,h2{ font-family:var(--display); }
+  .wrap{ max-width:760px; margin:0 auto; padding:0 24px; }
   a{ color:var(--teal); text-decoration:none; }
-  strong{ color:var(--ink); font-weight:500; }
-  ::selection{ background:var(--teal-loud); color:#0F0F0F; }
+  a:hover{ text-decoration:underline; }
   :focus-visible{ outline:2px solid var(--teal); outline-offset:3px; }
+  code{ font-family:var(--mono); font-size:.88em; color:var(--ink); }
+  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; }
 
-  .wrap{ max-width:var(--max); margin:0 auto; padding:0 28px; }
-
-  /* progress bar */
-  #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:var(--teal-loud); z-index:70; transition:width .1s linear; }
-
-  /* nav (flavor B: opaque, carries the theme toggle) */
   nav.site-nav{ position:sticky; top:0; z-index:60; background:var(--bg); border-bottom:1px solid var(--line); }
-  nav.site-nav .nav-inner{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; padding-top:13px; padding-bottom:13px; }
+  nav.site-nav .nav-inner{ max-width:1080px; margin:0 auto; padding:13px 24px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
   nav.site-nav .brand{ font-family:var(--mono); font-size:14px; color:var(--ink); }
   nav.site-nav .brand b{ color:var(--teal); font-weight:500; }
   nav.site-nav .brand-lab{ font-family:var(--mono); font-size:14px; color:var(--faint); margin-left:-12px; }
-  nav.site-nav .brand-lab:hover{ color:var(--teal); }
-  nav.site-nav .nav-right{ margin-left:auto; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
-  .lab-nav{ display:flex; gap:14px; flex-wrap:wrap; }
-  .lab-nav a{ font-family:var(--mono); font-size:12px; color:var(--faint); padding:4px 2px; border-bottom:1px solid transparent; }
-  .lab-nav a:hover{ color:var(--teal); }
-  .lab-nav a[aria-current="page"]{ color:var(--ink); border-bottom-color:var(--teal); }
+  .nav-right{ margin-left:auto; display:flex; align-items:center; gap:8px 16px; flex-wrap:wrap; }
+  .lab-nav{ display:flex; gap:6px 12px; flex-wrap:wrap; }
+  @media (max-width:640px){ nav.site-nav{ position:static; } }
+  .lab-nav a{ font-family:var(--mono); font-size:13px; color:var(--dim); }
+  .lab-nav a:hover{ color:var(--teal); text-decoration:none; }
+  .theme-toggle{ display:flex; border:1px solid var(--line); }
+  .theme-toggle button{ background:none; border:none; color:var(--faint); cursor:pointer; padding:4px 9px; font-size:13px; }
+  .theme-toggle button[aria-pressed="true"]{ background:var(--teal); color:#0F0F0F; }
 
-  .theme-toggle{display:flex;border:1px solid var(--line);}
-  .theme-toggle button{background:none;border:none;border-right:1px solid var(--line);color:var(--faint);
-       font-family:var(--sans);font-size:13px;line-height:1;padding:7px 10px;cursor:pointer;transition:color .15s,background .15s;}
-  .theme-toggle button:last-child{border-right:none;}
-  .theme-toggle button:hover{color:var(--dim);}
-  .theme-toggle button[aria-pressed="true"]{background:var(--teal-loud);color:#0F0F0F;}
+  header.hero{ padding:64px 0 8px; }
+  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--teal); margin-bottom:14px; }
+  h1{ font-size:clamp(28px,5vw,44px); line-height:1.1; color:var(--ink); font-weight:600; letter-spacing:-0.02em; max-width:20ch; }
+  .meta{ font-family:var(--mono); font-size:12px; color:var(--faint); margin-top:14px; }
+  main{ padding:36px 0 96px; }
+  main p{ margin-bottom:18px; color:var(--dim); }
+  main h2{ font-size:24px; line-height:1.25; color:var(--ink); font-weight:600; letter-spacing:-0.01em; margin:56px 0 16px; scroll-margin-top:72px; }
 
-  /* tooltip */
-  #tip{position:fixed;z-index:300;max-width:260px;background:var(--ink);color:var(--bg);
-       font-family:var(--sans);font-size:.86rem;line-height:1.45;padding:12px 14px;
-       box-shadow:0 10px 30px rgba(0,0,0,.22);pointer-events:none;
-       opacity:0;transform:translateY(4px);transition:opacity .14s ease, transform .14s ease;}
-  #tip.show{opacity:1;transform:none;}
-  #tip .tt{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
-       color:var(--teal);display:block;margin-bottom:5px;}
-  .hot{cursor:pointer;}
-  a.hot, span.hot{ color:var(--ink); text-decoration:underline dotted; text-decoration-color:var(--line-strong);
-       text-decoration-thickness:1px; text-underline-offset:3px; transition:color .15s; }
-  a.hot:hover, span.hot:hover{ color:var(--teal); }
+  /* figures */
+  figure{ margin:28px 0 30px; }
 
-  /* hero */
-  .hero{ padding:88px 0 60px; border-bottom:1px solid var(--line); }
-  .crumbs{ font-family:var(--mono); font-size:12px; color:var(--faint); display:flex; gap:14px; flex-wrap:wrap; margin-bottom:26px; }
-  .crumbs a{ color:var(--faint); }
-  .crumbs a:hover{ color:var(--teal); }
-  .eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.14em;
-            text-transform:uppercase; color:var(--teal); margin-bottom:22px; }
-  h1{ font-size:clamp(34px,6vw,62px); font-weight:600; line-height:1.02; max-width:20ch; margin-bottom:24px; }
-  .lede{ font-size:clamp(18px,2.3vw,22px); color:var(--dim); max-width:62ch; line-height:1.5; }
+  .replay{ font-family:var(--mono); font-size:11px; color:var(--dim); background:none; border:0; padding:0; cursor:pointer; white-space:nowrap; }
+  .replay:hover,.replay:focus-visible{ color:var(--teal); }
+  .shot img{ display:block; width:100%; height:auto; border:1px solid var(--line); background:var(--slide); }
+  .fig{ width:100%; height:auto; display:block; font-family:var(--sans); overflow:visible; }
+  .fig .shell{ fill:none; stroke:var(--shell); stroke-dasharray:4 4; }
+  .fig .frame{ fill:none; stroke:var(--shell); }
+  .fig .store{ fill:none; stroke:var(--shell); }
+  .fig .ctx{ fill:var(--ctx-f); stroke:var(--ctx-s); }
+  .fig .model{ fill:var(--mod-f); stroke:var(--mod-s); }
+  .fig .tool{ fill:var(--tool-f); stroke:var(--tool-s); }
+  .fig .h{ font-family:var(--display); font-weight:600; font-size:15px; fill:var(--fig-ink); }
+  .fig .b{ font-size:11.5px; fill:var(--fig-dim); }
+  .fig .bi{ font-size:11.5px; fill:var(--fig-ink); }
+  .fig .code{ font-family:var(--mono); font-size:10.5px; fill:var(--fig-ink); }
+  .fig .cap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--fig-dim); }
+  .fig .loopcap{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--teal); }
+  .fig .edge{ stroke:var(--edge); stroke-width:1.5; fill:none; }
+  .fig .loop{ stroke:var(--teal); stroke-width:1.5; fill:none; }
+  .fig .st{ transition:opacity .45s ease; }
+  figure.pre .st{ opacity:0; }
+  .narrow{ display:none; }
+  @media (max-width:760px){ .fig.wide{ display:none; } .fig.narrow{ display:block; max-width:420px; } }
 
-  /* sections */
-  section{ padding:76px 0; border-bottom:1px solid var(--line); }
-  .sec-eyebrow{ font-family:var(--mono); font-size:12px; letter-spacing:0.12em;
-                text-transform:uppercase; color:var(--teal); margin-bottom:16px; }
-  .sec-eyebrow .num{ color:var(--faint); margin-right:10px; }
-  h2{ font-size:clamp(26px,4vw,40px); margin-bottom:24px; max-width:24ch; }
-  section p{ margin-bottom:16px; }
-  section p:last-child{ margin-bottom:0; }
-  section p.lead{ font-size:18px; color:var(--ink); }
+  .lab-nav a[aria-current="page"]{ color:var(--ink); }
+  [id]{ scroll-margin-top:72px; }
+  strong{ font-weight:600; }
+  h3{ font-family:var(--display); font-size:18px; line-height:1.3; font-weight:600; color:var(--ink); }
+  .cap{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); }
 
-  /* glossary (bordered stack, same rhythm as field notes) */
-  .gloss{ margin-top:36px; border:1px solid var(--line); }
-  .gterm{ padding:22px; border-bottom:1px solid var(--line); background:var(--raised); transition:background .18s; }
-  .gterm:last-child{ border-bottom:none; }
-  .gterm:hover{ background:var(--hover); }
-  .gterm dt{ display:block; font-family:var(--display); font-size:17px; font-weight:600; color:var(--ink); margin-bottom:6px; }
-  .gterm dd{ font-size:14.5px; color:var(--dim); max-width:80ch; margin:0; }
+  /* on this page */
+  .questions{ display:grid; grid-template-columns:1fr 1fr; gap:0 24px; margin:8px 0 0; border-top:1px solid var(--line); }
+  .questions a{ display:block; padding:10px 0; border-bottom:1px solid var(--line); color:var(--ink); }
+  .questions a:hover{ color:var(--teal); text-decoration:none; }
 
-  .sec-go{ display:inline-block; margin-top:22px; font-family:var(--mono); font-size:13px; color:var(--teal); }
-  .sec-go:hover{ border-bottom:1px solid var(--teal); }
+  /* figure text this page adds to the harness set */
+  .fig .h{ text-anchor:middle; }
+  .fig .b.c{ text-anchor:middle; }
+  .fig .nm{ font-size:12px; fill:var(--fig-ink); }
+  .fig .lab{ font-family:var(--mono); font-weight:500; font-size:10.2px; letter-spacing:.08em; fill:var(--fig-dim); }
+  .fig .lab.key{ fill:var(--teal); }
+  .fig .ctx.sel{ stroke:var(--teal); stroke-width:2; }
+  .fig .ah{ fill:var(--edge); }
+  .fig .ah.key{ fill:var(--teal); }
 
-  /* skill anatomy example */
-  .skel{ margin:24px 0; border:1px solid var(--line); background:var(--raised); padding:20px 22px;
-         font-family:var(--mono); font-size:13.5px; line-height:1.7; color:var(--dim); overflow-x:auto; white-space:pre-wrap; }
-  .skel .k{ color:var(--teal); }
+  /* the skill file */
+  .file .fh{ padding:11px 20px; background:var(--raised); border:1px solid var(--line); border-bottom:0; }
+  .file pre{ padding:18px 20px 20px; background:var(--raised); border:1px solid var(--line); font-family:var(--mono); font-size:13.5px; line-height:1.7; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere; }
+  .file pre .k{ color:var(--teal); }
+  .file .fb{ padding-top:16px; }
+  .file .fb p{ margin:8px 0 0; }
 
-  /* footer */
-  footer{ padding:40px 0 64px; }
-  .foot{ display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap;
-         font-family:var(--mono); font-size:12px; color:var(--faint); }
-  .foot a{ color:var(--dim); margin-right:16px; }
-  .foot a:last-child{ margin-right:0; }
-  .foot a:hover{ color:var(--teal); }
+  /* bar chart */
+  .bar{ display:grid; grid-template-columns:150px minmax(0,1fr) 76px; align-items:center; gap:16px; margin-top:12px; }
+  .bar .bl{ font-size:15px; color:var(--dim); }
+  .bar .tr{ height:10px; background:var(--line); position:relative; }
+  .bar .tr i{ position:absolute; left:0; top:0; bottom:0; background:var(--faint); }
+  .bar.on .tr i{ background:var(--teal); }
+  .bar .bv{ font-family:var(--display); font-size:17px; font-weight:600; color:var(--ink); text-align:right; white-space:nowrap; }
+  .bar.on .bv{ color:var(--teal); }
 
-  /* reveal */
-  .rv{ opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
-  .rv.in{ opacity:1; transform:none; }
+  /* two judging setups */
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:0 32px; margin:28px 0 30px; }
+  .pair>div{ border-top:1px solid var(--line); padding-top:16px; }
+  .pair>div.on{ border-top:2px solid var(--teal); padding-top:15px; }
+  .pair p{ margin:8px 0 0; }
 
-  @media (prefers-reduced-motion:reduce){
-    html{ scroll-behavior:auto; }
-    .rv{ opacity:1; transform:none; transition:none; }
-    #tip{ transition:none; }
-    #progress{ transition:none; }
-  }
+  /* the lattice */
+  .lat-grid{ display:grid; grid-template-columns:110px repeat(5,minmax(0,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .lat-grid>div{ background:var(--bg); min-height:46px; padding:8px; display:flex; align-items:center; justify-content:center; gap:5px; }
+  .lat-grid .hd{ min-height:0; padding:9px 8px; font-family:var(--mono); font-size:11.5px; color:var(--faint); }
+  .lat-grid .hd.ax{ justify-content:flex-start; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; }
+  .lat-grid .m{ justify-content:flex-start; padding-left:14px; font-family:var(--display); font-size:15px; font-weight:600; color:var(--ink); }
+  .lat-grid .one{ grid-column:2 / -1; justify-content:flex-start; flex-wrap:wrap; gap:5px 10px; padding-left:14px; padding-right:14px; }
+  .lat-grid .one .t{ font-size:14px; color:var(--dim); }
+  .lat-grid .one .g{ margin-left:auto; font-family:var(--display); font-size:15px; font-weight:600; color:var(--teal); white-space:nowrap; }
+  .lat-grid .late{ outline:1px dashed var(--shell); outline-offset:-6px; }
+  .sq{ width:12px; height:12px; flex:none; display:inline-block; }
+  .sq.c{ border:1px solid var(--edge); }
+  .sq.s{ background:var(--teal); }
+  .lat-key{ display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:14px; }
+  .lat-key span{ display:inline-flex; align-items:center; gap:8px; }
+  .lat-key .dash{ width:14px; height:12px; border:1px dashed var(--shell); display:inline-block; }
+
+  /* glossary */
+  .gloss{ border-top:1px solid var(--line); }
+  .gterm{ display:grid; grid-template-columns:220px minmax(0,1fr); gap:6px 32px; padding:16px 0; border-bottom:1px solid var(--line); }
+  .gterm dt{ font-family:var(--display); font-size:18px; font-weight:600; color:var(--ink); line-height:1.35; }
+  .gterm dd{ color:var(--dim); }
+
+  @media (max-width:760px){ .pair{ grid-template-columns:1fr; gap:20px; } .gterm{ grid-template-columns:1fr; } }
   @media (max-width:640px){
-    nav.site-nav{ position:static; }
-    nav.site-nav .nav-inner{ gap:8px 14px; padding-top:11px; padding-bottom:11px; }
-    nav.site-nav .nav-right{ gap:8px 12px; }
-    .lab-nav{ gap:6px 12px; }
+    .file pre{ font-size:12.5px; padding:16px; }
+    .file .fh{ padding-left:16px; padding-right:16px; }
+    .bar{ grid-template-columns:minmax(0,1fr) 70px; gap:8px 12px; }
+    .bar .bl{ grid-column:1 / -1; font-size:14px; }
+    .lat-grid{ grid-template-columns:72px repeat(5,minmax(0,1fr)); }
+    .lat-grid>div{ padding:6px 2px; gap:3px; min-height:40px; }
+    .lat-grid .hd{ font-size:10px; padding:8px 2px; }
+    .lat-grid .hd.ax{ padding-left:8px; font-size:10px; }
+    .lat-grid .m{ padding-left:8px; font-size:13px; }
+    .lat-grid .one{ padding-left:10px; padding-right:10px; }
+    .lat-grid .one .t{ font-size:13px; }
+    .sq{ width:10px; height:10px; }
+    .lat-key{ gap:8px 16px; }
   }
-  @media print{
-    nav.site-nav{ position:static; }
-    .theme-toggle, #progress, #tip{ display:none !important; }
-    .rv{ opacity:1 !important; transform:none !important; }
-  }
+  @media (max-width:560px){ .questions{ grid-template-columns:1fr; } }
+
+
+  .back{ margin-top:40px; padding-top:24px; border-top:1px solid var(--line); font-family:var(--mono); font-size:13px; }
+  footer{ border-top:1px solid var(--line); padding:24px 0; }
+  .foot{ max-width:1080px; margin:0 auto; padding:0 24px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;
+         font-family:var(--mono); font-size:12px; color:var(--faint); }
+  .foot a{ color:var(--faint); margin-left:14px; }
+  .foot a:hover{ color:var(--teal); }
+  @media (max-width:560px){ .wrap{ padding:0 16px; } nav.site-nav .nav-inner, .foot{ padding-left:16px; padding-right:16px; } main h2{ font-size:21px; } }
+  @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .fig .st{ transition:none; } figure.pre .st{ opacity:1; } }
+  @media print{ nav.site-nav{ position:static; } .theme-toggle, #progress, .replay{ display:none !important; } figure.pre .st{ opacity:1 !important; } }
 </style>
-<noscript><style>.rv{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
 
 <div id="progress"></div>
 
 <nav class="site-nav" aria-label="Lab">
-  <div class="wrap nav-inner">
+  <div class="nav-inner">
   <a class="brand" href="https://www.hamz.ai"><b>hamz</b>.ai</a>
   <a class="brand-lab" href="../">/ lab</a>
   <div class="nav-right">
@@ -217,105 +272,296 @@
   </div>
 </nav>
 
-<div id="tip" role="status" aria-live="polite"></div>
-
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow" style="margin-bottom:14px"><a href="../">part of the lab</a></div>
-    <div class="crumbs">
-      <a href="https://www.hamz.ai">&larr; hamz.ai</a>
-      <span>Updated July 2026</span>
-    </div>
-    <div class="eyebrow">The lab / how this works</div>
     <h1>How this works</h1>
-    <p class="lede">This page is for anyone who lands on the lab without a technical background and wants to actually understand what's going on, not just skim the numbers. No jargon left undefined. I would recommend starting here before the rest of the lab.</p>
+    <p class="meta">By Hamza Malik &middot; Updated November 2026</p>
   </div>
 </header>
 
 <main>
+  <div class="wrap">
+    <p>This page is for anyone who comes to the lab without a technical background and wants to actually understand what's going on and what the numbers mean. I define all the jargon I use, and I would recommend starting here before the rest of the lab.</p>
+    <nav class="questions" aria-label="On this page">
+      <a href="#what-is-a-skill"><span class="qq">What a skill is</span></a>
+      <a href="#how-tested"><span class="qq">How a skill gets tested</span></a>
+      <a href="#effort-lattice"><span class="qq">The effort lattice study</span></a>
+      <a href="#glossary"><span class="qq">Glossary</span></a>
+    </nav>
+  </div>
+
 
   <section id="what-is-a-skill">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">01</span>What a skill is</div>
+    <div class="wrap">
       <h2>What a skill is</h2>
-      <p class="lead">A skill here means one very specific thing: a Claude Code skill. It's a written instruction file, a SKILL.md, that changes how Claude behaves while it's writing or reviewing code for me. It works like a pilot's checklist: the pilot already knows how to fly, the checklist just makes sure nothing gets skipped under pressure. A skill does that for an AI coding agent.</p>
-      <p>It isn't a general AI skill installed into ChatGPT or your computer. It is part of how I configure my own coding agent to behave more reliably.</p>
-      <p>The library of 17 skills built this way is at <a href="../skills/">/lab/skills/</a>, each one a short, packaged playbook the agent loads before it starts working: which traps to check, and what a finished answer has to contain.</p>
-      <p>Here's a real one, exactly as it's written. Every skill starts with two lines that matter more than anything below them:</p>
-      <pre class="skel"><span class="k">name:</span> pre-merge-validation-gate
+      <div class="prose">
+        <p>A skill here means one very specific thing: a Claude Code skill (Claude Code is the AI coding tool I use). It's a written instruction file, a plain text file named SKILL.md, that changes how Claude behaves while it's writing or reviewing code for me. It works like a pilot's checklist: the pilot already knows how to fly, and the checklist just makes sure nothing gets skipped under pressure. A skill does that for an AI coding agent.</p>
+        <p>It's part of how I configure my own coding agent to behave more reliably. It isn't a general AI skill you install into ChatGPT or onto your computer.</p>
+        <p>I built a library of 17 skills this way, and you can find it at <a href="../skills/">/lab/skills/</a>. Each one is a short, packaged playbook Claude loads before it starts working: which traps to check, and what a finished answer has to contain.</p>
+        <p>Every skill starts with 2 lines that matter more than anything below them. After them comes the body: the actual instructions, written the way you'd brief a very capable but very literal new hire. This is a real one, with its 2 lines exactly as they're written:</p>
+      </div>
+
+      <figure class="file" aria-label="The SKILL.md file for pre-merge-validation-gate: its name and description lines, then a summary of its body.">
+        <div class="fh cap">SKILL.md</div>
+        <pre><span class="k">name:</span> pre-merge-validation-gate
 <span class="k">description:</span> Use before declaring any change "done," before opening or updating a PR, after any UI-touching change, or whenever you're about to report test results. Defines what "done" actually means and how to report it without overstating what was checked.</pre>
-      <p>That <strong>description</strong> line is the whole mechanism for how a skill gets picked. Claude reads every skill's description before starting a task, decides which ones actually apply, and only then loads the full file. Nobody switches a skill on by hand: the agent reads a one- or two-sentence pitch and decides for itself whether this particular checklist is relevant to what it's about to do. That is normal use. In the studies on this site, I specified the relevant skills in advance, for the sake of consistency and to have one less variable, so the experiments could isolate what happens once they load; I did not test whether a model picks the right skill on its own. Write the description too narrow and the skill never fires when it should; too broad and it fires on everything, which is its own kind of unreliable.</p>
-      <p>Below that is the body: the actual instructions, written the way you'd brief a very capable but very literal new hire. This one opens with the core rule in one sentence (build passing plus tests passing is necessary, never sufficient, for anything a user actually sees), then a table scaling how much checking a change needs to its size, then the specific traps: gate paid test suites behind an explicit switch, don't assume a stale baseline is still true, recapture a snapshot fixture only when the change is real. Nothing abstract. Every line is there because skipping it once caused a real problem.</p>
-      <p>Writing one is just that: notice a mistake worth not repeating, write down the rule that would have caught it, and give it a description specific enough that the agent reaches for it at the right moment. The full file for this one, and the other 16, is at <a href="../skills/">/lab/skills/</a>.</p>
+        <div class="fb">
+          <div class="cap">The body, summarized</div>
+          <p>It opens with the core rule in 1 sentence: a clean build and passing tests are required but they aren't enough on their own for anything a user actually sees. Next, a table matches how much checking a change needs to how big the change is. Then come the specific traps: keep paid test suites behind an explicit on/off switch so they don't run by accident, don't assume an old baseline result is still true, and update a saved test reference (a snapshot fixture) only when the change is real.</p>
+        </div>
+      </figure>
+
+      <div class="prose after">
+        <p>None of it is abstract, and every line is there because skipping it once caused a real problem.</p>
+        <p>That <strong>description</strong> line is the whole mechanism for how a skill gets picked. Claude reads every skill's description (a one- or two-sentence pitch) before starting a task, decides for itself which ones actually apply, and only then loads the full file. Nobody switches a skill on by hand.</p>
+      </div>
+
+      <figure>
+        <svg class="fig wide" viewBox="0 0 720 214" role="img" aria-label="How a skill gets picked. Your task goes to Claude. Claude reads all 17 skill descriptions, decides which ones apply, and loads the full file only for the skill that applies, here pre-merge-validation-gate.">
+          <defs>
+            <marker id="pk-a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="ah" d="M0,0 L7,3 L0,6Z"/></marker>
+            <marker id="pk-t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="ah key" d="M0,0 L7,3 L0,6Z"/></marker>
+          </defs>
+          <rect class="ctx" x="0.5" y="48.5" width="130" height="44"/>
+          <text class="h" x="65.5" y="75.5">Your task</text>
+          <path class="edge" d="M131,70.5 L164,70.5" marker-end="url(#pk-a)"/>
+          <rect class="model" x="170.5" y="30.5" width="150" height="80"/>
+          <text class="h" x="245.5" y="66">Claude</text>
+          <text class="b c" x="245.5" y="85">decides what applies</text>
+          <path class="edge" d="M321,92 L456,92" marker-end="url(#pk-a)"/>
+          <text class="lab" x="391" y="110" text-anchor="middle">READS ALL 17</text>
+          <path class="loop" d="M475,50.5 L327,50.5" marker-end="url(#pk-t)"/>
+          <text class="lab key" x="394" y="30" text-anchor="middle">LOADS THE</text>
+          <text class="lab key" x="394" y="42" text-anchor="middle">FULL FILE</text>
+          <rect class="shell" x="462.5" y="0.5" width="257" height="212"/>
+          <text class="lab" x="476" y="22">17 SKILL DESCRIPTIONS</text>
+          <rect class="ctx sel" x="476.5" y="36.5" width="230" height="28"/>
+          <text class="nm" x="488" y="55">pre-merge-validation-gate</text>
+          <rect class="ctx" x="476.5" y="72.5" width="230" height="28"/>
+          <text class="nm" x="488" y="91">systematic-debugging-playbook</text>
+          <rect class="ctx" x="476.5" y="108.5" width="230" height="28"/>
+          <text class="nm" x="488" y="127">git-change-control-for-agents</text>
+          <rect class="ctx" x="476.5" y="144.5" width="230" height="28"/>
+          <text class="nm" x="488" y="163">multi-agent-batch-campaigns</text>
+          <text class="b" x="476" y="196">and 13 more</text>
+        </svg>
+        <svg class="fig narrow" viewBox="0 0 340 364" role="img" aria-label="How a skill gets picked. Your task goes to Claude. Claude reads all 17 skill descriptions, decides which ones apply, and loads the full file only for the skill that applies, here pre-merge-validation-gate.">
+          <defs>
+            <marker id="pkn-a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="ah" d="M0,0 L7,3 L0,6Z"/></marker>
+            <marker id="pkn-t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="ah key" d="M0,0 L7,3 L0,6Z"/></marker>
+          </defs>
+          <rect class="ctx" x="95.5" y="0.5" width="150" height="40"/>
+          <text class="h" x="170.5" y="25.5">Your task</text>
+          <path class="edge" d="M170.5,41 L170.5,58" marker-end="url(#pkn-a)"/>
+          <rect class="model" x="70.5" y="64.5" width="200" height="56"/>
+          <text class="h" x="170.5" y="88">Claude</text>
+          <text class="b c" x="170.5" y="107">decides what applies</text>
+          <path class="edge" d="M120,121 L120,160" marker-end="url(#pkn-a)"/>
+          <text class="lab" x="112" y="148" text-anchor="end">READS ALL 17</text>
+          <path class="loop" d="M220,197 L220,127" marker-end="url(#pkn-t)"/>
+          <text class="lab key" x="230" y="143">LOADS THE</text>
+          <text class="lab key" x="230" y="155">FULL FILE</text>
+          <rect class="shell" x="0.5" y="166.5" width="339" height="196"/>
+          <text class="lab" x="12" y="187">17 SKILL DESCRIPTIONS</text>
+          <rect class="ctx sel" x="12.5" y="197.5" width="315" height="28"/>
+          <text class="nm" x="24" y="216">pre-merge-validation-gate</text>
+          <rect class="ctx" x="12.5" y="233.5" width="315" height="28"/>
+          <text class="nm" x="24" y="252">systematic-debugging-playbook</text>
+          <rect class="ctx" x="12.5" y="269.5" width="315" height="28"/>
+          <text class="nm" x="24" y="288">git-change-control-for-agents</text>
+          <rect class="ctx" x="12.5" y="305.5" width="315" height="28"/>
+          <text class="nm" x="24" y="324">multi-agent-batch-campaigns</text>
+          <text class="b" x="12" y="352">and 13 more</text>
+        </svg>
+      </figure>
+
+      <div class="prose after">
+        <p>That is normal use. In the studies on this site I specified the relevant skills in advance, for the sake of consistency and to have one less variable, so I could isolate what happens once a skill loads. I didn't test whether Claude picks the right skill on its own.</p>
+        <p>Write the description too narrow and the skill never loads when it should. Write it too broad and it loads on everything, which is its own kind of unreliable.</p>
+        <p>Writing a skill is just that: notice a mistake worth not repeating, write down the rule that would have caught it, and give it a description specific enough that Claude reaches for it at the right moment. The full file for this one, and the other 16, is at <a href="../skills/">/lab/skills/</a>.</p>
+      </div>
     </div>
   </section>
 
   <section id="how-tested">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">02</span>How a skill gets tested</div>
+    <div class="wrap">
       <h2>How a skill gets tested</h2>
-      <p class="lead">A claim that a skill "helps" is cheap on its own, so I put the library through the same harness that gates my client work. In the original study, that meant 16 tasks and 50 pre-registered must-hits: 26 of 50 hit without the skills, 46 of 50 with them. The full 17-skill bundle was later tested the same way in the effort lattice. The method is an order-blinded A/B: every task ran twice, once with the skill loaded and once without. Judges graded both reports without being told which was which, and the two versions were shown in alternating order.</p>
-      <p>Each task carries its own short list of things a correct answer must do, called <strong>must-hits</strong>: pass/fail checks written before any run. A task's score is just the share of its must-hits the output actually hit. No style points.</p>
-      <p>The grading is done by a model acting as judge, not by me reading the two answers and picking a favorite. In the original skills study, one judge graded each pair against the task's written must-hits, never told which answer came from the skill-loaded run. The effort lattice strengthened this: two blinded judges grade every mark, and a fixed third judge settles any disagreement.</p>
-      <p>The full run of this method against the skills library is <a href="../evidence/">the skills study</a>, and the version of it that gates client work before it ships is <a href="../chain/#evidence">stage 03 of the Assurance Chain</a>.</p>
+      <div class="prose">
+        <p>A claim that a skill "helps" is cheap on its own, so I put the library through the same <a href="#glossary">eval harness</a> that gates my client work. In the original skills study, that meant 16 tasks and 50 pre-registered must-hits: 26 of 50 hit without the skills, and 46 of 50 with them. I later tested the full 17-skill library the same way in the effort lattice.</p>
+      </div>
+
+      <figure class="bars" aria-label="Must-hits hit in the original skills study: 26 of 50 without the skills and 46 of 50 with them.">
+        <div class="bar"><span class="bl">Without the skills</span><span class="tr"><i style="width:52%"></i></span><span class="bv">26 of 50</span></div>
+        <div class="bar on"><span class="bl">With the skills</span><span class="tr"><i style="width:92%"></i></span><span class="bv">46 of 50</span></div>
+        <figcaption>Must-hits passed · original skills study</figcaption>
+      </figure>
+
+      <div class="prose after">
+        <p>The method is an order-blinded A/B test: every task ran twice, once with the skill loaded and once without. I showed the judges the 2 answers in alternating order, and they graded both without being told which was which.</p>
+      </div>
+
+      <figure>
+        <svg class="fig wide" viewBox="0 0 720 244" role="img" aria-label="The order-blinded A/B. Every task runs twice, once with the skill and once without. A judge that is never told which report is which grades both against the task's must-hits, which were written before any run, and the result is a score.">
+          <defs>
+            <marker id="ab-a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="ah" d="M0,0 L7,3 L0,6Z"/></marker>
+            <marker id="ab-t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="ah key" d="M0,0 L7,3 L0,6Z"/></marker>
+          </defs>
+          <rect class="shell" x="170.5" y="0.5" width="240" height="214"/>
+          <text class="lab" x="184" y="21">EVERY TASK RUNS TWICE</text>
+          <rect class="ctx" x="0.5" y="95.5" width="130" height="44"/>
+          <text class="h" x="65.5" y="122.5">A task</text>
+          <path class="edge" d="M152,117.5 L152,176.5 L184,176.5" marker-end="url(#ab-a)"/>
+          <path class="loop" d="M131,117.5 L152,117.5 L152,58.5 L184,58.5" marker-end="url(#ab-t)"/>
+          <rect class="model" x="190.5" y="36.5" width="200" height="44"/>
+          <text class="h" x="290.5" y="63.5">With the skill</text>
+          <rect class="model" x="190.5" y="154.5" width="200" height="44"/>
+          <text class="h" x="290.5" y="181.5">Without the skill</text>
+          <path class="edge" d="M391,176.5 L432,176.5 L432,127 L454,127" marker-end="url(#ab-a)"/>
+          <path class="loop" d="M391,58.5 L432,58.5 L432,108 L454,108" marker-end="url(#ab-t)"/>
+          <rect class="model" x="460.5" y="91.5" width="160" height="52"/>
+          <text class="h" x="540.5" y="112">Judge</text>
+          <text class="b c" x="540.5" y="131">never told which is which</text>
+          <path class="edge" d="M621,117.5 L654,117.5" marker-end="url(#ab-a)"/>
+          <rect class="frame" x="660.5" y="95.5" width="59" height="44"/>
+          <text class="h" x="690" y="122.5">Score</text>
+          <rect class="ctx" x="460.5" y="190.5" width="160" height="52"/>
+          <text class="h" x="540.5" y="211">Must-hits</text>
+          <text class="b c" x="540.5" y="230">written before any run</text>
+          <path class="edge" d="M540.5,190 L540.5,150" marker-end="url(#ab-a)"/>
+        </svg>
+        <svg class="fig narrow" viewBox="0 0 340 336" role="img" aria-label="The order-blinded A/B. Every task runs twice, once with the skill and once without. A judge that is never told which report is which grades both against the task's must-hits, which were written before any run, and the result is a score.">
+          <defs>
+            <marker id="abn-a" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="ah" d="M0,0 L7,3 L0,6Z"/></marker>
+            <marker id="abn-t" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path class="ah key" d="M0,0 L7,3 L0,6Z"/></marker>
+          </defs>
+          <rect class="ctx" x="95.5" y="0.5" width="150" height="40"/>
+          <text class="h" x="170.5" y="25.5">A task</text>
+          <rect class="shell" x="0.5" y="60.5" width="339" height="96"/>
+          <text class="lab" x="170" y="79" text-anchor="middle">EVERY TASK RUNS TWICE</text>
+          <path class="edge" d="M170.5,52 L257.5,52 L257.5,90" marker-end="url(#abn-a)"/>
+          <path class="loop" d="M170.5,41 L170.5,52 L82.5,52 L82.5,90" marker-end="url(#abn-t)"/>
+          <rect class="model" x="8.5" y="96.5" width="148" height="44"/>
+          <text class="h" x="82.5" y="123.5">With the skill</text>
+          <rect class="model" x="183.5" y="96.5" width="148" height="44"/>
+          <text class="h" x="257.5" y="123.5">Without the skill</text>
+          <path class="edge" d="M257.5,141 L257.5,172 L201,172 L201,184" marker-end="url(#abn-a)"/>
+          <path class="loop" d="M82.5,141 L82.5,172 L140,172 L140,184" marker-end="url(#abn-t)"/>
+          <rect class="model" x="85.5" y="190.5" width="170" height="52"/>
+          <text class="h" x="170.5" y="211">Judge</text>
+          <text class="b c" x="170.5" y="230">never told which is which</text>
+          <rect class="ctx" x="0.5" y="282.5" width="160" height="52"/>
+          <text class="h" x="80.5" y="303">Must-hits</text>
+          <text class="b c" x="80.5" y="322">written before any run</text>
+          <path class="edge" d="M120,282 L120,250" marker-end="url(#abn-a)"/>
+          <rect class="frame" x="199.5" y="286.5" width="140" height="44"/>
+          <text class="h" x="269.5" y="313.5">Score</text>
+          <path class="edge" d="M230,243 L230,280" marker-end="url(#abn-a)"/>
+        </svg>
+      </figure>
+
+      <div class="prose after">
+        <p>Each task carries its own short list of things a correct answer must do, called <strong>must-hits</strong>: pass/fail checks written before any run. A task's score is just the share of its must-hits the output actually hit, and there are no style points.</p>
+        <p>A model acting as judge does the grading, so the grade never comes from me reading the 2 answers and picking a favorite. I made the judging stronger in the effort lattice:</p>
+      </div>
+
+      <div class="pair">
+        <div>
+          <h3>The original skills study</h3>
+          <p>One judge graded each pair against the task's written must-hits, never told which answer came from the skill-loaded run.</p>
+        </div>
+        <div class="on">
+          <h3>The effort lattice</h3>
+          <p>2 blinded judges grade every mark, and a fixed third judge settles any disagreement.</p>
+        </div>
+      </div>
+
+      <div class="prose after">
+        <p>The full run of this method against the skills library is <a href="../evidence/">the skills study</a>, and the version of it that gates client work before it ships is <a href="../chain/#evidence">stage 03 of the Assurance Chain</a>.</p>
+      </div>
     </div>
   </section>
 
   <section id="effort-lattice">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">03</span>The effort lattice study</div>
+    <div class="wrap">
       <h2>What the effort lattice study is</h2>
-      <p class="lead">Newer Claude models expose a reasoning effort dial: a setting that controls how long the model thinks before it answers. Higher settings buy more thinking per run, at a higher cost. The obvious question is whether turning that dial up makes a packaged skill unnecessary, since the model might think its way to the same result on its own.</p>
-      <p>The effort lattice study ran three Claude models at five effort levels each, plus Haiku as a fixed baseline with no effort dial, once cold (no skills) and once with the full 17-skill library available, with the rules and pass criteria locked before any run. The short answer: at the pre-registered endpoint comparisons, higher effort improved every dialed model on its own, though the scores between endpoints did not rise smoothly, and it never closed the gap the skills added on top, at any effort level, on any model. The single largest gap belonged to Haiku, the smallest model here: the skills added 26.5 points in its one run per side. The full study, with the numbers, is at <a href="../lattice/">/lab/lattice/</a>.</p>
+      <div class="prose">
+        <p>Newer Claude models have a reasoning effort setting that controls how long the model thinks before it answers. Higher settings give the model more thinking time per run, at a higher cost. The obvious question is whether turning that setting up makes a packaged skill unnecessary, since the model might think its way to the same result on its own.</p>
+        <p>In the effort lattice study I ran 3 Claude models (Fable 5, Opus 4.8, and Sonnet 5) at 5 effort levels each, plus Haiku 4.5 as a fixed baseline with no effort setting, once cold (no skills) and once with the full 17-skill library available. I locked the rules and pass criteria before any run.</p>
+      </div>
+
+      <figure class="lat" role="img" aria-label="The effort lattice. Fable 5, Opus 4.8, and Sonnet 5 each ran at 5 effort levels: low, medium, high, xhigh, and max. Haiku 4.5 has no effort setting and ran one way, with one run per side. Every cell ran cold and with the 17-skill library. Fable's max cell was added later. On Haiku the skills added 26.5 points.">
+        <div class="lat-grid" aria-hidden="true">
+          <div class="hd ax">Effort</div>
+          <div class="hd">low</div><div class="hd">medium</div><div class="hd">high</div><div class="hd">xhigh</div><div class="hd">max</div>
+          <div class="m">Fable 5</div>
+          <div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div class="late"><i class="sq c"></i><i class="sq s"></i></div>
+          <div class="m">Opus 4.8</div>
+          <div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div>
+          <div class="m">Sonnet 5</div>
+          <div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div><div><i class="sq c"></i><i class="sq s"></i></div>
+          <div class="m">Haiku 4.5</div>
+          <div class="one"><i class="sq c"></i><i class="sq s"></i><span class="t">no effort setting</span><span class="g">+26.5 points</span></div>
+        </div>
+        <div class="lat-key cap" aria-hidden="true">
+          <span><i class="sq c"></i>Cold, no skills</span>
+          <span><i class="sq s"></i>With the 17-skill library</span>
+          <span><i class="dash"></i>Added later</span>
+        </div>
+      </figure>
+
+      <div class="prose after">
+        <p>The short answer: at the pre-registered endpoint comparisons, higher effort on its own improved every model that has the setting but it never closed the gap the skills added on top, at any effort level, on any model. The scores between the endpoints did not rise smoothly.</p>
+        <p>The single largest gap belonged to Haiku, the smallest model here: the skills added 26.5 points across its 1 run without skills and 1 run with them. The full study, with the numbers, is at <a href="../lattice/">/lab/lattice/</a>.</p>
+      </div>
     </div>
   </section>
 
   <section id="glossary">
-    <div class="wrap rv">
-      <div class="sec-eyebrow"><span class="num">04</span>Glossary</div>
+    <div class="wrap">
       <h2>The remaining terms</h2>
       <dl class="gloss">
         <div class="gterm">
           <dt>Eval harness</dt>
-          <dd>The program that runs a model on fixed tasks and scores the answers against pre-written checklists, so claims get measured instead of asserted.</dd>
+          <dd>The program that runs a model on fixed tasks and scores the answers against pre-defined checklists, so I can measure a claim before I make it. It's different from an agent harness, the software that runs an agent during live work.</dd>
         </div>
         <div class="gterm">
           <dt>Blind judging</dt>
-          <dd>The judge scores an answer without knowing which version produced it, so expectations can't influence the grade.</dd>
+          <dd>The judge scores an answer without being told which setup produced it, so expectations can't influence the grade.</dd>
         </div>
         <div class="gterm">
           <dt>Pre-registered</dt>
-          <dd>The rules and pass criteria were written down and posted publicly before any run, so the test could not be changed after seeing the results. In the lattice that meant the 17 tasks frozen before the first run, and the 3-point bar I fixed as the threshold for a real effort gain.</dd>
+          <dd>I wrote the rules and pass criteria down and posted them publicly before any run, so I couldn't change the test after seeing the results. In the effort lattice that meant the 17 tasks I froze before the first run, and the 3-point threshold I set for a real effort gain.</dd>
         </div>
         <div class="gterm">
           <dt>Test-time compute</dt>
-          <dd>The computational power, measured in hidden reasoning tokens or GPU usage, that a model consumes while it reasons before answering. The reasoning-effort dial buys more of it, and you pay for it on every run.</dd>
+          <dd>The computational power, measured in hidden reasoning tokens or GPU usage, that a model consumes while it reasons before answering. Turning up the effort setting uses more of it, and you pay for it on every run.</dd>
         </div>
         <div class="gterm">
           <dt>Shadow lane</dt>
-          <dd>A way to test a cheaper model without risking anything: the normal model keeps serving, a second model runs silently beside it on the same traffic, both results land in a log, and the agreement between them gets scored. <a href="../shadow-lane/">The shadow-lane note</a> shows a real one.</dd>
+          <dd>A way to test a cheaper model without risking anything: the current model keeps handling live requests, a second model runs silently beside it on the same requests, both results go into a log, and the agreement between them gets scored. <a href="../shadow-lane/">The shadow-lane note</a> shows a real example.</dd>
         </div>
         <div class="gterm">
           <dt>Complete-case set</dt>
-          <dd>Each model's two endpoints are scored on exactly the same tasks, only the tasks valid in both runs, so a missing task can't tilt the comparison one way or the other.</dd>
+          <dd>I score each model's 2 effort endpoints (low and max for Opus and Sonnet, low and high for Fable) on exactly the same tasks, using only the tasks that completed validly in both runs, so a missing task can't tilt the comparison one way or the other.</dd>
         </div>
         <div class="gterm">
           <dt>MIT licensed</dt>
-          <dd>Free to use, copy, modify, and ship commercially. Just keep the license notice.</dd>
+          <dd>You can use, copy, modify, and ship the work commercially, as long as you keep the license notice.</dd>
         </div>
       </dl>
-      <a class="sec-go" href="../">Back to the lab &rarr;</a>
+      <div class="back"><a href="../">Back to the lab &rarr;</a></div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <div class="wrap foot">
+  <div class="foot">
     <span>hamz.ai &middot; Hamza Malik &middot; The Lab</span>
     <span>
       <a href="https://github.com/HamzaYM">GitHub</a>
       <a href="https://linkedin.com/in/hamzaymalik">LinkedIn</a>
+      <a href="../../builder/">Builder</a>
       <a href="https://www.hamz.ai">hamz.ai &rarr;</a>
     </span>
   </div>
@@ -323,66 +569,23 @@
 
 <script>
 (function(){
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* scroll progress */
-  var bar = document.getElementById('progress');
-  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight;
-    bar.style.width = max>0 ? (h.scrollTop/max*100)+'%' : '0%'; }
-  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
-
-  /* reveal on scroll */
-  var rvs = document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window && !reduced){
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, {threshold:0});
-    rvs.forEach(function(e){ io.observe(e); });
-  } else { rvs.forEach(function(e){ e.classList.add('in'); }); }
-
-  /* tooltip engine */
-  var tip = document.getElementById('tip');
-  var pinned = false;
-  function showTip(el, x, y){
-    var txt = el.getAttribute('data-tip'); if(!txt) return;
-    var tt = el.getAttribute('data-tt') || '';
-    tip.innerHTML = (tt ? '<span class="tt">'+tt+'</span>' : '') + txt;
-    tip.classList.add('show');
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var r = tip.getBoundingClientRect();
-    var left = x + 14, top = y + 16;
-    if(left + r.width + 10 > vw) left = x - r.width - 14;
-    if(left < 8) left = 8;
-    if(top + r.height + 10 > vh) top = y - r.height - 14;
-    if(top < 8) top = 8;
-    tip.style.left = left + 'px';
-    tip.style.top  = top + 'px';
-  }
-  function hideTip(){ tip.classList.remove('show'); pinned = false; }
-  document.querySelectorAll('.hot').forEach(function(el){
-    el.addEventListener('mouseenter', function(ev){ if(!pinned) showTip(el, ev.clientX, ev.clientY); });
-    el.addEventListener('mousemove',  function(ev){ if(!pinned) showTip(el, ev.clientX, ev.clientY); });
-    el.addEventListener('mouseleave', function(){ if(!pinned) tip.classList.remove('show'); });
-    el.addEventListener('focus', function(){ var b=el.getBoundingClientRect(); showTip(el, b.left+b.width/2, b.top+b.height-8); });
-    el.addEventListener('blur',  function(){ tip.classList.remove('show'); });
-    el.addEventListener('click', function(ev){ ev.stopPropagation(); pinned=false; showTip(el, ev.clientX, ev.clientY); pinned=true; });
-  });
-  document.addEventListener('click',  function(ev){ if(!ev.target.closest('.hot')) hideTip(); });
-  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') hideTip(); });
-
-  /* theme toggle */
+  /* theme toggle, same as the lab */
   var root=document.documentElement;
-  var btns=Array.prototype.slice.call(document.querySelectorAll('.theme-toggle button'));
+  var btns=[].slice.call(document.querySelectorAll('.theme-toggle button'));
   function cur(){try{return localStorage.getItem('hamz-theme')||'system';}catch(e){return 'system';}}
-  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed', b.dataset.themeSet===v?'true':'false');});}
-  function apply(v){
-    if(v==='light'||v==='dark'){root.setAttribute('data-theme',v);}
-    else{root.removeAttribute('data-theme');}
+  function paint(v){btns.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.themeSet===v?'true':'false');});}
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var v=b.dataset.themeSet;
+    if(v==='light'||v==='dark')root.setAttribute('data-theme',v);else root.removeAttribute('data-theme');
     try{localStorage.setItem('hamz-theme',v);}catch(e){}
     paint(v);
-  }
-  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.dataset.themeSet);});});
+  });});
   paint(cur());
+
+  /* reading progress */
+  var bar=document.getElementById('progress');
+  function onScroll(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
 })();
 </script>
 </body>
