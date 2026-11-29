@@ -217,7 +217,7 @@
 <main>
   <div class="wrap">
 
-    <p>I opened my first lunch-and-learn talk on agents with one picture: the same task done in a chat, and then done by an agent. This is the first of three posts from those talks. The task is a meeting brief, and what changes between the two is who acts at each step.</p>
+    <p>I opened my first lunch-and-learn talk on agents with one picture: the same task done in a chat, and then done by an agent. This is the first of 3 posts from those talks. The task is a meeting brief, and what changes between the two is who acts at each step.</p>
 
     <!-- F1 · slide 3 · redraw, builds on scroll -->
     <figure class="build" data-step="320">
@@ -273,10 +273,10 @@
     </figure>
 
     <p>In the chat, you move the information in and out by hand. You gather the notes and the source records and paste them in, the model drafts the brief, and then you review it, copy it into an email, and send it. In the agent run, tools read the approved sources and the model checks them and drafts the brief. If the model needs more information it can request another read and check again. An email tool can then create a draft for you to review and send, or send the message itself when it's authorized.</p>
-    <p>The model does the same kind of work in both. It generates text. Everything else in the agent run is ordinary software around the model, and once you can see which part is doing what, you know what to check when you hand a task to an agent. An agent is a model working inside a harness, with context and tools, to carry out a task over one or more steps. I break it into four parts: the model, the harness (the software running the process around the model), the context (what the model is given each time the harness calls it), and the tools (what the software can run for it).</p>
+    <p>The model does the same kind of work in both. It generates text. Everything else in the agent run is ordinary software around the model, and once you can see which part is doing what, you know what to check when you hand a task to an agent. An agent is a model working inside a harness, with context and tools, to carry out a task over one or more steps. I break it into 4 parts: the model, the harness (the software running the process around the model), the context (what the model is given each time the harness calls it), and the tools (what the software can run for it).</p>
 
     <h2 id="model">The model generates text, one token at a time</h2>
-    <p>A language model works on tokens. Before your text reaches the model, it gets split into pieces, and each piece is a token. A token can be a whole word, part of a word, or punctuation. &ldquo;The launch date is unconfirmed.&rdquo; is 7 tokens in OpenAI's <a href="https://github.com/openai/tiktoken">cl100k_base tokenizer</a>, and &ldquo;unconfirmed&rdquo; alone takes two of them (&ldquo; un&rdquo; with its leading space, then &ldquo;confirmed&rdquo;). The exact pieces depend on the model's tokenizer but the important point is that each generation step adds one token, which can be smaller than a word.</p>
+    <p>A language model works on tokens. Before your text reaches the model, it gets split into pieces, and each piece is a token. A token can be a whole word, part of a word, or punctuation. &ldquo;The launch date is unconfirmed.&rdquo; is 7 tokens in OpenAI's <a href="https://github.com/openai/tiktoken">cl100k_base tokenizer</a>, and &ldquo;unconfirmed&rdquo; alone takes 2 of them (&ldquo; un&rdquo; with its leading space, then &ldquo;confirmed&rdquo;). The exact pieces depend on the model's tokenizer but the important point is that each generation step adds one token, which can be smaller than a word.</p>
     <p>At each step, the model uses the text so far to calculate a probability for every possible next token. A selection rule then picks one, either the most likely token or a random draw guided by the probabilities, and the chosen token joins the text as part of the next input.</p>
 
     <!-- F2 · slide 8 · screenshot -->
@@ -432,8 +432,8 @@
       
     </figure>
 
-    <p>The result can also be an error. If the lookup fails, or comes back without the field the task needs, the model has to work with what the tool actually returned and can't act like it got a clean answer. The harness can also enforce limits, ask a person for approval, or stop the process, and different apps handle these controls differently. A request from the model doesn't grant access to anything.</p>
-    <p>There are two different loops here and they're easy to mix up. One happens while the model writes a single response, adding one token at a time. The other is the harness going back and forth between calling the model and running a tool, then sending each tool result into the next model call.</p>
+    <p>The result can also be an error. If the lookup fails, or comes back without the field the task needs, the model should tell you what the tool returned and which information is still missing. The harness can also enforce limits, ask a person for approval, or stop the process, and different apps handle these controls differently. A request from the model doesn't grant access to anything.</p>
+    <p>There are 2 different loops here and they're easy to mix up. One happens while the model writes a single response, adding one token at a time. The other is the harness going back and forth between calling the model and running a tool, then sending each tool result into the next model call.</p>
 
     <h2 id="context">Context is what the model sees on this call</h2>
     <p>Saved information (project notes, files and records, saved preferences, earlier conversations) only matters when the harness includes it in the context for a call. Software reads and selects what goes in, and saving something somewhere doesn't make it available to every future response.</p>
@@ -537,7 +537,7 @@
       <figcaption><span>Short listings load first, and full instructions load when needed.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
     </figure>
 
-    <p>Conversation history works the same way. Each call re-sends the instructions and every message above it, including the model's own earlier replies.</p>
+    <p>In this example, the harness sends the instructions and the full conversation with each call, including the model's earlier replies. A harness can also select or shorten the conversation before sending it.</p>
 
     <!-- F7 · slide 17 · redraw, builds on scroll -->
     <figure class="build" data-step="380">
@@ -553,7 +553,7 @@
         <g class="st" data-s="8"><path class="edge" d="M648,8 L660,8 L660,194 L648,194"/><path class="edge" d="M654,194 L654,213 L487,213" marker-end="url(#f7a)"/><text class="cap" x="494" y="207">CALL 3</text></g>
         <g class="st" data-s="9"><rect class="model" x="0.5" y="200" width="480" height="26"/><text class="cap" x="10" y="216">MODEL</text><text class="b" x="100" y="217">The agent calls a file search tool, then cites the syllabus page.</text></g>
       </svg>
-      <svg class="fig narrow" viewBox="0 0 340 372" role="img" aria-label="A conversation across three calls. Each call sends the instructions and every message above it, including the model's earlier replies, and returns the next reply.">
+      <svg class="fig narrow" viewBox="0 0 340 372" role="img" aria-label="In this example, each of the 3 calls sends the instructions and every message above it, including the model's earlier replies, and returns the next reply.">
         <defs><marker id="f7na" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker></defs>
         <g class="st" data-s="1"><rect class="ctx" x="0.5" y="4" width="230" height="38"/><text class="cap" x="8" y="18">INSTRUCTIONS</text><text class="b" x="8" y="34">Use plain English.</text><rect class="ctx" x="0.5" y="48" width="230" height="38"/><text class="cap" x="8" y="62">YOU</text><text class="b" x="8" y="78">Explain agents.</text></g>
         <g class="st" data-s="2"><path class="edge" d="M278,4 L290,4 L290,86 L278,86"/><path class="edge" d="M284,86 L284,117 L237,117" marker-end="url(#f7na)"/><text class="cap" x="240" y="131">CALL 1</text></g>
@@ -568,7 +568,6 @@
       <figcaption><span>Earlier replies become input for later calls.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
     </figure>
 
-    <p>This example from the talk keeps the full history, but a harness can select or shorten the history before sending it.</p>
     <p>Longer context can also make tasks less reliable. <a href="https://arxiv.org/abs/2404.06654">RULER</a> is a benchmark with tasks like retrieving information, following connections, and answering questions over long text. On RULER, two 2024 models, Llama 3.1 70B and Mistral Large 2411, stay near 95% up to a quarter of the context window each one claims to support, but fall to 66.6% and 48.1% at the full window.</p>
 
     <!-- F8 · slide 18 · screenshot (chart) -->
@@ -790,11 +789,11 @@
     </figure>
 
     <p>MCP is optional, and it doesn't grant permission by itself. The harness and the bank still enforce access, and the model still has to use the returned result accurately. A file server can offer completely different tools through the same protocol, and the <a href="https://modelcontextprotocol.io/specification/2026-07-28/server/tools">MCP specification</a> has the full message format.</p>
-    <p>Anthropic's Claude apps use two more words for these connections. A connector is a connection to another app's data or actions, used within the access you grant (for example, letting an agent search your email). A plugin is a package for a type of work that can combine instructions, skills, tools, and connectors.</p>
+    <p>Anthropic's Claude apps use 2 more words for these connections. A connector is a connection to another app's data or actions, used within the access you grant (for example, letting an agent search your email). A plugin is a package for a type of work that can combine instructions, skills, tools, and connectors.</p>
 
     <h2 id="multi-agent">One agent can call another</h2>
     <p>Delegation is another tool. The main agent's model can generate a request like <code>agent(task)</code>, and the harness runs that tool and starts another agent with the assigned task. The other agent can have its own harness, model, context, and permitted tools, and it returns findings to the main agent. The agent tool only gives the main agent a defined way to ask for help. The main agent's model decides when to use it, and the main agent still checks what comes back, because a delegated result isn't automatically correct.</p>
-    <p>One task can also fan out to several agents. To prepare tomorrow's project meeting brief, the main agent (what the field guide calls the orchestrator) can assign three independent pieces of work to three worker agents: research recent updates, check the numbers, and review the project notes.</p>
+    <p>One task can also fan out to several agents. To prepare tomorrow's project meeting brief, the main agent (what the field guide calls the orchestrator) can assign 3 independent pieces of work to 3 worker agents: research recent updates, check the numbers, and review the project notes.</p>
 
     <!-- F11 · slide 24 · redraw, static -->
     <figure>
@@ -858,7 +857,7 @@
     <p>One worker can read many pages, another can inspect records and run calculations, and the third can go through a long document, each returning short findings with source references. That keeps the long intermediate work out of the main agent's context. The returned results still take up space in that context, and running the workers can increase total tokens and cost. I cover when more agents help, and the shapes a system can take, in the field guide's sections on <a href="../../designing-agentic-ai/#why-multi">splitting the work</a> and <a href="../../designing-agentic-ai/#the-shapes">the five topologies</a>.</p>
 
     <h2 id="handing-off">What to check when you hand a task to an agent</h2>
-    <p>Once you can see the model, the harness, the context, and the tools, the request you write changes. Writing a prompt is about making the task clear, but for an agent you also have to spell out the allowed actions and the review. In one message, I spell out four things: the output, the sources, the permission, and the checks.</p>
+    <p>Once you can see the model, the harness, the context, and the tools, the request you write changes. Writing a prompt is about making the task clear, but for an agent you also have to spell out the allowed actions and the review. In one message, I spell out 4 things: the output, the sources, the permission, and the checks.</p>
 
     <!-- F12 · slide 33 · HTML card -->
     <figure>
@@ -872,7 +871,7 @@
     </figure>
 
     <p>That wording gives the agent a useful task and gives me something to review. A longer prompt isn't automatically better, because the useful detail is the output, the sources, the permission, and the checks. The permission line tells the model what it's allowed to do, but the harness still has to enforce that limit. An agent given a draft tool and no send tool can't send the brief, no matter what the prompt says.</p>
-    <p>The permission line also decides what happens when the run hits something unexpected. If a lookup fails, the agent can keep going and note the failed check. If the data it needs is missing, it should ask for the right field. If the model proposes an action it doesn't have permission for, like sending the brief, the harness should stop the run and ask first.</p>
+    <p>Your checks and permissions tell the agent what to do when a run hits something unexpected. If a lookup fails, the agent can keep going and note the failed check. If the data it needs is missing, it should ask for the right field. If the model proposes an action it doesn't have permission for, like sending the brief, the harness should stop the run and ask first.</p>
     <!-- F16 · A13 (slide 48) · redraw, static -->
     <figure>
       <svg class="fig wide" viewBox="0 0 720 206" role="img" aria-label="The process can continue, ask, or stop. Tool error: the company-news lookup failed, so continue and note the failed news check. Missing data: the usage result does not separate production and tests, so ask for the correct field. Proposed action: the model proposes sending the brief, so do not send, and ask for permission.">

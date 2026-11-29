@@ -216,11 +216,10 @@
 <main>
   <div class="wrap">
 
-    <p>In the <a href="../harness/">previous post</a>, I broke down the model, the harness, the context, and the tools, along with what to check when you hand an agent a task, and in this post I step back from the system to look at the work itself from first principles.</p>
-    <p>Alex is looking for a home and gives Maya, a real estate agent, a brief in 2 sentences.</p>
+    <p>In the <a href="../harness/">previous post</a>, I broke down how an AI agent works. Before I decide what to give an agent, I want to understand the job it would be helping someone do.</p>
+    <p>In my lunch-and-learn talks, I ask everyone to put themselves in the shoes of Maya, a real estate agent. Maya, her buyer Alex, and the listings are made up. Alex gives Maya a brief in 2 sentences.</p>
     <blockquote class="said">&ldquo;I'm looking in Harbour District, under 5 million, with at least four bedrooms and a pool. I'd love somewhere quiet to read outside.&rdquo;</blockquote>
-    <p>Alex, Maya, and the listings are made up. In my lunch-and-learn talks on AI agents, I ask everyone to put themselves in a real estate agent's shoes, and Maya's work is the example I use to redesign a job.</p>
-    <p>Of the 5 things Alex asks for, 4 are things software can check. A home is in Harbour District or it isn't, and the same goes for the price, the bedrooms, and the pool. No listing says whether a garden is quiet enough to read in, so in Maya's shoes the fifth needs your experience of the area, and a visit.</p>
+    <p>Software can check 4 of the 5 things Alex asks for. The listings give the district, price, bedroom count, and pool details. They don't say whether the garden is quiet enough to read in. For that, Maya needs her experience of the area and a visit with Alex.</p>
 
     <!-- F1 · slide 34 · redraw, static -->
     <figure>
@@ -237,7 +236,7 @@
     </figure>
 
     <h2 id="listen">Start with interviews</h2>
-    <p>The first stage is interviewing the people who do the work. I can't interview Maya, but in my own interviews, the least-liked work is often moving information from one place to another, and the favorite is helping people.</p>
+    <p>I start by interviewing the people who do the work. I can't interview Maya, but in my own interviews, the least-liked work is often moving information from one place to another, and the favorite is helping people.</p>
     <p>That tells me where to look but it doesn't tell me what to build. For that I need to see the work itself, step by step, including the work that never shows up as a step.</p>
 
     <h2 id="today">Map the work as it's done today</h2>
@@ -267,7 +266,7 @@
     <p>Masha Shunko and Serguei Netessine make this case in &ldquo;<a href="https://hbr.org/2026/09/stop-automating-old-processes-design-new-ones-instead">Stop Automating Old Processes. Design New Ones Instead</a>&rdquo; (Harvard Business Review, September 14, 2026). The article's summary says companies fail to get enterprise-wide returns from AI &ldquo;because they automate individual tasks rather than redesign the workflows that produce business value.&rdquo;</p>
 
     <h2 id="first-principles">Start from what the work has to achieve</h2>
-    <p>First-principles thinking here means rebuilding Maya's work from what it has to achieve. I break it into 4 parts, and the fourth brings in an assistant: an AI model working inside a harness (the software that runs the process around the model), with the information it's given (context) and the actions it can take (tools), from <a href="../harness/#parts">part 1</a>.</p>
+    <p>Once I understand how Maya works today, I move to the second stage. I break the redesign into 4 parts, starting with what Alex and Maya need to achieve. The assistant from <a href="../harness/#parts">the September post</a> comes in at the fourth part, once I know what work I would give it.</p>
 
     <!-- F4 · slide 39 · HTML rows -->
     <figure>

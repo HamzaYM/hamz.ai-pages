@@ -11,7 +11,7 @@
 -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Redesigning a real estate agent's work &middot; hamz.ai / lab</title>
+<title>Redesigning a real estate agent's work, and what it means for her &middot; hamz.ai / lab</title>
 <meta name="description" content="A field note from my lunch-and-learn talks on AI agents: redesigning a real estate agent's work around an AI assistant, deciding where she sits for each action, rolling it out one step at a time, and the human questions that decide whether it works.">
 <link rel="canonical" href="https://www.hamz.ai/lab/redesign/">
 <meta property="og:type" content="article">
@@ -234,7 +234,7 @@
     <p>In the <a href="../first-principles/">previous post</a>, I looked at a real estate agent's work from first principles, using Maya and her buyer Alex (both made up, along with the homes, for my lunch-and-learn talks on AI agents). I mapped how Maya arranges a visit today and showed that her wishlist speeds up the steps she does on her own but leaves the hold-ups in place. From there, I set the objective in 2 sentences: &ldquo;Alex receives suitable, trustworthy options and can choose a home to visit. Maya can spend her time helping clients.&rdquo; In this post, I redesign Maya's work from that objective and look at what it means for her.</p>
 
     <h2 id="today">How Maya arranges a visit today</h2>
-    <p>Arranging a visit for Alex takes 7 steps, starting from a 2-sentence brief: Harbour District, under $5M, at least 4 bedrooms, a pool, and somewhere quiet to read outside. Software can check the first 4 but the fifth needs Maya's experience, and a visit. Alex and Maya start with the brief, then Maya searches multiple sites (the longest step), compares and gathers details, and writes and sends the options. Next, Alex chooses a home to visit. After that, Maya, Alex, and the listing rep (the person who shows the home for the seller) agree on a visit time, and Maya and Alex attend the visit. Maya is in 6 of the 7 steps and does 3 of them on her own.</p>
+    <p>Alex wants a home in Harbour District for under $5M with at least 4 bedrooms, a pool, and somewhere quiet to read outside. Software can check the first 4 requirements. For the fifth, Alex needs Maya's knowledge of the area and a visit. Maya takes part in 6 of the 7 steps it takes to arrange that visit and does 3 of them on her own.</p>
 
     <!-- F0 · slide 36 · same figure as part 2 (#today), builds on scroll -->
     <figure class="build" data-step="420">
@@ -243,7 +243,7 @@
       <figcaption><span>The by-hand work happens between the steps.</span><button class="replay" type="button" hidden>&#8635; Replay</button></figcaption>
     </figure>
 
-    <p>Between those steps, Maya moves the information by hand. To search, she types the brief into Marketplace North and types it again into Marketplace South. To compare the homes, she copies prices, details, and pictures. To send the options, she rebuilds the email by hand. To agree on a visit time, she trades times by text and remembers her other showings and the drive. If none of the options fit, Maya goes back to Alex to clarify the brief and the whole process starts again.</p>
+    <p>The search takes the longest. Maya types the same brief into 2 sites, then copies the details she needs for Alex's email. Later, when Alex chooses a home, Maya trades times by text with Alex and the listing rep (the person who shows the home for the seller).</p>
 
     <h2 id="what-disappears">The redesigned process</h2>
     <p>In the redesign, Alex's brief is captured once. Software and an AI assistant search the permitted sites, gather the details, and fill the shortlist and the email from the fields they found. Maya judges the shortlist and sends it. Alex chooses a home to visit. The assistant proposes a time from Maya's calendar and the replies from Alex and the listing rep, and all 3 confirm it. If none of the options fit, Maya clarifies the brief with Alex and it goes around again.</p>
@@ -573,7 +573,7 @@
       </svg>
       <figcaption><span>Before: the schedule lives in Maya's head.</span></figcaption>
     </figure>
-    <p>Once Maya's calendar has the showing and the drive, and the replies from Alex and the rep are read in, software can compute the overlap.</p>
+    <p>Once Maya puts the showing and the drive on her calendar, the assistant can use her calendar and the 2 replies to propose a time. Code calculates when all 3 are free.</p>
 
     <!-- F5 · slide 47 · redraw, static -->
     <figure>
@@ -623,11 +623,11 @@
     </figure>
 
     <p>Maya and Alex visit Cedar House. Alex likes the courtyard and asks about afternoon noise, and Maya follows up. The quiet place to read outside is the part of the brief that needed the visit and Maya.</p>
-    <p>If the agreed time stops working (say Maya's 2:30 becomes busy), the assistant asks everyone for another time and checks again before it confirms. If there's no common time, Maya takes over. The assistant never books through a conflict.</p>
+    <p>If the time stops working for anyone (say Maya's 2:30 becomes busy), the assistant asks everyone for another time and checks the calendar again. It books the visit once all 3 people confirm. If they can't find a common time, Maya takes over.</p>
 
     <!-- F13 · slide 48 · redraw, static -->
     <figure>
-      <svg class="fig wide" viewBox="0 0 720 144" role="img" aria-label="If the agreed time stops working: Maya's 2:30 becomes busy, so the assistant asks everyone for another time, then checks again before it confirms. If there's no common time, Maya takes over.">
+      <svg class="fig wide" viewBox="0 0 720 144" role="img" aria-label="If the agreed time stops working: Maya's 2:30 becomes busy, so the assistant asks everyone for another time, checks the calendar again, and books only after all 3 people confirm. If there's no common time, Maya takes over.">
         <defs>
           <marker id="fca-conflict" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
         </defs>
@@ -635,12 +635,12 @@
         <path class="edge" d="M201,24.5 L232,24.5" marker-end="url(#fca-conflict)"/>
         <rect class="model" x="239.5" y="0.5" width="220" height="48"/><text class="bi" x="349.5" y="29" text-anchor="middle">Ask everyone for another time</text>
         <path class="edge" d="M460,24.5 L492,24.5" marker-end="url(#fca-conflict)"/>
-        <rect class="model" x="499.5" y="0.5" width="220" height="48"/><text class="bi" x="609.5" y="29" text-anchor="middle">Check again, then confirm</text>
+        <rect class="model" x="499.5" y="0.5" width="220" height="48"/><text class="bi" x="609.5" y="29" text-anchor="middle">Book after all 3 confirm</text>
         <path class="edge" d="M349.5,49 L349.5,91" marker-end="url(#fca-conflict)"/>
         <text class="b" x="360" y="74">No common time</text>
         <rect class="ctx" x="239.5" y="98.5" width="220" height="44"/><text class="bi" x="349.5" y="125" text-anchor="middle">Maya takes over</text>
       </svg>
-      <svg class="fig narrow" viewBox="0 0 340 164" role="img" aria-label="If the agreed time stops working: Maya's 2:30 becomes busy, so the assistant asks everyone for another time, then checks again before it confirms. If there's no common time, Maya takes over.">
+      <svg class="fig narrow" viewBox="0 0 340 164" role="img" aria-label="If the agreed time stops working: Maya's 2:30 becomes busy, so the assistant asks everyone for another time, checks the calendar again, and books only after all 3 people confirm. If there's no common time, Maya takes over.">
         <defs>
           <marker id="fcna-conflict" markerWidth="9" markerHeight="9" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6Z" fill="var(--edge)"/></marker>
         </defs>
@@ -650,7 +650,7 @@
         <path class="edge" d="M170,93 L170,102 M80,102 L260,102"/>
         <path class="edge" d="M80,102 L80,111" marker-end="url(#fcna-conflict)"/>
         <path class="edge" d="M260,102 L260,111" marker-end="url(#fcna-conflict)"/>
-        <rect class="model" x="0.5" y="118.5" width="160" height="44"/><text class="bi" x="12" y="137">Check again,</text><text class="bi" x="12" y="153">then confirm</text>
+        <rect class="model" x="0.5" y="118.5" width="160" height="44"/><text class="bi" x="12" y="137">Book after all 3</text><text class="bi" x="12" y="153">confirm</text>
         <rect class="ctx" x="179.5" y="118.5" width="160" height="44"/><text class="bi" x="191" y="137">No common time:</text><text class="bi" x="191" y="153">Maya takes over</text>
       </svg>
     </figure>
@@ -943,7 +943,7 @@
     <p>Reading a listing changes nothing, so retrying a failed read is harmless. Booking the same visit twice is not. After a timeout the visit might exist or it might not, so the assistant checks first, and if it has to retry it uses the same key (an ID sent with the request, so the booking system can tell a retry from a second booking and only books once).</p>
 
     <h2 id="evals">Evals that compare versions</h2>
-    <p>Step 2 waits for the tests to pass, so something has to define the tests. An eval runs a set of saved tests: fixed examples, often from a past failure, each with the expected result written first. Say the assistant runs on one model, Model A, and you try another, Model B. The tests score the model's own answer, before the code check runs. In the talk's illustrative example, the tests for Alex's brief start with 3. Cedar House should be included. Bay Penthouse should be excluded, because it's over budget. For Garden Residence the assistant should answer &ldquo;Ask&rdquo; and tell Maya the pool isn't confirmed, because &ldquo;room for a pool&rdquo; doesn't confirm one. Model A passes all 3. It passes these tests. That doesn't guarantee every future request.</p>
+    <p>An eval runs a set of saved examples, each with the expected result written down in advance. In my talk, I use 3 illustrative examples from Alex's brief to compare Model A and Model B. I score each model's answer before the code checks run. Cedar House should be included. Bay Penthouse should be excluded, because it's over budget. For Garden Residence the assistant should answer &ldquo;Ask&rdquo; and tell Maya the pool isn't confirmed, because &ldquo;room for a pool&rdquo; doesn't confirm one. Model A passes all 3. We'd need more tests to know how it handles other cases.</p>
     <p>The same tests become useful when something changes. Run them on Model B and on Bay Penthouse it writes &ldquo;Include. Close enough to the budget.&rdquo; A fluent model can talk itself past a hard rule, and the code check on the budget is what keeps that mistake from reaching Alex. Then a new failure turns up: Park Residence shows a picture of Cedar House. A wrong-picture failure becomes a new saved test, with its expected result written first, and both models fail it. Rerun on all 4 tests, Model B passes 2 and Model A passes 3.</p>
 
     <!-- F10 · slide 56 · screenshot -->
@@ -952,7 +952,7 @@
       <figcaption><span>The model outputs and scores are illustrative examples from the talk.</span></figcaption>
     </figure>
 
-    <p>A fuller suite for the same buyer covers more ways to fail:</p>
+    <p>Before I let the assistant book visits, I'd also test the whole system. That includes what happens when a listing changes, a calendar conflict comes up, or the model asks to send a message to someone outside the approved contacts.</p>
 
     <!-- slide 76 · HTML rows -->
     <figure>
